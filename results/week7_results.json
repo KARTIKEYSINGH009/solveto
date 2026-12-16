@@ -1,0 +1,398 @@
+{
+  "protocol": "pre-registered in week7_queue_ordering.py docstring; same 80-candidate VERIFY queue as Week 6 for static arms; delivery on label quality <= 0.2600; bound confirmation audit only",
+  "simulation_not_cfd": true,
+  "arms": {
+    "A_U90_baseline": {
+      "arm": "A_U90_baseline",
+      "queue_size": 80,
+      "best_label_within_calls": {
+        "5": 0.2609877932454422,
+        "10": 0.2609877932454422,
+        "20": 0.25872363408427373,
+        "40": 0.2539891114197068,
+        "80": 0.2539891114197068
+      },
+      "calls_to_first_delivered_le_0.2600": 14,
+      "calls_to_within_0.002_of_pool_best": 27,
+      "calls_to_beat_train_best_0.2370": null,
+      "delivered_within_20": 3,
+      "wasted_within_20": 17,
+      "wasted_rate_within_20": 0.85,
+      "calls_per_delivered_within_20": 6.666666666666667,
+      "best_label_overall": 0.2539891114197068,
+      "bound_confirmation_rate_audit_only": 0.0125,
+      "truth_status": "SIMULATION: proxy labels, no CFD run",
+      "first_10_labels": [
+        0.2609877932454422,
+        0.2610248472712689,
+        0.26539004191736987,
+        0.26188410762761555,
+        0.2640263578511747,
+        0.26373722984482795,
+        0.2618508480720188,
+        0.266193626367809,
+        0.2612511341266025,
+        0.261160231658192
+      ]
+    },
+    "B_neighbour_cd": {
+      "arm": "B_neighbour_cd",
+      "queue_size": 80,
+      "best_label_within_calls": {
+        "5": 0.25667736510336664,
+        "10": 0.25577228177418837,
+        "20": 0.25577228177418837,
+        "40": 0.25577228177418837,
+        "80": 0.2539891114197068
+      },
+      "calls_to_first_delivered_le_0.2600": 1,
+      "calls_to_within_0.002_of_pool_best": 6,
+      "calls_to_beat_train_best_0.2370": null,
+      "delivered_within_20": 6,
+      "wasted_within_20": 14,
+      "wasted_rate_within_20": 0.7,
+      "calls_per_delivered_within_20": 3.3333333333333335,
+      "best_label_overall": 0.2539891114197068,
+      "bound_confirmation_rate_audit_only": 0.0125,
+      "truth_status": "SIMULATION: proxy labels, no CFD run",
+      "first_10_labels": [
+        0.25667736510336664,
+        0.2599637554597223,
+        0.2640263578511747,
+        0.25887758915631554,
+        0.2618639875885216,
+        0.25577228177418837,
+        0.26313053616011056,
+        0.26188410762761555,
+        0.2612493167651337,
+        0.2620366363921497
+      ]
+    },
+    "C_pred_plus_half_plausibility": {
+      "arm": "C_pred_plus_half_plausibility",
+      "queue_size": 80,
+      "best_label_within_calls": {
+        "5": 0.25667736510336664,
+        "10": 0.25577228177418837,
+        "20": 0.25577228177418837,
+        "40": 0.25577228177418837,
+        "80": 0.2539891114197068
+      },
+      "calls_to_first_delivered_le_0.2600": 1,
+      "calls_to_within_0.002_of_pool_best": 6,
+      "calls_to_beat_train_best_0.2370": null,
+      "delivered_within_20": 5,
+      "wasted_within_20": 15,
+      "wasted_rate_within_20": 0.75,
+      "calls_per_delivered_within_20": 4.0,
+      "best_label_overall": 0.2539891114197068,
+      "bound_confirmation_rate_audit_only": 0.0125,
+      "truth_status": "SIMULATION: proxy labels, no CFD run",
+      "first_10_labels": [
+        0.25667736510336664,
+        0.2640263578511747,
+        0.2599637554597223,
+        0.25887758915631554,
+        0.2618639875885216,
+        0.25577228177418837,
+        0.26188410762761555,
+        0.26313053616011056,
+        0.2620366363921497,
+        0.2612493167651337
+      ]
+    },
+    "D_expected_improvement": {
+      "arm": "D_expected_improvement",
+      "queue_size": 80,
+      "best_label_within_calls": {
+        "5": 0.2563918699657774,
+        "10": 0.2563918699657774,
+        "20": 0.2563918699657774,
+        "40": 0.25577228177418837,
+        "80": 0.2539891114197068
+      },
+      "calls_to_first_delivered_le_0.2600": 1,
+      "calls_to_within_0.002_of_pool_best": 29,
+      "calls_to_beat_train_best_0.2370": null,
+      "delivered_within_20": 7,
+      "wasted_within_20": 13,
+      "wasted_rate_within_20": 0.65,
+      "calls_per_delivered_within_20": 2.857142857142857,
+      "best_label_overall": 0.2539891114197068,
+      "bound_confirmation_rate_audit_only": 0.0125,
+      "truth_status": "SIMULATION: proxy labels, no CFD run",
+      "first_10_labels": [
+        0.2563918699657774,
+        0.2620366363921497,
+        0.2598658109017087,
+        0.2593236104487252,
+        0.25667736510336664,
+        0.2596912863229776,
+        0.26004264052369797,
+        0.262141541849428,
+        0.2620968087537288,
+        0.2614199055525996
+      ]
+    },
+    "E_diversity_batch": {
+      "arm": "E_diversity_batch",
+      "queue_size": 80,
+      "best_label_within_calls": {
+        "5": 0.25667736510336664,
+        "10": 0.25577228177418837,
+        "20": 0.25577228177418837,
+        "40": 0.25577228177418837,
+        "80": 0.2539891114197068
+      },
+      "calls_to_first_delivered_le_0.2600": 1,
+      "calls_to_within_0.002_of_pool_best": 9,
+      "calls_to_beat_train_best_0.2370": null,
+      "delivered_within_20": 6,
+      "wasted_within_20": 14,
+      "wasted_rate_within_20": 0.7,
+      "calls_per_delivered_within_20": 3.3333333333333335,
+      "best_label_overall": 0.2539891114197068,
+      "bound_confirmation_rate_audit_only": 0.0125,
+      "truth_status": "SIMULATION: proxy labels, no CFD run",
+      "first_10_labels": [
+        0.25667736510336664,
+        0.2640263578511747,
+        0.2593236104487252,
+        0.2618639875885216,
+        0.26176518251845476,
+        0.26313053616011056,
+        0.25887758915631554,
+        0.2566931136955053,
+        0.25577228177418837,
+        0.26188410762761555
+      ]
+    },
+    "F_adaptive_rerank_neighbour": {
+      "arm": "F_adaptive_rerank_neighbour",
+      "queue_size": 20,
+      "best_label_within_calls": {
+        "5": 0.25667736510336664,
+        "10": 0.25667736510336664,
+        "20": 0.2539891114197068
+      },
+      "calls_to_first_delivered_le_0.2600": 1,
+      "calls_to_within_0.002_of_pool_best": 11,
+      "calls_to_beat_train_best_0.2370": null,
+      "delivered_within_20": 10,
+      "wasted_within_20": 10,
+      "wasted_rate_within_20": 0.5,
+      "calls_per_delivered_within_20": 2.0,
+      "best_label_overall": 0.2539891114197068,
+      "bound_confirmation_rate_audit_only": 0.0,
+      "truth_status": "SIMULATION: proxy labels, no CFD run",
+      "rounds": [
+        {
+          "round": 1,
+          "batch_labels": [
+            0.25667736510336664,
+            0.2599637554597223,
+            0.2640263578511747,
+            0.25887758915631554,
+            0.2618639875885216
+          ],
+          "best_so_far": 0.25667736510336664,
+          "train_size_after": 405
+        },
+        {
+          "round": 2,
+          "batch_labels": [
+            0.2608098360151914,
+            0.2627084550722244,
+            0.2604062048671222,
+            0.26539004191736987,
+            0.25974353063350414
+          ],
+          "best_so_far": 0.25667736510336664,
+          "train_size_after": 410
+        },
+        {
+          "round": 3,
+          "batch_labels": [
+            0.2539891114197068,
+            0.25571038969359,
+            0.26391478431961235,
+            0.2638150825456488,
+            0.25577228177418837
+          ],
+          "best_so_far": 0.2539891114197068,
+          "train_size_after": 415
+        },
+        {
+          "round": 4,
+          "batch_labels": [
+            0.2588379602064423,
+            0.25872363408427373,
+            0.2588822211235853,
+            0.26188410762761555,
+            0.26373722984482795
+          ],
+          "best_so_far": 0.2539891114197068,
+          "train_size_after": 420
+        }
+      ]
+    },
+    "G_regenerative_loop": {
+      "arm": "G_regenerative_loop",
+      "queue_size": 20,
+      "best_label_within_calls": {
+        "5": 0.25764323987885124,
+        "10": 0.25341467860477873,
+        "20": 0.25341467860477873
+      },
+      "calls_to_first_delivered_le_0.2600": 1,
+      "calls_to_within_0.002_of_pool_best": 9,
+      "calls_to_beat_train_best_0.2370": null,
+      "delivered_within_20": 10,
+      "wasted_within_20": 10,
+      "wasted_rate_within_20": 0.5,
+      "calls_per_delivered_within_20": 2.0,
+      "best_label_overall": 0.25341467860477873,
+      "bound_confirmation_rate_audit_only": 0.0,
+      "truth_status": "SIMULATION: proxy labels, no CFD run",
+      "rounds": [
+        {
+          "round": 1,
+          "seed": 100,
+          "proposals": 20,
+          "rejected_zero_cost": 0,
+          "batch_claimed_pred": [
+            0.23719338342053528,
+            0.2372209028763575,
+            0.23721590688414698,
+            0.2372643765993561,
+            0.2371892068394126
+          ],
+          "batch_neighbour_cd": [
+            0.24249881510972612,
+            0.24267151088339473,
+            0.24274484388370357,
+            0.2428636100305014,
+            0.24291548915003608
+          ],
+          "batch_labels_proxy": [
+            0.2576734220340196,
+            0.25764323987885124,
+            0.2578344414465717,
+            0.26090598425697087,
+            0.25784761566268605
+          ],
+          "best_so_far": 0.25764323987885124,
+          "train_size_after": 405
+        },
+        {
+          "round": 2,
+          "seed": 101,
+          "proposals": 20,
+          "rejected_zero_cost": 0,
+          "batch_claimed_pred": [
+            0.23862774196754669,
+            0.2386145690974982,
+            0.23869894309057596,
+            0.23854996359543806,
+            0.2386747308621976
+          ],
+          "batch_neighbour_cd": [
+            0.24461946223136852,
+            0.24464404988429536,
+            0.2447676577906465,
+            0.24718194978605187,
+            0.2472028722079476
+          ],
+          "batch_labels_proxy": [
+            0.2616492393614936,
+            0.2617383148920181,
+            0.25861387644851025,
+            0.25341467860477873,
+            0.2543085045178255
+          ],
+          "best_so_far": 0.25341467860477873,
+          "train_size_after": 410
+        },
+        {
+          "round": 3,
+          "seed": 102,
+          "proposals": 20,
+          "rejected_zero_cost": 0,
+          "batch_claimed_pred": [
+            0.23936720535565026,
+            0.23946623107047002,
+            0.2394286098690003,
+            0.23940254430123561,
+            0.23944640089379401
+          ],
+          "batch_neighbour_cd": [
+            0.250780232611997,
+            0.25172152734398284,
+            0.2518422960665975,
+            0.2519395320920193,
+            0.25206461707346944
+          ],
+          "batch_labels_proxy": [
+            0.2598423955890809,
+            0.26157556954154365,
+            0.2674940594576438,
+            0.264860420170819,
+            0.2674286334360196
+          ],
+          "best_so_far": 0.25341467860477873,
+          "train_size_after": 415
+        },
+        {
+          "round": 4,
+          "seed": 103,
+          "proposals": 20,
+          "rejected_zero_cost": 0,
+          "batch_claimed_pred": [
+            0.24039613390325418,
+            0.2404988856583288,
+            0.24045782704581758,
+            0.24051451785259234,
+            0.24058038103895035
+          ],
+          "batch_neighbour_cd": [
+            0.24750522000223243,
+            0.2475762492903002,
+            0.24767564445162552,
+            0.2485975598354875,
+            0.24872981612716855
+          ],
+          "batch_labels_proxy": [
+            0.2590888739299881,
+            0.25881519847854983,
+            0.26165408188478656,
+            0.27067630742263366,
+            0.264743040741786
+          ],
+          "best_so_far": 0.25341467860477873,
+          "train_size_after": 420
+        }
+      ],
+      "total_proposals": 80,
+      "total_rejected_zero_cost": 0
+    }
+  },
+  "predeclared_verdict": {
+    "P1_neighbour_fast_and_near_pool_best": true,
+    "P2_neighbour_delivered_and_wasted": false,
+    "P3_regenerative_beats_static_neighbour": true,
+    "PASS": false,
+    "deliver_threshold_cd": 0.26,
+    "train_best_cd": 0.2370054,
+    "pool_best_proxy_cd": 0.2539891114197068,
+    "beat_train_best_any_arm": {
+      "A_U90_baseline": null,
+      "B_neighbour_cd": null,
+      "C_pred_plus_half_plausibility": null,
+      "D_expected_improvement": null,
+      "E_diversity_batch": null,
+      "F_adaptive_rerank_neighbour": null,
+      "G_regenerative_loop": null
+    }
+  },
+  "truth_status": "SIMULATION: simulated solver = kNN held-out proxy. Novel-design Cd UNVERIFIED, no CFD run."
+}

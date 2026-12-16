@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solveto. Nothing ships without solver sign-off.</title>
+<meta name="description" content="Solveto is a lie detector for AI car design. Conformal trust regions, active solver labels, and verify-or-reject routing on DrivAerML.">
+<style>
+  :root{
+    --ink:#14161a; --muted:#5b6068; --line:#e3e5e8; --bg:#fbfbfc;
+    --card:#ffffff; --accent:#0b4f8a; --bad:#a4261b; --good:#146c43;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);background:var(--card)}
+  .bar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+  .logo{font-weight:800;letter-spacing:.14em;font-size:15px}
+  .bar span{color:var(--muted);font-size:13px}
+  .hero{padding:72px 0 56px}
+  .kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.12em;
+    text-transform:uppercase;margin-bottom:16px}
+  h1{font-size:44px;line-height:1.12;letter-spacing:-.02em;max-width:760px}
+  .lede{margin-top:20px;font-size:18px;color:var(--muted);max-width:700px}
+  .lede strong{color:var(--ink)}
+  section{padding:48px 0;border-top:1px solid var(--line)}
+  h2{font-size:26px;letter-spacing:-.01em;margin-bottom:8px}
+  .sub{color:var(--muted);max-width:680px;margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
+  .num{font-size:34px;font-weight:800;letter-spacing:-.02em}
+  .num.bad{color:var(--bad)} .num.good{color:var(--good)}
+  .label{color:var(--muted);font-size:14px;margin-top:6px}
+  .bars{display:grid;gap:14px;max-width:720px}
+  .row{display:grid;grid-template-columns:170px 1fr 64px;align-items:center;gap:14px;font-size:14px}
+  .track{height:10px;background:#eceef0;border-radius:2px;overflow:hidden}
+  .fill{height:100%;background:var(--accent)}
+  .fill.bad{background:var(--bad)} .fill.good{background:var(--good)}
+  .val{font-weight:700;text-align:right}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+  .pass{color:var(--good);font-weight:700;white-space:nowrap}
+  .fail{color:var(--bad);font-weight:700;white-space:nowrap}
+  ul{list-style:none;display:grid;gap:12px;max-width:760px}
+  li{padding-left:20px;position:relative;color:var(--muted)}
+  li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:2px;background:var(--accent)}
+  li strong{color:var(--ink)}
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:13px}
+  @media(max-width:640px){h1{font-size:32px}.row{grid-template-columns:110px 1fr 56px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="logo">SOLVETO</div>
+  <span>Solver plus veto</span>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="kicker">Lie detector for AI car design</div>
+    <h1>Nothing ships without solver sign-off.</h1>
+    <p class="lede">AI optimisers invent drag numbers no real CFD run has
+    achieved, by exploiting blind spots in fast surrogate models.
+    <strong>Solveto measures that lie, then stops it</strong> with conformal
+    trust regions, active solver labels, and verify-or-reject routing.
+    Cars first. Other physics later.</p>
+  </div>
+
+  <section>
+    <h2>The lie, measured</h2>
+    <p class="sub">DrivAerML, 484 real CFD runs. The best true drag
+    coefficient in the dataset is Cd 0.2370. A naive inverse optimiser
+    claimed better than physics ever delivered.</p>
+    <div class="grid">
+      <div class="card"><div class="num bad">0.2150</div>
+        <div class="label">Claimed Cd by the optimiser. Below every real CFD result.</div></div>
+      <div class="card"><div class="num">0.2370</div>
+        <div class="label">Best true Cd across all 484 CFD runs.</div></div>
+      <div class="card"><div class="num">0.2698</div>
+        <div class="label">Nearest held-out designs, kNN proxy. Not CFD truth.</div></div>
+      <div class="card"><div class="num bad">+0.0548</div>
+        <div class="label">Claimed versus proxy gap, in Cd.</div></div>
+    </div>
+    <p class="sub" style="margin-top:24px">The most accurate surrogate was
+    the worst liar. Poly2 ridge scored test MAE 0.00275 and R2 0.964, and
+    still hallucinated the 0.2150 claim. Accuracy does not mean safety
+    under optimisation.</p>
+  </section>
+
+  <section>
+    <h2>Coverage collapse, then recovery</h2>
+    <p class="sub">Nominal 90% conformal intervals, low_drag regime shift.
+    Widening intervals was not enough. Active solver labels fixed the bias
+    at the source, in simulation with held-out labels as solver stand-ins.</p>
+    <div class="bars">
+      <div class="row"><span>Week 1, naive</span><div class="track"><div class="fill bad" style="width:23.7%"></div></div><span class="val">23.7%</span></div>
+      <div class="row"><span>Week 2, localised</span><div class="track"><div class="fill" style="width:49.5%"></div></div><span class="val">49.5%</span></div>
+      <div class="row"><span>Week 3, disagreement</span><div class="track"><div class="fill" style="width:62.9%"></div></div><span class="val">62.9%</span></div>
+      <div class="row"><span>Week 4, 15 labels, sim</span><div class="track"><div class="fill good" style="width:89.6%"></div></div><span class="val">89.6%</span></div>
+      <div class="row"><span>Week 4, 20 labels, sim</span><div class="track"><div class="fill good" style="width:93.8%"></div></div><span class="val">93.8%</span></div>
+    </div>
+    <p class="sub" style="margin-top:24px">Other shifts in Week 1:
+    in-distribution 90.0%, geometry 69.1%, high_drag 20.6%,
+    rear_separation 91.8%. Shift type matters, not just shift size.</p>
+  </section>
+
+  <section>
+    <h2>Seven weeks, honest scoreboard</h2>
+    <p class="sub">Pre-registered protocols, declared pass and fail bars.
+    Failed runs stay in the results.</p>
+    <table>
+      <tr><th>Week</th><th>Test</th><th>Result</th><th>Verdict</th></tr>
+      <tr><td>1</td><td>Reward-hacking expose</td><td>Claimed 0.2150 vs best true 0.2370</td><td class="pass">Lie proven</td></tr>
+      <tr><td>2</td><td>Localised conformal</td><td>low_drag 49.5%, gate 80%</td><td class="fail">FAIL</td></tr>
+      <tr><td>3</td><td>Disagreement and floor</td><td>low_drag 62.9%, high_drag 76.3%</td><td class="fail">FAIL</td></tr>
+      <tr><td>4</td><td>Active labels, simulation</td><td>89.6% at 15 labels, 93.8% at 20</td><td class="pass">PASS, sim</td></tr>
+      <tr><td>5</td><td>Verify-or-reject routing</td><td>Catch 70%, bar 90%</td><td class="fail">FAIL</td></tr>
+      <tr><td>6</td><td>No-accept routing</td><td>Catch 100%, 80 calls, 79 wasted, 1 delivered</td><td class="pass">Safety PASS</td></tr>
+      <tr><td>7</td><td>Queue ordering, active loop, sim</td><td>10 of 20 delivered, best label 0.2534</td><td class="fail">FAIL on waste</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Honest verdict and limits</h2>
+    <p class="sub">Solveto works on safety. It does not yet work on speed,
+    and it has not found a better car. No arm in seven weeks beat train
+    best Cd 0.2370.</p>
+    <ul>
+      <li><strong>No CFD was run.</strong> Week 4 and Week 7 solver labels
+      are simulations using held-out labels as stand-ins, labelled as such.</li>
+      <li><strong>Novel-design truth is unverified.</strong> kNN and held-out
+      values are proxies, never CFD truth.</li>
+      <li><strong>Safety is structural.</strong> Novel candidates cannot be
+      accepted without solver verification, so catch is 100% by policy.</li>
+      <li><strong>Efficiency is unsolved.</strong> Week 6 spent 80 solver
+      calls for 1 delivered candidate. Week 7 cut waste to 50%.</li>
+      <li><strong>Exact CFD replication is not feasible.</strong>
+      DrivAerML used proprietary morphing and roughly 160M-cell DDES.
+      A nearest-feasible RANS protocol is designed, not yet run.</li>
+    </ul>
+  </section>
+</div>
+
+<footer><div class="wrap">
+  Solveto. Solver plus veto. Data: DrivAerML by Neil Ashton and
+  collaborators, CC BY-SA 4.0. Name note: SolveTO, a Toronto civic app,
+  shares the spelling, and an EU trademark SOLVETO is registered in
+  Class 9 and 41. Lawyer clearance needed before branding spend.
+</div></footer>
+</body>
+</html>

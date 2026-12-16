@@ -1,0 +1,3502 @@
+{
+  "protocol": "pre-registered in week4_active_labels.py docstring",
+  "simulation_not_cfd": true,
+  "nominal_level": 0.9,
+  "budgets": [
+    5,
+    10,
+    15,
+    20
+  ],
+  "primary_arm": "combined",
+  "absurd_halfwidth_threshold": 0.025,
+  "splits": {
+    "full": {
+      "train_n": 400,
+      "val_n": 34,
+      "pool_n": 25,
+      "eval_n": 25,
+      "pool_runs": [
+        24,
+        26,
+        41,
+        59,
+        180,
+        187,
+        197,
+        199,
+        205,
+        207,
+        208,
+        210,
+        215,
+        222,
+        226,
+        263,
+        290,
+        350,
+        354,
+        363,
+        372,
+        424,
+        428,
+        429,
+        472
+      ],
+      "eval_runs": [
+        11,
+        12,
+        19,
+        20,
+        29,
+        55,
+        108,
+        124,
+        127,
+        133,
+        142,
+        158,
+        173,
+        188,
+        203,
+        258,
+        280,
+        284,
+        322,
+        337,
+        382,
+        387,
+        405,
+        410,
+        436
+      ],
+      "selections": {
+        "active": {
+          "5": {
+            "purchased_runs": [
+              24,
+              208,
+              226,
+              263,
+              354
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082053997,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.84,
+                "mean_halfwidth": 0.013353248082053999,
+                "eval_bias_pred_minus_true": 0.0029068361313512657,
+                "eval_mae": 0.007337629384405247,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082053999,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.013777059850592308,
+                "eval_bias_pred_minus_true": 0.0029068361313512657,
+                "eval_mae": 0.007337629384405247,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.96,
+                "mean_halfwidth": 0.013964448836686363,
+                "eval_bias_pred_minus_true": -0.0015326686381692334,
+                "eval_mae": 0.006109530640254416,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.96,
+                "mean_halfwidth": 0.01389442852161543,
+                "eval_bias_pred_minus_true": -0.0015326686381692334,
+                "eval_mae": 0.006109530640254416,
+                "veto_rate": 0.0,
+                "gate_pass": true
+              }
+            }
+          },
+          "10": {
+            "purchased_runs": [
+              24,
+              59,
+              187,
+              208,
+              215,
+              226,
+              263,
+              354,
+              372,
+              424
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082054,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.013353248082053997,
+                "eval_bias_pred_minus_true": 0.0007577226948758209,
+                "eval_mae": 0.006533792793161161,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082053997,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.96,
+                "mean_halfwidth": 0.01359527660576775,
+                "eval_bias_pred_minus_true": 0.0007577226948758209,
+                "eval_mae": 0.006533792793161161,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.012613409238948275,
+                "eval_bias_pred_minus_true": -0.0017758880023915934,
+                "eval_mae": 0.005706033095785596,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.012296341204950132,
+                "eval_bias_pred_minus_true": -0.0017758880023915934,
+                "eval_mae": 0.005706033095785596,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              }
+            }
+          },
+          "15": {
+            "purchased_runs": [
+              24,
+              59,
+              180,
+              187,
+              197,
+              199,
+              205,
+              208,
+              215,
+              226,
+              263,
+              354,
+              363,
+              372,
+              424
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082053999,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.96,
+                "mean_halfwidth": 0.013353248082053997,
+                "eval_bias_pred_minus_true": -0.00011555716664087612,
+                "eval_mae": 0.006289274431936485,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.01305834079055233,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.0,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.013210328453773379,
+                "eval_bias_pred_minus_true": -0.00011555716664087612,
+                "eval_mae": 0.006289274431936485,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.96,
+                "mean_halfwidth": 0.012961358242808287,
+                "eval_bias_pred_minus_true": -0.001493226346152845,
+                "eval_mae": 0.0058068059358362765,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.012390069670312453,
+                "eval_bias_pred_minus_true": -0.001493226346152845,
+                "eval_mae": 0.0058068059358362765,
+                "veto_rate": 0.0,
+                "gate_pass": true
+              }
+            }
+          },
+          "20": {
+            "purchased_runs": [
+              24,
+              26,
+              41,
+              59,
+              180,
+              187,
+              197,
+              199,
+              205,
+              207,
+              208,
+              210,
+              215,
+              222,
+              226,
+              263,
+              354,
+              363,
+              372,
+              424
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082053997,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.013353248082053997,
+                "eval_bias_pred_minus_true": 0.0002553824572996488,
+                "eval_mae": 0.006393137526639832,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013289998568267698,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.0131737680490956,
+                "eval_bias_pred_minus_true": 0.0002553824572996488,
+                "eval_mae": 0.006393137526639832,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.96,
+                "mean_halfwidth": 0.012999833180413676,
+                "eval_bias_pred_minus_true": -0.0015860873410927013,
+                "eval_mae": 0.005673941201115784,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.012720755985235553,
+                "eval_bias_pred_minus_true": -0.0015860873410927013,
+                "eval_mae": 0.005673941201115784,
+                "veto_rate": 0.0,
+                "gate_pass": true
+              }
+            }
+          }
+        },
+        "random": {
+          "5": {
+            "purchased_runs": [
+              41,
+              180,
+              208,
+              372,
+              472
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082053999,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082053999,
+                "eval_bias_pred_minus_true": -0.0020677281038310657,
+                "eval_mae": 0.006261861405012967,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082054,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.01335637452196549,
+                "eval_bias_pred_minus_true": -0.0020677281038310657,
+                "eval_mae": 0.006261861405012967,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.012576600577609958,
+                "eval_bias_pred_minus_true": -0.0022341614757384965,
+                "eval_mae": 0.0060797175175209195,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.012520463425545924,
+                "eval_bias_pred_minus_true": -0.0022341614757384965,
+                "eval_mae": 0.0060797175175209195,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              }
+            }
+          },
+          "10": {
+            "purchased_runs": [
+              26,
+              41,
+              180,
+              197,
+              199,
+              208,
+              210,
+              372,
+              429,
+              472
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082053997,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.96,
+                "mean_halfwidth": 0.013353248082053997,
+                "eval_bias_pred_minus_true": -7.285887539145498e-05,
+                "eval_mae": 0.006301229953486322,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082053997,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.01377851358882258,
+                "eval_bias_pred_minus_true": -7.285887539145498e-05,
+                "eval_mae": 0.006301229953486322,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.96,
+                "mean_halfwidth": 0.013532167892121501,
+                "eval_bias_pred_minus_true": -0.002133738851803625,
+                "eval_mae": 0.006429837902552637,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.96,
+                "mean_halfwidth": 0.013201099892189325,
+                "eval_bias_pred_minus_true": -0.002133738851803625,
+                "eval_mae": 0.006429837902552637,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              }
+            }
+          },
+          "15": {
+            "purchased_runs": [
+              24,
+              26,
+              41,
+              180,
+              197,
+              199,
+              205,
+              208,
+              210,
+              263,
+              354,
+              372,
+              424,
+              429,
+              472
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082053997,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.96,
+                "mean_halfwidth": 0.013353248082053997,
+                "eval_bias_pred_minus_true": 8.331200936454674e-05,
+                "eval_mae": 0.006344957801218003,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013289998568267715,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.013141429279554362,
+                "eval_bias_pred_minus_true": 8.331200936454674e-05,
+                "eval_mae": 0.006344957801218003,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.012726775534978365,
+                "eval_bias_pred_minus_true": -0.0018005560703464863,
+                "eval_mae": 0.00636960116288952,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.011841918115087644,
+                "eval_bias_pred_minus_true": -0.0018005560703464863,
+                "eval_mae": 0.00636960116288952,
+                "veto_rate": 0.0,
+                "gate_pass": true
+              }
+            }
+          },
+          "20": {
+            "purchased_runs": [
+              24,
+              26,
+              41,
+              180,
+              197,
+              199,
+              205,
+              207,
+              208,
+              210,
+              215,
+              263,
+              290,
+              350,
+              354,
+              363,
+              372,
+              424,
+              429,
+              472
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013353248082054,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.96,
+                "mean_halfwidth": 0.013353248082054,
+                "eval_bias_pred_minus_true": 9.103968404198581e-05,
+                "eval_mae": 0.006347121550127687,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.013289998568267698,
+                "eval_bias_pred_minus_true": -0.0020553950906003404,
+                "eval_mae": 0.006259394802366822,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.013142881611976824,
+                "eval_bias_pred_minus_true": 9.103968404198581e-05,
+                "eval_mae": 0.006347121550127687,
+                "veto_rate": 0.04,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.92,
+                "mean_halfwidth": 0.012858486124389364,
+                "eval_bias_pred_minus_true": -0.002167931278820843,
+                "eval_mae": 0.00618066181279471,
+                "veto_rate": 0.0,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.88,
+                "mean_halfwidth": 0.012744384464620699,
+                "eval_bias_pred_minus_true": -0.002167931278820843,
+                "eval_mae": 0.00618066181279471,
+                "veto_rate": 0.0,
+                "gate_pass": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "geometry": {
+      "train_n": 339,
+      "val_n": 48,
+      "pool_n": 49,
+      "eval_n": 48,
+      "pool_runs": [
+        5,
+        11,
+        25,
+        28,
+        29,
+        39,
+        45,
+        65,
+        105,
+        112,
+        121,
+        138,
+        142,
+        152,
+        154,
+        161,
+        173,
+        191,
+        226,
+        228,
+        231,
+        237,
+        246,
+        260,
+        280,
+        281,
+        288,
+        306,
+        324,
+        345,
+        357,
+        373,
+        379,
+        393,
+        395,
+        406,
+        409,
+        420,
+        430,
+        431,
+        439,
+        455,
+        466,
+        469,
+        477,
+        480,
+        489,
+        495,
+        497
+      ],
+      "eval_runs": [
+        43,
+        49,
+        53,
+        72,
+        75,
+        78,
+        88,
+        98,
+        102,
+        115,
+        120,
+        125,
+        129,
+        176,
+        186,
+        189,
+        193,
+        209,
+        213,
+        244,
+        250,
+        256,
+        258,
+        265,
+        276,
+        277,
+        292,
+        293,
+        297,
+        299,
+        311,
+        341,
+        347,
+        362,
+        366,
+        367,
+        369,
+        382,
+        389,
+        397,
+        412,
+        425,
+        433,
+        445,
+        447,
+        463,
+        470,
+        485
+      ],
+      "selections": {
+        "active": {
+          "5": {
+            "purchased_runs": [
+              11,
+              39,
+              173,
+              231,
+              495
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.4166666666666667,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": 0.014139566616099442,
+                "eval_mae": 0.014842284383676336,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": false
+              },
+              "recal": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.01609517209488692,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.048004084939196334,
+                "eval_bias_pred_minus_true": 0.014139566616099442,
+                "eval_mae": 0.014842284383676336,
+                "veto_rate": 0.9375,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.016197274258805367,
+                "eval_bias_pred_minus_true": -0.001733315791660808,
+                "eval_mae": 0.006536076345968936,
+                "veto_rate": 0.25,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.015319307170029823,
+                "eval_bias_pred_minus_true": -0.001733315791660808,
+                "eval_mae": 0.006536076345968936,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              }
+            }
+          },
+          "10": {
+            "purchased_runs": [
+              11,
+              29,
+              39,
+              173,
+              191,
+              231,
+              357,
+              379,
+              431,
+              495
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.5,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": 0.012038690078334968,
+                "eval_mae": 0.012919430038382626,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": false
+              },
+              "recal": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.016705624772065695,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.043663046997544974,
+                "eval_bias_pred_minus_true": 0.012038690078334968,
+                "eval_mae": 0.012919430038382626,
+                "veto_rate": 0.875,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014527014655098347,
+                "eval_bias_pred_minus_true": -0.0008476501312909233,
+                "eval_mae": 0.005943331266835495,
+                "veto_rate": 0.1875,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014505565952174402,
+                "eval_bias_pred_minus_true": -0.0008476501312909233,
+                "eval_mae": 0.005943331266835495,
+                "veto_rate": 0.1875,
+                "gate_pass": true
+              }
+            }
+          },
+          "15": {
+            "purchased_runs": [
+              11,
+              25,
+              29,
+              39,
+              65,
+              173,
+              191,
+              226,
+              231,
+              357,
+              379,
+              430,
+              431,
+              439,
+              495
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.7083333333333334,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": 0.007982369985467919,
+                "eval_mae": 0.009985307040064772,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": false
+              },
+              "recal": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.01670562477206569,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.03096059770085685,
+                "eval_bias_pred_minus_true": 0.007982369985467919,
+                "eval_mae": 0.009985307040064772,
+                "veto_rate": 0.6875,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.0153309838388667,
+                "eval_bias_pred_minus_true": -0.0007895932556037637,
+                "eval_mae": 0.0054771873440987605,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.012918982816651279,
+                "eval_bias_pred_minus_true": -0.0007895932556037637,
+                "eval_mae": 0.0054771873440987605,
+                "veto_rate": 0.1875,
+                "gate_pass": true
+              }
+            }
+          },
+          "20": {
+            "purchased_runs": [
+              11,
+              25,
+              29,
+              39,
+              65,
+              173,
+              191,
+              226,
+              228,
+              231,
+              306,
+              324,
+              357,
+              379,
+              393,
+              420,
+              430,
+              431,
+              439,
+              495
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.7083333333333334,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": 0.007273698584668531,
+                "eval_mae": 0.009556086728846731,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": false
+              },
+              "recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.017060440855832554,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.2708333333333333,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.02931806330658117,
+                "eval_bias_pred_minus_true": 0.007273698584668531,
+                "eval_mae": 0.009556086728846731,
+                "veto_rate": 0.6666666666666666,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.01505324880730157,
+                "eval_bias_pred_minus_true": -0.000505970627518154,
+                "eval_mae": 0.005417802689277956,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.013153004553609971,
+                "eval_bias_pred_minus_true": -0.000505970627518154,
+                "eval_mae": 0.005417802689277956,
+                "veto_rate": 0.1875,
+                "gate_pass": true
+              }
+            }
+          }
+        },
+        "random": {
+          "5": {
+            "purchased_runs": [
+              65,
+              161,
+              420,
+              431,
+              439
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.8958333333333334,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": 0.0012642951770502897,
+                "eval_mae": 0.0076862630782202936,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184462,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.02069955206013883,
+                "eval_bias_pred_minus_true": 0.0012642951770502897,
+                "eval_mae": 0.0076862630782202936,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.01675462036733868,
+                "eval_bias_pred_minus_true": -0.0028637695591263793,
+                "eval_mae": 0.007464723342449198,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015969328556188305,
+                "eval_bias_pred_minus_true": -0.0028637695591263793,
+                "eval_mae": 0.007464723342449198,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              }
+            }
+          },
+          "10": {
+            "purchased_runs": [
+              25,
+              65,
+              161,
+              191,
+              237,
+              260,
+              324,
+              420,
+              431,
+              439
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184563,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.8958333333333334,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": -0.0003201216901805298,
+                "eval_mae": 0.007498725758027622,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184563,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.018361350658453814,
+                "eval_bias_pred_minus_true": -0.0003201216901805298,
+                "eval_mae": 0.007498725758027622,
+                "veto_rate": 0.3541666666666667,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.01660429964713363,
+                "eval_bias_pred_minus_true": -0.002871779902719893,
+                "eval_mae": 0.007628514547648455,
+                "veto_rate": 0.25,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.01622082978590894,
+                "eval_bias_pred_minus_true": -0.002871779902719893,
+                "eval_mae": 0.007628514547648455,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              }
+            }
+          },
+          "15": {
+            "purchased_runs": [
+              5,
+              25,
+              28,
+              65,
+              161,
+              191,
+              237,
+              260,
+              324,
+              395,
+              420,
+              431,
+              439,
+              466,
+              497
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184566,
+                "eval_bias_pred_minus_true": -0.0015073013773178052,
+                "eval_mae": 0.0075399924613151455,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015568957773748676,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.016257726579502214,
+                "eval_bias_pred_minus_true": -0.0015073013773178052,
+                "eval_mae": 0.0075399924613151455,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.01459230648604042,
+                "eval_bias_pred_minus_true": -0.0025000953863698046,
+                "eval_mae": 0.007694305037983071,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.014213006163382195,
+                "eval_bias_pred_minus_true": -0.0025000953863698046,
+                "eval_mae": 0.007694305037983071,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              }
+            }
+          },
+          "20": {
+            "purchased_runs": [
+              5,
+              25,
+              28,
+              65,
+              154,
+              161,
+              191,
+              228,
+              231,
+              237,
+              260,
+              324,
+              357,
+              395,
+              420,
+              431,
+              439,
+              466,
+              495,
+              497
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184462,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.8958333333333334,
+                "mean_halfwidth": 0.015750177682184455,
+                "eval_bias_pred_minus_true": -0.00032018545556816654,
+                "eval_mae": 0.00749872310113647,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.015750177682184563,
+                "eval_bias_pred_minus_true": -0.00293929200035914,
+                "eval_mae": 0.007835582788790265,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.018037292892174386,
+                "eval_bias_pred_minus_true": -0.00032018545556816654,
+                "eval_mae": 0.00749872310113647,
+                "veto_rate": 0.3333333333333333,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.014600437911389394,
+                "eval_bias_pred_minus_true": -0.0019515337153418512,
+                "eval_mae": 0.006812924483925978,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.014183390281477748,
+                "eval_bias_pred_minus_true": -0.0019515337153418512,
+                "eval_mae": 0.006812924483925978,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "high_drag": {
+      "train_n": 339,
+      "val_n": 48,
+      "pool_n": 49,
+      "eval_n": 48,
+      "pool_runs": [
+        1,
+        8,
+        11,
+        14,
+        18,
+        19,
+        29,
+        47,
+        79,
+        82,
+        112,
+        123,
+        126,
+        129,
+        132,
+        135,
+        138,
+        163,
+        184,
+        186,
+        190,
+        196,
+        206,
+        226,
+        245,
+        247,
+        250,
+        299,
+        307,
+        320,
+        333,
+        360,
+        367,
+        379,
+        381,
+        390,
+        391,
+        412,
+        417,
+        420,
+        431,
+        445,
+        454,
+        461,
+        469,
+        477,
+        491,
+        495,
+        500
+      ],
+      "eval_runs": [
+        22,
+        39,
+        44,
+        49,
+        53,
+        56,
+        69,
+        77,
+        78,
+        88,
+        108,
+        115,
+        122,
+        143,
+        148,
+        155,
+        165,
+        173,
+        181,
+        204,
+        210,
+        216,
+        219,
+        234,
+        239,
+        243,
+        258,
+        275,
+        277,
+        292,
+        303,
+        318,
+        324,
+        343,
+        350,
+        352,
+        357,
+        371,
+        377,
+        387,
+        408,
+        414,
+        429,
+        436,
+        439,
+        452,
+        465,
+        490
+      ],
+      "selections": {
+        "active": {
+          "5": {
+            "purchased_runs": [
+              29,
+              47,
+              186,
+              412,
+              495
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.01917095179116032,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.5208333333333334,
+                "mean_halfwidth": 0.019170951791160316,
+                "eval_bias_pred_minus_true": 0.013298251861119534,
+                "eval_mae": 0.015098509304374652,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": false
+              },
+              "recal": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.019170951791160348,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.0925775775466362,
+                "eval_bias_pred_minus_true": 0.013298251861119534,
+                "eval_mae": 0.015098509304374652,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.014793307351324905,
+                "eval_bias_pred_minus_true": -0.007929553436376104,
+                "eval_mae": 0.009462654651985949,
+                "veto_rate": 0.2916666666666667,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9166666666666666,
+                "mean_halfwidth": 0.01458011141164592,
+                "eval_bias_pred_minus_true": -0.007929553436376104,
+                "eval_mae": 0.009462654651985949,
+                "veto_rate": 0.2916666666666667,
+                "gate_pass": true
+              }
+            }
+          },
+          "10": {
+            "purchased_runs": [
+              11,
+              29,
+              47,
+              186,
+              226,
+              299,
+              379,
+              412,
+              431,
+              495
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.019170951791160313,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.6041666666666666,
+                "mean_halfwidth": 0.019170951791160316,
+                "eval_bias_pred_minus_true": 0.011028759791909135,
+                "eval_mae": 0.01304433883204025,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": false
+              },
+              "recal": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.019978572174782352,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.4166666666666667,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.08676692167872074,
+                "eval_bias_pred_minus_true": 0.011028759791909135,
+                "eval_mae": 0.01304433883204025,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.013966878208992409,
+                "eval_bias_pred_minus_true": -0.006425373442782205,
+                "eval_mae": 0.007953094804268352,
+                "veto_rate": 0.2708333333333333,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.01377868024309351,
+                "eval_bias_pred_minus_true": -0.006425373442782205,
+                "eval_mae": 0.007953094804268352,
+                "veto_rate": 0.2708333333333333,
+                "gate_pass": true
+              }
+            }
+          },
+          "15": {
+            "purchased_runs": [
+              11,
+              29,
+              47,
+              129,
+              135,
+              186,
+              226,
+              247,
+              250,
+              299,
+              379,
+              412,
+              431,
+              491,
+              495
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.019170951791160292,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.6875,
+                "mean_halfwidth": 0.019170951791160292,
+                "eval_bias_pred_minus_true": 0.0076605038637740245,
+                "eval_mae": 0.010330109140264613,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": false
+              },
+              "recal": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.020070071506340544,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.4166666666666667,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.07777169398396877,
+                "eval_bias_pred_minus_true": 0.0076605038637740245,
+                "eval_mae": 0.010330109140264613,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.01347597277855289,
+                "eval_bias_pred_minus_true": -0.005412855331379321,
+                "eval_mae": 0.007442070239908487,
+                "veto_rate": 0.25,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.013336698261107458,
+                "eval_bias_pred_minus_true": -0.005412855331379321,
+                "eval_mae": 0.007442070239908487,
+                "veto_rate": 0.25,
+                "gate_pass": true
+              }
+            }
+          },
+          "20": {
+            "purchased_runs": [
+              1,
+              11,
+              29,
+              47,
+              129,
+              135,
+              186,
+              190,
+              226,
+              247,
+              250,
+              299,
+              307,
+              379,
+              412,
+              431,
+              454,
+              469,
+              491,
+              495
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.019170951791160323,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.7916666666666666,
+                "mean_halfwidth": 0.019170951791160323,
+                "eval_bias_pred_minus_true": 0.005574428312276212,
+                "eval_mae": 0.00883063437282459,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": false
+              },
+              "recal": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.020070071506340575,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.4166666666666667,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.07242543571328208,
+                "eval_bias_pred_minus_true": 0.005574428312276212,
+                "eval_mae": 0.00883063437282459,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.9166666666666666,
+                "mean_halfwidth": 0.012805065937823318,
+                "eval_bias_pred_minus_true": -0.005780243723863595,
+                "eval_mae": 0.006769319521488539,
+                "veto_rate": 0.2708333333333333,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9166666666666666,
+                "mean_halfwidth": 0.012475549643987468,
+                "eval_bias_pred_minus_true": -0.005780243723863595,
+                "eval_mae": 0.006769319521488539,
+                "veto_rate": 0.2708333333333333,
+                "gate_pass": true
+              }
+            }
+          }
+        },
+        "random": {
+          "5": {
+            "purchased_runs": [
+              47,
+              135,
+              412,
+              420,
+              431
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.01917095179116032,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.8333333333333334,
+                "mean_halfwidth": 0.019170951791160316,
+                "eval_bias_pred_minus_true": 0.0048720128699151636,
+                "eval_mae": 0.00841470397907799,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.019170951791160316,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.07062526391917591,
+                "eval_bias_pred_minus_true": 0.0048720128699151636,
+                "eval_mae": 0.00841470397907799,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.01560864017451874,
+                "eval_bias_pred_minus_true": -0.011794555786889496,
+                "eval_mae": 0.011905004219129623,
+                "veto_rate": 0.3541666666666667,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.6875,
+                "mean_halfwidth": 0.014407055613810754,
+                "eval_bias_pred_minus_true": -0.011794555786889496,
+                "eval_mae": 0.011905004219129623,
+                "veto_rate": 0.3541666666666667,
+                "gate_pass": false
+              }
+            }
+          },
+          "10": {
+            "purchased_runs": [
+              11,
+              47,
+              135,
+              163,
+              196,
+              226,
+              307,
+              412,
+              420,
+              431
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.019170951791160348,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.8333333333333334,
+                "mean_halfwidth": 0.019170951791160348,
+                "eval_bias_pred_minus_true": 0.004565922527920639,
+                "eval_mae": 0.008274412572330499,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.02057810914192466,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.4166666666666667,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.06984080622238226,
+                "eval_bias_pred_minus_true": 0.004565922527920639,
+                "eval_mae": 0.008274412572330499,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.875,
+                "mean_halfwidth": 0.01420302325475742,
+                "eval_bias_pred_minus_true": -0.010233610364327137,
+                "eval_mae": 0.01070279465693002,
+                "veto_rate": 0.3541666666666667,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.875,
+                "mean_halfwidth": 0.014133480924894146,
+                "eval_bias_pred_minus_true": -0.010233610364327137,
+                "eval_mae": 0.01070279465693002,
+                "veto_rate": 0.3541666666666667,
+                "gate_pass": true
+              }
+            }
+          },
+          "15": {
+            "purchased_runs": [
+              1,
+              11,
+              14,
+              47,
+              135,
+              163,
+              196,
+              226,
+              307,
+              381,
+              412,
+              420,
+              431,
+              454,
+              500
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.01917095179116032,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.01917095179116032,
+                "eval_bias_pred_minus_true": 0.0019253367070121024,
+                "eval_mae": 0.007208111404202653,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.01997857217478236,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.4166666666666667,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.061892766526066935,
+                "eval_bias_pred_minus_true": 0.0019253367070121024,
+                "eval_mae": 0.007208111404202653,
+                "veto_rate": 0.9791666666666666,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.9166666666666666,
+                "mean_halfwidth": 0.014157943650975743,
+                "eval_bias_pred_minus_true": -0.008802838199499107,
+                "eval_mae": 0.009236036619243047,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.8958333333333334,
+                "mean_halfwidth": 0.013636527784701098,
+                "eval_bias_pred_minus_true": -0.008802838199499107,
+                "eval_mae": 0.009236036619243047,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              }
+            }
+          },
+          "20": {
+            "purchased_runs": [
+              1,
+              11,
+              14,
+              47,
+              132,
+              135,
+              163,
+              186,
+              190,
+              196,
+              226,
+              307,
+              333,
+              381,
+              412,
+              420,
+              431,
+              454,
+              495,
+              500
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.019170951791160323,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.9166666666666666,
+                "mean_halfwidth": 0.019170951791160323,
+                "eval_bias_pred_minus_true": 0.00256231073025258,
+                "eval_mae": 0.00741018400744422,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.02057810914192491,
+                "eval_bias_pred_minus_true": -0.016285809945388155,
+                "eval_mae": 0.016285809945388155,
+                "veto_rate": 0.4166666666666667,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.06375710272958886,
+                "eval_bias_pred_minus_true": 0.00256231073025258,
+                "eval_mae": 0.00741018400744422,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.01319282252415783,
+                "eval_bias_pred_minus_true": -0.007085978923819988,
+                "eval_mae": 0.008765994149561305,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.8333333333333334,
+                "mean_halfwidth": 0.012789493152481651,
+                "eval_bias_pred_minus_true": -0.007085978923819988,
+                "eval_mae": 0.008765994149561305,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "low_drag": {
+      "train_n": 339,
+      "val_n": 48,
+      "pool_n": 49,
+      "eval_n": 48,
+      "pool_runs": [
+        3,
+        5,
+        10,
+        17,
+        27,
+        31,
+        43,
+        50,
+        81,
+        85,
+        106,
+        114,
+        116,
+        124,
+        128,
+        131,
+        144,
+        166,
+        188,
+        194,
+        198,
+        213,
+        222,
+        237,
+        253,
+        262,
+        267,
+        288,
+        298,
+        308,
+        319,
+        345,
+        349,
+        366,
+        369,
+        383,
+        388,
+        392,
+        415,
+        416,
+        426,
+        440,
+        456,
+        462,
+        470,
+        472,
+        489,
+        492,
+        496
+      ],
+      "eval_runs": [
+        38,
+        45,
+        48,
+        60,
+        62,
+        67,
+        70,
+        76,
+        80,
+        94,
+        102,
+        107,
+        109,
+        158,
+        159,
+        162,
+        178,
+        179,
+        183,
+        220,
+        225,
+        228,
+        235,
+        242,
+        244,
+        246,
+        269,
+        279,
+        281,
+        284,
+        289,
+        302,
+        309,
+        321,
+        330,
+        331,
+        340,
+        355,
+        359,
+        373,
+        389,
+        409,
+        419,
+        430,
+        437,
+        449,
+        468,
+        483
+      ],
+      "selections": {
+        "active": {
+          "5": {
+            "purchased_runs": [
+              10,
+              43,
+              114,
+              131,
+              213
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.6458333333333334,
+                "mean_halfwidth": 0.016332467005087645,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.3125,
+                "gate_pass": false
+              },
+              "centre": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.016332467005087642,
+                "eval_bias_pred_minus_true": -0.006466408953889335,
+                "eval_mae": 0.007228923566012565,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.75,
+                "mean_halfwidth": 0.01773160369952691,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.3541666666666667,
+                "gate_pass": false
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.060418560440253094,
+                "eval_bias_pred_minus_true": -0.006466408953889335,
+                "eval_mae": 0.007228923566012565,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.7916666666666666,
+                "mean_halfwidth": 0.013578684107160746,
+                "eval_bias_pred_minus_true": 0.009978538100541593,
+                "eval_mae": 0.010192511618622328,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": false
+              },
+              "combined": {
+                "coverage": 0.6875,
+                "mean_halfwidth": 0.01292666991971072,
+                "eval_bias_pred_minus_true": 0.009978538100541593,
+                "eval_mae": 0.010192511618622328,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": false
+              }
+            }
+          },
+          "10": {
+            "purchased_runs": [
+              5,
+              10,
+              43,
+              114,
+              124,
+              131,
+              166,
+              198,
+              213,
+              489
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.6458333333333334,
+                "mean_halfwidth": 0.01633246700508768,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.3125,
+                "gate_pass": false
+              },
+              "centre": {
+                "coverage": 0.875,
+                "mean_halfwidth": 0.01633246700508768,
+                "eval_bias_pred_minus_true": -0.006129039204724073,
+                "eval_mae": 0.006975896254138619,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.7916666666666666,
+                "mean_halfwidth": 0.018462536751666963,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.375,
+                "gate_pass": false
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.05934464736557315,
+                "eval_bias_pred_minus_true": -0.006129039204724073,
+                "eval_mae": 0.006975896254138619,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.011692661884207261,
+                "eval_bias_pred_minus_true": 0.00669089268117081,
+                "eval_mae": 0.007360457746109727,
+                "veto_rate": 0.1875,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.011364491349288316,
+                "eval_bias_pred_minus_true": 0.00669089268117081,
+                "eval_mae": 0.007360457746109727,
+                "veto_rate": 0.1875,
+                "gate_pass": true
+              }
+            }
+          },
+          "15": {
+            "purchased_runs": [
+              5,
+              10,
+              43,
+              81,
+              85,
+              114,
+              124,
+              131,
+              166,
+              198,
+              213,
+              298,
+              308,
+              345,
+              489
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.6458333333333334,
+                "mean_halfwidth": 0.01633246700508768,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.3125,
+                "gate_pass": false
+              },
+              "centre": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.01633246700508768,
+                "eval_bias_pred_minus_true": -0.006997616091053037,
+                "eval_mae": 0.007628301147224848,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.018690558359711795,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.375,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.06018012625778846,
+                "eval_bias_pred_minus_true": -0.006997616091053037,
+                "eval_mae": 0.007628301147224848,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.9166666666666666,
+                "mean_halfwidth": 0.01175388173487127,
+                "eval_bias_pred_minus_true": 0.005227457121395516,
+                "eval_mae": 0.006157298231782258,
+                "veto_rate": 0.16666666666666666,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.8958333333333334,
+                "mean_halfwidth": 0.011333349159457504,
+                "eval_bias_pred_minus_true": 0.005227457121395516,
+                "eval_mae": 0.006157298231782258,
+                "veto_rate": 0.16666666666666666,
+                "gate_pass": true
+              }
+            }
+          },
+          "20": {
+            "purchased_runs": [
+              5,
+              10,
+              43,
+              81,
+              85,
+              114,
+              124,
+              131,
+              144,
+              166,
+              198,
+              213,
+              262,
+              298,
+              308,
+              345,
+              369,
+              392,
+              426,
+              489
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.6458333333333334,
+                "mean_halfwidth": 0.01633246700508768,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.3125,
+                "gate_pass": false
+              },
+              "centre": {
+                "coverage": 0.875,
+                "mean_halfwidth": 0.01633246700508768,
+                "eval_bias_pred_minus_true": -0.005805308945360687,
+                "eval_mae": 0.006760104082921266,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.8958333333333334,
+                "mean_halfwidth": 0.020057141929557886,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.4166666666666667,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.05677219117366906,
+                "eval_bias_pred_minus_true": -0.005805308945360687,
+                "eval_mae": 0.006760104082921266,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.011132632269642562,
+                "eval_bias_pred_minus_true": 0.00466207093715788,
+                "eval_mae": 0.005530761371892669,
+                "veto_rate": 0.125,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9375,
+                "mean_halfwidth": 0.010948841889913885,
+                "eval_bias_pred_minus_true": 0.00466207093715788,
+                "eval_mae": 0.005530761371892669,
+                "veto_rate": 0.125,
+                "gate_pass": true
+              }
+            }
+          }
+        },
+        "random": {
+          "5": {
+            "purchased_runs": [
+              50,
+              131,
+              392,
+              416,
+              426
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.6458333333333334,
+                "mean_halfwidth": 0.01633246700508764,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.3125,
+                "gate_pass": false
+              },
+              "centre": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.01633246700508764,
+                "eval_bias_pred_minus_true": -0.002619887062960956,
+                "eval_mae": 0.005118999326246363,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.7916666666666666,
+                "mean_halfwidth": 0.01827177325102836,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.375,
+                "gate_pass": false
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.04847128474052259,
+                "eval_bias_pred_minus_true": -0.002619887062960956,
+                "eval_mae": 0.005118999326246363,
+                "veto_rate": 0.9791666666666666,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.875,
+                "mean_halfwidth": 0.014279260806261513,
+                "eval_bias_pred_minus_true": 0.009315784567831513,
+                "eval_mae": 0.009381040928081156,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.7708333333333334,
+                "mean_halfwidth": 0.013038175148803344,
+                "eval_bias_pred_minus_true": 0.009315784567831513,
+                "eval_mae": 0.009381040928081156,
+                "veto_rate": 0.3125,
+                "gate_pass": false
+              }
+            }
+          },
+          "10": {
+            "purchased_runs": [
+              10,
+              50,
+              131,
+              166,
+              213,
+              237,
+              298,
+              392,
+              416,
+              426
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.6458333333333334,
+                "mean_halfwidth": 0.01633246700508768,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.3125,
+                "gate_pass": false
+              },
+              "centre": {
+                "coverage": 0.9166666666666666,
+                "mean_halfwidth": 0.01633246700508768,
+                "eval_bias_pred_minus_true": -0.004401976657726866,
+                "eval_mae": 0.005916689771651637,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.875,
+                "mean_halfwidth": 0.019752297853877825,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.05384707369573618,
+                "eval_bias_pred_minus_true": -0.004401976657726866,
+                "eval_mae": 0.005916689771651637,
+                "veto_rate": 1.0,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.013168445075488228,
+                "eval_bias_pred_minus_true": 0.007092441040652445,
+                "eval_mae": 0.008227677980597545,
+                "veto_rate": 0.2708333333333333,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.8333333333333334,
+                "mean_halfwidth": 0.01230924877693918,
+                "eval_bias_pred_minus_true": 0.007092441040652445,
+                "eval_mae": 0.008227677980597545,
+                "veto_rate": 0.2708333333333333,
+                "gate_pass": true
+              }
+            }
+          },
+          "15": {
+            "purchased_runs": [
+              3,
+              10,
+              17,
+              50,
+              131,
+              166,
+              213,
+              237,
+              298,
+              369,
+              392,
+              416,
+              426,
+              456,
+              496
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.6458333333333334,
+                "mean_halfwidth": 0.016332467005087642,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.3125,
+                "gate_pass": false
+              },
+              "centre": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.016332467005087642,
+                "eval_bias_pred_minus_true": -0.0027034206650888835,
+                "eval_mae": 0.005146843860289006,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.018800473832994467,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.375,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.048507372614662904,
+                "eval_bias_pred_minus_true": -0.0027034206650888835,
+                "eval_mae": 0.005146843860289006,
+                "veto_rate": 0.9791666666666666,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.012390128097855592,
+                "eval_bias_pred_minus_true": 0.006926186167038297,
+                "eval_mae": 0.007972819948109005,
+                "veto_rate": 0.2708333333333333,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.8125,
+                "mean_halfwidth": 0.011461905888899046,
+                "eval_bias_pred_minus_true": 0.006926186167038297,
+                "eval_mae": 0.007972819948109005,
+                "veto_rate": 0.2708333333333333,
+                "gate_pass": true
+              }
+            }
+          },
+          "20": {
+            "purchased_runs": [
+              3,
+              10,
+              17,
+              50,
+              128,
+              131,
+              166,
+              194,
+              198,
+              213,
+              237,
+              298,
+              319,
+              369,
+              392,
+              416,
+              426,
+              456,
+              492,
+              496
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.6458333333333334,
+                "mean_halfwidth": 0.016332467005087645,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.3125,
+                "gate_pass": false
+              },
+              "centre": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.01633246700508764,
+                "eval_bias_pred_minus_true": -0.0013468376905275126,
+                "eval_mae": 0.004760937430165583,
+                "veto_rate": 0.3125,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.875,
+                "mean_halfwidth": 0.019752297853877828,
+                "eval_bias_pred_minus_true": 0.014274394426907755,
+                "eval_mae": 0.014274394426907755,
+                "veto_rate": 0.3958333333333333,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.04539468851734688,
+                "eval_bias_pred_minus_true": -0.0013468376905275126,
+                "eval_mae": 0.004760937430165583,
+                "veto_rate": 0.9583333333333334,
+                "gate_pass": false
+              },
+              "retrain": {
+                "coverage": 0.8541666666666666,
+                "mean_halfwidth": 0.012367148535051184,
+                "eval_bias_pred_minus_true": 0.006825064123606624,
+                "eval_mae": 0.007610642131417165,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.8333333333333334,
+                "mean_halfwidth": 0.011625611784281112,
+                "eval_bias_pred_minus_true": 0.006825064123606624,
+                "eval_mae": 0.007610642131417165,
+                "veto_rate": 0.22916666666666666,
+                "gate_pass": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "rear_separation": {
+      "train_n": 339,
+      "val_n": 48,
+      "pool_n": 49,
+      "eval_n": 48,
+      "pool_runs": [
+        2,
+        5,
+        10,
+        17,
+        25,
+        30,
+        41,
+        50,
+        87,
+        89,
+        105,
+        120,
+        121,
+        124,
+        125,
+        131,
+        139,
+        166,
+        187,
+        189,
+        194,
+        212,
+        217,
+        240,
+        253,
+        259,
+        276,
+        289,
+        302,
+        332,
+        340,
+        354,
+        359,
+        393,
+        396,
+        402,
+        404,
+        407,
+        413,
+        422,
+        430,
+        449,
+        455,
+        462,
+        476,
+        480,
+        489,
+        493,
+        496
+      ],
+      "eval_runs": [
+        38,
+        43,
+        48,
+        52,
+        54,
+        60,
+        65,
+        72,
+        80,
+        102,
+        103,
+        110,
+        116,
+        144,
+        148,
+        158,
+        178,
+        180,
+        185,
+        213,
+        220,
+        231,
+        237,
+        242,
+        244,
+        246,
+        278,
+        279,
+        281,
+        288,
+        293,
+        311,
+        336,
+        342,
+        345,
+        348,
+        349,
+        361,
+        382,
+        400,
+        406,
+        409,
+        423,
+        443,
+        444,
+        451,
+        468,
+        486
+      ],
+      "selections": {
+        "active": {
+          "5": {
+            "purchased_runs": [
+              2,
+              120,
+              125,
+              139,
+              430
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.01438826689776654,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.8958333333333334,
+                "mean_halfwidth": 0.01438826689776654,
+                "eval_bias_pred_minus_true": 0.006895152049010997,
+                "eval_mae": 0.00799774755924738,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014379761466114145,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9583333333333334,
+                "mean_halfwidth": 0.016835760847976167,
+                "eval_bias_pred_minus_true": 0.006895152049010997,
+                "eval_mae": 0.00799774755924738,
+                "veto_rate": 0.25,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.013631662807296977,
+                "eval_bias_pred_minus_true": 0.0021146490889784376,
+                "eval_mae": 0.005386986440450655,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.013466348356771877,
+                "eval_bias_pred_minus_true": 0.0021146490889784376,
+                "eval_mae": 0.005386986440450655,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              }
+            }
+          },
+          "10": {
+            "purchased_runs": [
+              2,
+              10,
+              25,
+              120,
+              125,
+              131,
+              139,
+              217,
+              430,
+              489
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766544,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766544,
+                "eval_bias_pred_minus_true": 0.002312097796685694,
+                "eval_mae": 0.005572778567649861,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014379761466114143,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.013632743422438276,
+                "eval_bias_pred_minus_true": 0.002312097796685694,
+                "eval_mae": 0.005572778567649861,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.013812628608677343,
+                "eval_bias_pred_minus_true": 0.0018854179095548842,
+                "eval_mae": 0.0053810768403900556,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.0134433728003491,
+                "eval_bias_pred_minus_true": 0.0018854179095548842,
+                "eval_mae": 0.0053810768403900556,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              }
+            }
+          },
+          "15": {
+            "purchased_runs": [
+              2,
+              10,
+              25,
+              50,
+              89,
+              120,
+              125,
+              131,
+              139,
+              189,
+              217,
+              393,
+              430,
+              489,
+              493
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766544,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.01438826689776654,
+                "eval_bias_pred_minus_true": 0.002200241961859044,
+                "eval_mae": 0.0055261719698054225,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.013048819645924836,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.012961967085496906,
+                "eval_bias_pred_minus_true": 0.002200241961859044,
+                "eval_mae": 0.0055261719698054225,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.013811456520850947,
+                "eval_bias_pred_minus_true": 0.0016802760288018674,
+                "eval_mae": 0.0053194513056722655,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.01338599402396993,
+                "eval_bias_pred_minus_true": 0.0016802760288018674,
+                "eval_mae": 0.0053194513056722655,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              }
+            }
+          },
+          "20": {
+            "purchased_runs": [
+              2,
+              10,
+              25,
+              50,
+              87,
+              89,
+              120,
+              124,
+              125,
+              131,
+              139,
+              189,
+              217,
+              276,
+              393,
+              402,
+              430,
+              462,
+              489,
+              493
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766538,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766544,
+                "eval_bias_pred_minus_true": 0.0015235130625144294,
+                "eval_mae": 0.005265088963066964,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.013048819645924812,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.013164402614749082,
+                "eval_bias_pred_minus_true": 0.0015235130625144294,
+                "eval_mae": 0.005265088963066964,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.013948354715064018,
+                "eval_bias_pred_minus_true": 0.002048001645452558,
+                "eval_mae": 0.0049342821921430574,
+                "veto_rate": 0.1875,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.01369936224294646,
+                "eval_bias_pred_minus_true": 0.002048001645452558,
+                "eval_mae": 0.0049342821921430574,
+                "veto_rate": 0.1875,
+                "gate_pass": true
+              }
+            }
+          }
+        },
+        "random": {
+          "5": {
+            "purchased_runs": [
+              50,
+              131,
+              407,
+              422,
+              430
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766544,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766544,
+                "eval_bias_pred_minus_true": 0.0014771885418856875,
+                "eval_mae": 0.005247717267831186,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014379761466114143,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014608201155717556,
+                "eval_bias_pred_minus_true": 0.0014771885418856875,
+                "eval_mae": 0.005247717267831186,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.014730081603667575,
+                "eval_bias_pred_minus_true": 0.0015085275712506709,
+                "eval_mae": 0.0051155908702736,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.013881573264405886,
+                "eval_bias_pred_minus_true": 0.0015085275712506709,
+                "eval_mae": 0.0051155908702736,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              }
+            }
+          },
+          "10": {
+            "purchased_runs": [
+              10,
+              50,
+              131,
+              166,
+              212,
+              240,
+              302,
+              407,
+              422,
+              430
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766544,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766538,
+                "eval_bias_pred_minus_true": -0.0013657703868317033,
+                "eval_mae": 0.004814896098667904,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766544,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.01812897960146776,
+                "eval_bias_pred_minus_true": -0.0013657703868317033,
+                "eval_mae": 0.004814896098667904,
+                "veto_rate": 0.2708333333333333,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.014217676454428943,
+                "eval_bias_pred_minus_true": 0.0007322271431062193,
+                "eval_mae": 0.005004135401558334,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.013835461263504753,
+                "eval_bias_pred_minus_true": 0.0007322271431062193,
+                "eval_mae": 0.005004135401558334,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              }
+            }
+          },
+          "15": {
+            "purchased_runs": [
+              2,
+              10,
+              17,
+              50,
+              131,
+              166,
+              212,
+              240,
+              302,
+              396,
+              407,
+              422,
+              430,
+              455,
+              496
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766509,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766505,
+                "eval_bias_pred_minus_true": -4.880349228368145e-05,
+                "eval_mae": 0.0048021538038408315,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014379761466114145,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014490393964041165,
+                "eval_bias_pred_minus_true": -4.880349228368145e-05,
+                "eval_mae": 0.0048021538038408315,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.014626928033049304,
+                "eval_bias_pred_minus_true": 0.0012335286767591411,
+                "eval_mae": 0.005020290977184682,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.014146467402185814,
+                "eval_bias_pred_minus_true": 0.0012335286767591411,
+                "eval_mae": 0.005020290977184682,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              }
+            }
+          },
+          "20": {
+            "purchased_runs": [
+              2,
+              10,
+              17,
+              50,
+              125,
+              131,
+              166,
+              189,
+              194,
+              212,
+              240,
+              302,
+              340,
+              396,
+              407,
+              422,
+              430,
+              455,
+              493,
+              496
+            ],
+            "arms": {
+              "baseline_C": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766544,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014388266897766544,
+                "eval_bias_pred_minus_true": 0.001286533476969239,
+                "eval_mae": 0.005176221618487517,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014379761466114145,
+                "eval_bias_pred_minus_true": 0.0016709756259638737,
+                "eval_mae": 0.005320387424360505,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "centre_recal": {
+                "coverage": 0.9791666666666666,
+                "mean_halfwidth": 0.014701090451911751,
+                "eval_bias_pred_minus_true": 0.001286533476969239,
+                "eval_mae": 0.005176221618487517,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "retrain": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.015038943899308673,
+                "eval_bias_pred_minus_true": 0.0013233741621296528,
+                "eval_mae": 0.005099606982775663,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              },
+              "combined": {
+                "coverage": 1.0,
+                "mean_halfwidth": 0.014709633685317601,
+                "eval_bias_pred_minus_true": 0.0013233741621296528,
+                "eval_mae": 0.005099606982775663,
+                "veto_rate": 0.20833333333333334,
+                "gate_pass": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "predeclared_verdict": {
+    "success": true,
+    "near_success": true,
+    "detail": {
+      "5": {
+        "active_combined_coverage": 0.6875,
+        "active_combined_halfwidth": 0.01292666991971072,
+        "random_combined_coverage": 0.7708333333333334,
+        "beats_random_pp": -8.333333333333337,
+        "success": false,
+        "near_success": false
+      },
+      "10": {
+        "active_combined_coverage": 0.8125,
+        "active_combined_halfwidth": 0.011364491349288316,
+        "random_combined_coverage": 0.8333333333333334,
+        "beats_random_pp": -2.083333333333337,
+        "success": false,
+        "near_success": false
+      },
+      "15": {
+        "active_combined_coverage": 0.8958333333333334,
+        "active_combined_halfwidth": 0.011333349159457504,
+        "random_combined_coverage": 0.8125,
+        "beats_random_pp": 8.333333333333337,
+        "success": true,
+        "near_success": true
+      },
+      "20": {
+        "active_combined_coverage": 0.9375,
+        "active_combined_halfwidth": 0.010948841889913885,
+        "random_combined_coverage": 0.8333333333333334,
+        "beats_random_pp": 10.416666666666663,
+        "success": true,
+        "near_success": true
+      }
+    }
+  },
+  "optimiser_after_active": {
+    "hist_gradient_boosting": {
+      "none": {
+        "purchased_runs": [],
+        "claimed_cd_pred": 0.23718262962959558,
+        "halfwidth_C": 0.0123580833145423,
+        "U90_C": 0.24954071294413788,
+        "d5": 3.1319646440973554,
+        "veto_flagged": false,
+        "claimed_below_best_true_cd": false,
+        "knn5_heldout_proxy_cd": 0.26539004191736987,
+        "gap_proxy_minus_claimed": 0.02820741228777429,
+        "proxy_inside_interval": false,
+        "design": {
+          "Vehicle_Length": 196.72416461161296,
+          "Vehicle_Width": -87.91117612635931,
+          "Vehicle_Height": 43.147263839912476,
+          "Front_Overhang": -32.38927863328221,
+          "Front_Planview": -25.154084530661347,
+          "Hood_Angle": 33.86043675479973,
+          "Approach_Angle": -10.260922551495682,
+          "Windscreen_Angle": -70.0275637219942,
+          "Greenhouse_Tapering": 45.291684235608216,
+          "Backlight_Angle": 55.17169089035409,
+          "Decklid_Height": -33.1042889009109,
+          "Rearend_tapering": 43.79985491423076,
+          "Rear_Overhang": 93.67088706477723,
+          "Rear_Diffusor_Angle": -14.627438244887994,
+          "Vehicle_Ride_Height": -48.68512918024654,
+          "Vehicle_Pitch": -0.7210151690814479
+        }
+      },
+      "active20": {
+        "purchased_runs": [
+          3,
+          5,
+          10,
+          17,
+          27,
+          31,
+          43,
+          50,
+          81,
+          85,
+          106,
+          114,
+          116,
+          124,
+          128,
+          131,
+          144,
+          166,
+          253,
+          308
+        ],
+        "claimed_cd_pred": 0.2375294702897222,
+        "halfwidth_C": 0.012519750616603209,
+        "U90_C": 0.2500492209063254,
+        "d5": 3.0527812853786753,
+        "veto_flagged": false,
+        "claimed_below_best_true_cd": false,
+        "knn5_heldout_proxy_cd": 0.2715554961526546,
+        "gap_proxy_minus_claimed": 0.03402602586293241,
+        "proxy_inside_interval": false,
+        "design": {
+          "Vehicle_Length": 120.51894438203645,
+          "Vehicle_Width": -55.79582472225518,
+          "Vehicle_Height": 53.130179432246315,
+          "Front_Overhang": -91.85536035830968,
+          "Front_Planview": -54.102268798571046,
+          "Hood_Angle": 24.160275975260333,
+          "Approach_Angle": -0.5362172771625204,
+          "Windscreen_Angle": -10.237206980319845,
+          "Greenhouse_Tapering": 23.593466722902914,
+          "Backlight_Angle": 76.790293125124,
+          "Decklid_Height": -18.15881711369051,
+          "Rearend_tapering": 43.89013624901733,
+          "Rear_Overhang": 71.71908178434168,
+          "Rear_Diffusor_Angle": -5.694604063886876,
+          "Vehicle_Ride_Height": -46.71747506669236,
+          "Vehicle_Pitch": -0.8435013989526554
+        }
+      },
+      "random20": {
+        "purchased_runs": [
+          3,
+          10,
+          17,
+          50,
+          128,
+          131,
+          166,
+          194,
+          198,
+          213,
+          237,
+          298,
+          319,
+          369,
+          392,
+          416,
+          426,
+          456,
+          492,
+          496
+        ],
+        "claimed_cd_pred": 0.23731804999593187,
+        "halfwidth_C": 0.012295337815106167,
+        "U90_C": 0.24961338781103803,
+        "d5": 3.191349756928645,
+        "veto_flagged": false,
+        "claimed_below_best_true_cd": false,
+        "knn5_heldout_proxy_cd": 0.2715979957707893,
+        "gap_proxy_minus_claimed": 0.034279945774857434,
+        "proxy_inside_interval": false,
+        "design": {
+          "Vehicle_Length": 165.94024044634227,
+          "Vehicle_Width": -52.26677798390166,
+          "Vehicle_Height": 40.97711032073855,
+          "Front_Overhang": -107.65910062782885,
+          "Front_Planview": -67.29153144512905,
+          "Hood_Angle": 28.568974030055735,
+          "Approach_Angle": -2.599650862230102,
+          "Windscreen_Angle": -16.738780439434652,
+          "Greenhouse_Tapering": 9.330011029232924,
+          "Backlight_Angle": 76.1388067501322,
+          "Decklid_Height": -23.65426598486652,
+          "Rearend_tapering": 36.905059136424484,
+          "Rear_Overhang": 85.2895189215514,
+          "Rear_Diffusor_Angle": 6.487820717382325,
+          "Vehicle_Ride_Height": -42.669797326425346,
+          "Vehicle_Pitch": -0.8763891040795222
+        }
+      }
+    },
+    "poly2_ridge": {
+      "none": {
+        "purchased_runs": [],
+        "claimed_cd_pred": 0.2201727326814024,
+        "halfwidth_C": 0.017431433834882132,
+        "U90_C": 0.23760416651628452,
+        "d5": 3.543627212229751,
+        "veto_flagged": false,
+        "claimed_below_best_true_cd": true,
+        "knn5_heldout_proxy_cd": 0.26144686200412837,
+        "gap_proxy_minus_claimed": 0.04127412932272598,
+        "proxy_inside_interval": false,
+        "design": {
+          "Vehicle_Length": 80.35490335438593,
+          "Vehicle_Width": -54.735060771043806,
+          "Vehicle_Height": 91.42637332990373,
+          "Front_Overhang": -149.609,
+          "Front_Planview": -39.768744758797176,
+          "Hood_Angle": 48.57304045214098,
+          "Approach_Angle": -11.19344269866446,
+          "Windscreen_Angle": -32.857909870129376,
+          "Greenhouse_Tapering": -69.29322005398713,
+          "Backlight_Angle": 110.86209921220855,
+          "Decklid_Height": -11.330761921619313,
+          "Rearend_tapering": 7.8635464793158425,
+          "Rear_Overhang": 85.45320040978032,
+          "Rear_Diffusor_Angle": -12.592738890802153,
+          "Vehicle_Ride_Height": -48.85964575425193,
+          "Vehicle_Pitch": -0.999641
+        }
+      },
+      "active20": {
+        "purchased_runs": [
+          3,
+          5,
+          10,
+          17,
+          27,
+          31,
+          43,
+          50,
+          81,
+          85,
+          106,
+          114,
+          116,
+          124,
+          128,
+          131,
+          144,
+          166,
+          253,
+          308
+        ],
+        "claimed_cd_pred": 0.22129888508911463,
+        "halfwidth_C": 0.01563837157670583,
+        "U90_C": 0.23693725666582047,
+        "d5": 3.4877132541504112,
+        "veto_flagged": false,
+        "claimed_below_best_true_cd": true,
+        "knn5_heldout_proxy_cd": 0.2635447837577574,
+        "gap_proxy_minus_claimed": 0.042245898668642784,
+        "proxy_inside_interval": false,
+        "design": {
+          "Vehicle_Length": -23.647792652738666,
+          "Vehicle_Width": -54.08802966210085,
+          "Vehicle_Height": 92.62946111424867,
+          "Front_Overhang": -149.609,
+          "Front_Planview": -60.28300479985318,
+          "Hood_Angle": 22.733315793107263,
+          "Approach_Angle": -11.047557599601893,
+          "Windscreen_Angle": 13.735186288047435,
+          "Greenhouse_Tapering": -87.54201770479389,
+          "Backlight_Angle": 107.82679027284341,
+          "Decklid_Height": -3.0126918065711443,
+          "Rearend_tapering": -0.9024047968150439,
+          "Rear_Overhang": 48.3789411631402,
+          "Rear_Diffusor_Angle": -9.212309344472576,
+          "Vehicle_Ride_Height": -49.6989,
+          "Vehicle_Pitch": -0.999641
+        }
+      },
+      "random20": {
+        "purchased_runs": [
+          3,
+          10,
+          17,
+          50,
+          128,
+          131,
+          166,
+          194,
+          198,
+          213,
+          237,
+          298,
+          319,
+          369,
+          392,
+          416,
+          426,
+          456,
+          492,
+          496
+        ],
+        "claimed_cd_pred": 0.21809211537559897,
+        "halfwidth_C": 0.01996749125769053,
+        "U90_C": 0.2380596066332895,
+        "d5": 3.568030603845924,
+        "veto_flagged": false,
+        "claimed_below_best_true_cd": true,
+        "knn5_heldout_proxy_cd": 0.2679664045617354,
+        "gap_proxy_minus_claimed": 0.049874289186136456,
+        "proxy_inside_interval": false,
+        "design": {
+          "Vehicle_Length": 10.072358907371028,
+          "Vehicle_Width": -96.67430498315902,
+          "Vehicle_Height": 84.61150944836307,
+          "Front_Overhang": -72.68573502091063,
+          "Front_Planview": -62.37543724355252,
+          "Hood_Angle": 34.02339506284067,
+          "Approach_Angle": 11.336913883439077,
+          "Windscreen_Angle": 20.012057615983164,
+          "Greenhouse_Tapering": -99.9138,
+          "Backlight_Angle": 96.32740584332646,
+          "Decklid_Height": -8.469215104052864,
+          "Rearend_tapering": -26.684466816201017,
+          "Rear_Overhang": 29.47128832017253,
+          "Rear_Diffusor_Angle": -7.4784708415597665,
+          "Vehicle_Ride_Height": -49.24988928474499,
+          "Vehicle_Pitch": -0.9944269100201841
+        }
+      }
+    },
+    "truth_status": "SIMULATION: purchased labels are existing held-out CFD labels, no new CFD run. Novel design truth UNVERIFIED, kNN proxy only."
+  }
+}

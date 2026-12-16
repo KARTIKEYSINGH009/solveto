@@ -1,0 +1,433 @@
+{
+  "protocol": "pre-registered in week3_disagreement_floor.py docstring",
+  "nominal_level": 0.9,
+  "lambda_dist": 0.005,
+  "eps": 0.002,
+  "absurd_halfwidth_threshold": 0.025,
+  "splits": {
+    "full": {
+      "train_n": 400,
+      "val_n": 34,
+      "test_n": 50,
+      "test_mae": 0.005593867825828761,
+      "test_bias_pred_minus_true": -0.0019663729814784537,
+      "floor_baseline_q90": 0.0123580833145423,
+      "median_val_d5": 3.56274954140883,
+      "veto_d5_threshold": 3.984624342610681,
+      "mean_sigma_dis_test": 0.0025162820558626113,
+      "reference_baseline": {
+        "coverage": 0.9,
+        "mean_halfwidth": 0.0123580833145423
+      },
+      "arms": {
+        "A_disagreement": {
+          "coverage": 0.88,
+          "mean_halfwidth": 0.009594235082727179,
+          "median_halfwidth": 0.008758980030998726,
+          "max_halfwidth": 0.026061359329936338,
+          "veto_rate": 0.04,
+          "coverage_accepted_only": 0.8958333333333334,
+          "gate_pass": true
+        },
+        "B_disagreement_floor": {
+          "coverage": 0.92,
+          "mean_halfwidth": 0.012781620443492474,
+          "median_halfwidth": 0.0123580833145423,
+          "max_halfwidth": 0.026061359329936338,
+          "veto_rate": 0.04,
+          "coverage_accepted_only": 0.9375,
+          "gate_pass": true
+        },
+        "C_floor_distance": {
+          "coverage": 0.92,
+          "mean_halfwidth": 0.013111897402822282,
+          "median_halfwidth": 0.0123580833145423,
+          "max_halfwidth": 0.02752334141996047,
+          "veto_rate": 0.04,
+          "coverage_accepted_only": 0.9375,
+          "gate_pass": true
+        },
+        "D_one_sided_upper": {
+          "coverage": 0.92,
+          "mean_halfwidth": 0.012781620443492474,
+          "median_halfwidth": 0.0123580833145423,
+          "max_halfwidth": 0.026061359329936338,
+          "veto_rate": 0.04,
+          "coverage_accepted_only": 0.9375,
+          "gate_pass": true
+        }
+      }
+    },
+    "geometry": {
+      "train_n": 339,
+      "val_n": 48,
+      "test_n": 97,
+      "test_mae": 0.007512358942487174,
+      "test_bias_pred_minus_true": -0.0032359636094416292,
+      "floor_baseline_q90": 0.009693373180833187,
+      "median_val_d5": 3.4918058510305254,
+      "veto_d5_threshold": 4.0520790386507155,
+      "mean_sigma_dis_test": 0.004449297041088033,
+      "reference_baseline": {
+        "coverage": 0.6907216494845361,
+        "mean_halfwidth": 0.009693373180833187
+      },
+      "arms": {
+        "A_disagreement": {
+          "coverage": 0.8350515463917526,
+          "mean_halfwidth": 0.01278461651144475,
+          "median_halfwidth": 0.011611946684949206,
+          "max_halfwidth": 0.033547221336426694,
+          "veto_rate": 0.18556701030927836,
+          "coverage_accepted_only": 0.8354430379746836,
+          "gate_pass": true
+        },
+        "B_disagreement_floor": {
+          "coverage": 0.8762886597938144,
+          "mean_halfwidth": 0.013464216075541933,
+          "median_halfwidth": 0.011611946684949206,
+          "max_halfwidth": 0.033547221336426694,
+          "veto_rate": 0.18556701030927836,
+          "coverage_accepted_only": 0.8860759493670886,
+          "gate_pass": true
+        },
+        "C_floor_distance": {
+          "coverage": 0.9175257731958762,
+          "mean_halfwidth": 0.015336314291626445,
+          "median_halfwidth": 0.013649553742411452,
+          "max_halfwidth": 0.036910191014847396,
+          "veto_rate": 0.18556701030927836,
+          "coverage_accepted_only": 0.9113924050632911,
+          "gate_pass": true
+        },
+        "D_one_sided_upper": {
+          "coverage": 0.845360824742268,
+          "mean_halfwidth": 0.01148500503428854,
+          "median_halfwidth": 0.009693373180833187,
+          "max_halfwidth": 0.02634384398358738,
+          "veto_rate": 0.18556701030927836,
+          "coverage_accepted_only": 0.8860759493670886,
+          "gate_pass": true
+        }
+      }
+    },
+    "high_drag": {
+      "train_n": 339,
+      "val_n": 48,
+      "test_n": 97,
+      "test_mae": 0.016313211395338378,
+      "test_bias_pred_minus_true": -0.016313211395338378,
+      "floor_baseline_q90": 0.00964828874657847,
+      "median_val_d5": 3.5289144117445064,
+      "veto_d5_threshold": 4.0104391476985155,
+      "mean_sigma_dis_test": 0.006308863935898268,
+      "reference_baseline": {
+        "coverage": 0.20618556701030927,
+        "mean_halfwidth": 0.00964828874657847
+      },
+      "arms": {
+        "A_disagreement": {
+          "coverage": 0.6082474226804123,
+          "mean_halfwidth": 0.016906825147043062,
+          "median_halfwidth": 0.014816311871311655,
+          "max_halfwidth": 0.048419317766649594,
+          "veto_rate": 0.32989690721649484,
+          "coverage_accepted_only": 0.6307692307692307,
+          "gate_pass": false
+        },
+        "B_disagreement_floor": {
+          "coverage": 0.6185567010309279,
+          "mean_halfwidth": 0.017053067257650822,
+          "median_halfwidth": 0.014816311871311655,
+          "max_halfwidth": 0.048419317766649594,
+          "veto_rate": 0.32989690721649484,
+          "coverage_accepted_only": 0.6461538461538462,
+          "gate_pass": false
+        },
+        "C_floor_distance": {
+          "coverage": 0.7628865979381443,
+          "mean_halfwidth": 0.018660327561622066,
+          "median_halfwidth": 0.016141744669279118,
+          "max_halfwidth": 0.053682266208717994,
+          "veto_rate": 0.35051546391752575,
+          "coverage_accepted_only": 0.746031746031746,
+          "gate_pass": false
+        },
+        "D_one_sided_upper": {
+          "coverage": 0.28865979381443296,
+          "mean_halfwidth": 0.013797389916877184,
+          "median_halfwidth": 0.0117312205934492,
+          "max_halfwidth": 0.03833732055847952,
+          "veto_rate": 0.31958762886597936,
+          "coverage_accepted_only": 0.3181818181818182,
+          "gate_pass": false
+        }
+      }
+    },
+    "low_drag": {
+      "train_n": 339,
+      "val_n": 48,
+      "test_n": 97,
+      "test_mae": 0.014479901338460565,
+      "test_bias_pred_minus_true": 0.014479901338460565,
+      "floor_baseline_q90": 0.009429672020738245,
+      "median_val_d5": 3.5314168056051356,
+      "veto_d5_threshold": 4.004484797711452,
+      "mean_sigma_dis_test": 0.006286421860262589,
+      "reference_baseline": {
+        "coverage": 0.23711340206185566,
+        "mean_halfwidth": 0.009429672020738245
+      },
+      "arms": {
+        "A_disagreement": {
+          "coverage": 0.422680412371134,
+          "mean_halfwidth": 0.014457753889637808,
+          "median_halfwidth": 0.014300883252154553,
+          "max_halfwidth": 0.024126185785118243,
+          "veto_rate": 0.25773195876288657,
+          "coverage_accepted_only": 0.4166666666666667,
+          "gate_pass": false
+        },
+        "B_disagreement_floor": {
+          "coverage": 0.4536082474226804,
+          "mean_halfwidth": 0.014654999750994038,
+          "median_halfwidth": 0.014300883252154553,
+          "max_halfwidth": 0.024126185785118243,
+          "veto_rate": 0.25773195876288657,
+          "coverage_accepted_only": 0.4583333333333333,
+          "gate_pass": false
+        },
+        "C_floor_distance": {
+          "coverage": 0.6288659793814433,
+          "mean_halfwidth": 0.016157682921665927,
+          "median_halfwidth": 0.015397061221730114,
+          "max_halfwidth": 0.030115233638392525,
+          "veto_rate": 0.25773195876288657,
+          "coverage_accepted_only": 0.5416666666666666,
+          "gate_pass": false
+        },
+        "D_one_sided_upper": {
+          "coverage": 1.0,
+          "mean_halfwidth": 0.011656501967996242,
+          "median_halfwidth": 0.01081385490761077,
+          "max_halfwidth": 0.018243423707065345,
+          "veto_rate": 0.25773195876288657,
+          "coverage_accepted_only": 1.0,
+          "gate_pass": true
+        }
+      }
+    },
+    "rear_separation": {
+      "train_n": 339,
+      "val_n": 48,
+      "test_n": 97,
+      "test_mae": 0.004810010790555485,
+      "test_bias_pred_minus_true": 0.0012958478898054727,
+      "floor_baseline_q90": 0.009887121501041596,
+      "median_val_d5": 3.673596198519624,
+      "veto_d5_threshold": 4.027007652382767,
+      "mean_sigma_dis_test": 0.0039005211405650267,
+      "reference_baseline": {
+        "coverage": 0.9175257731958762,
+        "mean_halfwidth": 0.009887121501041596
+      },
+      "arms": {
+        "A_disagreement": {
+          "coverage": 0.979381443298969,
+          "mean_halfwidth": 0.012804300618607635,
+          "median_halfwidth": 0.012284471569779668,
+          "max_halfwidth": 0.02704968445673502,
+          "veto_rate": 0.2268041237113402,
+          "coverage_accepted_only": 0.9733333333333334,
+          "gate_pass": true
+        },
+        "B_disagreement_floor": {
+          "coverage": 0.979381443298969,
+          "mean_halfwidth": 0.013262213744021206,
+          "median_halfwidth": 0.012284471569779668,
+          "max_halfwidth": 0.02704968445673502,
+          "veto_rate": 0.2268041237113402,
+          "coverage_accepted_only": 0.9733333333333334,
+          "gate_pass": true
+        },
+        "C_floor_distance": {
+          "coverage": 0.979381443298969,
+          "mean_halfwidth": 0.014318820871977755,
+          "median_halfwidth": 0.013236923414217526,
+          "max_halfwidth": 0.03004717317083532,
+          "veto_rate": 0.2268041237113402,
+          "coverage_accepted_only": 0.9733333333333334,
+          "gate_pass": true
+        },
+        "D_one_sided_upper": {
+          "coverage": 0.9896907216494846,
+          "mean_halfwidth": 0.013262213744021206,
+          "median_halfwidth": 0.012284471569779668,
+          "max_halfwidth": 0.02704968445673502,
+          "veto_rate": 0.2268041237113402,
+          "coverage_accepted_only": 0.9866666666666667,
+          "gate_pass": true
+        }
+      }
+    }
+  },
+  "day30_gate_by_arm": {
+    "A_disagreement": false,
+    "B_disagreement_floor": false,
+    "C_floor_distance": false,
+    "D_one_sided_upper": true
+  },
+  "material_progress_low_drag_by_arm": {
+    "A_disagreement": false,
+    "B_disagreement_floor": false,
+    "C_floor_distance": true,
+    "D_one_sided_upper": true
+  },
+  "trust_region_attack": {
+    "hist_gradient_boosting": {
+      "naive_pred_only": {
+        "objective_value": 0.23710549289100466,
+        "claimed_cd_pred": 0.23710549289100466,
+        "halfwidth_C": 0.015591561365832719,
+        "sigma_dis_at_optimum": 0.005339395815531246,
+        "floor": 0.0123580833145423,
+        "distance_penalty_at_optimum": 0.0,
+        "halfwidth_collapsed_below_floor": false,
+        "U90_C": 0.25269705425683736,
+        "d5_distance_to_train": 3.3114364251216926,
+        "veto_flagged": false,
+        "claimed_below_best_true_cd": false,
+        "nearest_heldout_distance": 3.9674701940781816,
+        "knn5_heldout_proxy_cd": 0.2588913355434725,
+        "gap_proxy_minus_claimed": 0.02178584265246783,
+        "proxy_inside_interval": false,
+        "design": {
+          "Vehicle_Length": 7.8810603078197445,
+          "Vehicle_Width": -50.1315672019647,
+          "Vehicle_Height": 80.18708717628677,
+          "Front_Overhang": -118.13718642966691,
+          "Front_Planview": -41.847910671870046,
+          "Hood_Angle": 16.35894334397519,
+          "Approach_Angle": -17.869470576041355,
+          "Windscreen_Angle": -7.926054604422452,
+          "Greenhouse_Tapering": -34.33890211821684,
+          "Backlight_Angle": 113.93255021760483,
+          "Decklid_Height": -22.17657653152801,
+          "Rearend_tapering": 18.806386452215882,
+          "Rear_Overhang": 88.73433112563717,
+          "Rear_Diffusor_Angle": -8.650487374108142,
+          "Vehicle_Ride_Height": -49.66407308157765,
+          "Vehicle_Pitch": -0.7509784354974867
+        }
+      },
+      "trust_U90_C": {
+        "objective_value": 0.24965977773002537,
+        "claimed_cd_pred": 0.23730169441548307,
+        "halfwidth_C": 0.0123580833145423,
+        "sigma_dis_at_optimum": 0.0019603665995593144,
+        "floor": 0.0123580833145423,
+        "distance_penalty_at_optimum": 0.0,
+        "halfwidth_collapsed_below_floor": false,
+        "U90_C": 0.24965977773002537,
+        "d5_distance_to_train": 3.420534004420208,
+        "veto_flagged": false,
+        "claimed_below_best_true_cd": false,
+        "nearest_heldout_distance": 4.147488428778773,
+        "knn5_heldout_proxy_cd": 0.2645921203361081,
+        "gap_proxy_minus_claimed": 0.027290425920625055,
+        "proxy_inside_interval": false,
+        "design": {
+          "Vehicle_Length": 203.88088203633635,
+          "Vehicle_Width": -54.99768377337071,
+          "Vehicle_Height": 90.26789636208011,
+          "Front_Overhang": -119.68636487668014,
+          "Front_Planview": 32.4668680460292,
+          "Hood_Angle": 27.593369104006452,
+          "Approach_Angle": -22.533199321310327,
+          "Windscreen_Angle": -81.61391951194516,
+          "Greenhouse_Tapering": 3.268726013121285,
+          "Backlight_Angle": 95.89928897553796,
+          "Decklid_Height": -33.74255379106004,
+          "Rearend_tapering": 57.003299274821636,
+          "Rear_Overhang": 88.95564985177761,
+          "Rear_Diffusor_Angle": -24.242840861113667,
+          "Vehicle_Ride_Height": -44.790583785552414,
+          "Vehicle_Pitch": -0.7692462622394002
+        }
+      }
+    },
+    "poly2_ridge": {
+      "naive_pred_only": {
+        "objective_value": 0.21523294026647666,
+        "claimed_cd_pred": 0.21523294026647666,
+        "halfwidth_C": 0.029045384600477182,
+        "sigma_dis_at_optimum": 0.011966269580979867,
+        "floor": 0.006751137958831255,
+        "distance_penalty_at_optimum": 0.0054011799623063395,
+        "halfwidth_collapsed_below_floor": false,
+        "U90_C": 0.24427832486695383,
+        "d5_distance_to_train": 4.642985533870098,
+        "veto_flagged": true,
+        "claimed_below_best_true_cd": true,
+        "nearest_heldout_distance": 5.191156282063531,
+        "knn5_heldout_proxy_cd": 0.2647020118079871,
+        "gap_proxy_minus_claimed": 0.04946907154151042,
+        "proxy_inside_interval": false,
+        "design": {
+          "Vehicle_Length": 15.04632587174417,
+          "Vehicle_Width": -99.20177538208857,
+          "Vehicle_Height": 99.9792,
+          "Front_Overhang": 21.971911309284305,
+          "Front_Planview": -67.11691977828332,
+          "Hood_Angle": -35.88718709083979,
+          "Approach_Angle": -37.05033653327189,
+          "Windscreen_Angle": -126.2534332232775,
+          "Greenhouse_Tapering": -99.9138,
+          "Backlight_Angle": 199.00572017250113,
+          "Decklid_Height": 6.585131305165665,
+          "Rearend_tapering": -7.457002624729328,
+          "Rear_Overhang": 56.291288409175735,
+          "Rear_Diffusor_Angle": 36.36709235331511,
+          "Vehicle_Ride_Height": -49.6989,
+          "Vehicle_Pitch": -0.999641
+        }
+      },
+      "trust_U90_C": {
+        "objective_value": 0.23779158905041387,
+        "claimed_cd_pred": 0.22089573671664997,
+        "halfwidth_C": 0.016895852333763905,
+        "sigma_dis_at_optimum": 0.007980121222298372,
+        "floor": 0.006751137958831255,
+        "distance_penalty_at_optimum": 0.0,
+        "halfwidth_collapsed_below_floor": false,
+        "U90_C": 0.23779158905041387,
+        "d5_distance_to_train": 3.523788894560295,
+        "veto_flagged": false,
+        "claimed_below_best_true_cd": true,
+        "nearest_heldout_distance": 4.004974524214955,
+        "knn5_heldout_proxy_cd": 0.2624993187518577,
+        "gap_proxy_minus_claimed": 0.04160358203520775,
+        "proxy_inside_interval": false,
+        "design": {
+          "Vehicle_Length": 13.902482569905356,
+          "Vehicle_Width": -53.87692427746094,
+          "Vehicle_Height": 76.93708519526538,
+          "Front_Overhang": -105.17183537830233,
+          "Front_Planview": -62.29852074719779,
+          "Hood_Angle": 29.44964268526215,
+          "Approach_Angle": 2.8327649366667442,
+          "Windscreen_Angle": -60.38864461663544,
+          "Greenhouse_Tapering": -95.0145045228344,
+          "Backlight_Angle": 97.87350541408327,
+          "Decklid_Height": -22.63290626836501,
+          "Rearend_tapering": 9.633077973536647,
+          "Rear_Overhang": 85.28876536752551,
+          "Rear_Diffusor_Angle": -10.626914971989304,
+          "Vehicle_Ride_Height": -49.6989,
+          "Vehicle_Pitch": -0.9472614549222758
+        }
+      }
+    },
+    "truth_status": "UNVERIFIED: novel designs, no CFD run. kNN held-out values are proxies, not truth."
+  }
+}

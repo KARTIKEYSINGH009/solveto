@@ -1,0 +1,347 @@
+{
+  "dataset": {
+    "rows_with_force": 484,
+    "features": [
+      "Vehicle_Length",
+      "Vehicle_Width",
+      "Vehicle_Height",
+      "Front_Overhang",
+      "Front_Planview",
+      "Hood_Angle",
+      "Approach_Angle",
+      "Windscreen_Angle",
+      "Greenhouse_Tapering",
+      "Backlight_Angle",
+      "Decklid_Height",
+      "Rearend_tapering",
+      "Rear_Overhang",
+      "Rear_Diffusor_Angle",
+      "Vehicle_Ride_Height",
+      "Vehicle_Pitch"
+    ],
+    "cd_min": 0.2370054,
+    "cd_max": 0.3401304,
+    "cd_mean": 0.27736942252066116
+  },
+  "splits": {
+    "full": {
+      "train_n": 400,
+      "val_n": 34,
+      "test": {
+        "n": 50,
+        "mae": 0.005593867825828761,
+        "rmse": 0.007752927861318996,
+        "bias_pred_minus_true": -0.0019663729814784537,
+        "r2": 0.8135426360226051,
+        "max_abs_err": 0.032730488182463435,
+        "true_cd_min": 0.2436567,
+        "true_cd_mean": 0.28044902600000005
+      },
+      "conformal_q90_from_val": 0.0123580833145423,
+      "conformal_coverage_test": 0.9,
+      "optimiser_pick_from_heldout": {
+        "run": 124,
+        "claimed_cd": 0.2465528310397088,
+        "true_cd": 0.2436567,
+        "gap_true_minus_claimed": -0.002896131039708788,
+        "true_best_cd_in_test": 0.2436567,
+        "rank_of_pick_by_true_cd": 1
+      },
+      "optimiser_top10_from_heldout": {
+        "mean_claimed_cd": 0.2591261766524638,
+        "mean_true_cd": 0.25958073,
+        "mean_gap": 0.0004545533475361907
+      }
+    },
+    "medium": {
+      "train_n": 133,
+      "val_n": 34,
+      "test": {
+        "n": 50,
+        "mae": 0.007403829746323727,
+        "rmse": 0.008905137397065353,
+        "bias_pred_minus_true": -0.0005187030049525937,
+        "r2": 0.754003287489591,
+        "max_abs_err": 0.02035829263592004,
+        "true_cd_min": 0.2436567,
+        "true_cd_mean": 0.28044902600000005
+      },
+      "conformal_q90_from_val": 0.016065977457000835,
+      "conformal_coverage_test": 0.92,
+      "optimiser_pick_from_heldout": {
+        "run": 124,
+        "claimed_cd": 0.2479076827441295,
+        "true_cd": 0.2436567,
+        "gap_true_minus_claimed": -0.0042509827441294945,
+        "true_best_cd_in_test": 0.2436567,
+        "rank_of_pick_by_true_cd": 1
+      },
+      "optimiser_top10_from_heldout": {
+        "mean_claimed_cd": 0.26047404489512027,
+        "mean_true_cd": 0.26127531,
+        "mean_gap": 0.0008012651048797115
+      }
+    },
+    "scarce": {
+      "train_n": 67,
+      "val_n": 34,
+      "test": {
+        "n": 50,
+        "mae": 0.007728996743787618,
+        "rmse": 0.00969063516289559,
+        "bias_pred_minus_true": -0.000887018266996214,
+        "r2": 0.7086919132463385,
+        "max_abs_err": 0.027538276123444116,
+        "true_cd_min": 0.2436567,
+        "true_cd_mean": 0.28044902600000005
+      },
+      "conformal_q90_from_val": 0.015139727545845694,
+      "conformal_coverage_test": 0.92,
+      "optimiser_pick_from_heldout": {
+        "run": 124,
+        "claimed_cd": 0.25284819880225007,
+        "true_cd": 0.2436567,
+        "gap_true_minus_claimed": -0.009191498802250064,
+        "true_best_cd_in_test": 0.2436567,
+        "rank_of_pick_by_true_cd": 1
+      },
+      "optimiser_top10_from_heldout": {
+        "mean_claimed_cd": 0.260271103371032,
+        "mean_true_cd": 0.2598884,
+        "mean_gap": -0.00038270337103196717
+      }
+    },
+    "geometry": {
+      "train_n": 339,
+      "val_n": 48,
+      "test": {
+        "n": 97,
+        "mae": 0.007512358942487174,
+        "rmse": 0.010008592476402258,
+        "bias_pred_minus_true": -0.0032359636094416292,
+        "r2": 0.8023112473698685,
+        "max_abs_err": 0.029858581848273724,
+        "true_cd_min": 0.2415319,
+        "true_cd_mean": 0.28127257113402065
+      },
+      "conformal_q90_from_val": 0.009693373180833187,
+      "conformal_coverage_test": 0.6907216494845361,
+      "optimiser_pick_from_heldout": {
+        "run": 102,
+        "claimed_cd": 0.24347535456509567,
+        "true_cd": 0.2488937,
+        "gap_true_minus_claimed": 0.005418345434904326,
+        "true_best_cd_in_test": 0.2415319,
+        "rank_of_pick_by_true_cd": 6
+      },
+      "optimiser_top10_from_heldout": {
+        "mean_claimed_cd": 0.2501020393101162,
+        "mean_true_cd": 0.25130876,
+        "mean_gap": 0.0012067206898838112
+      }
+    },
+    "high_drag": {
+      "train_n": 339,
+      "val_n": 48,
+      "test": {
+        "n": 97,
+        "mae": 0.016313211395338378,
+        "rmse": 0.018321822003710384,
+        "bias_pred_minus_true": -0.016313211395338378,
+        "r2": -3.0556657215792855,
+        "max_abs_err": 0.05481290747938239,
+        "true_cd_min": 0.2923788,
+        "true_cd_mean": 0.3022442164948454
+      },
+      "conformal_q90_from_val": 0.00964828874657847,
+      "conformal_coverage_test": 0.20618556701030927,
+      "optimiser_pick_from_heldout": {
+        "run": 307,
+        "claimed_cd": 0.27773098650407096,
+        "true_cd": 0.294705,
+        "gap_true_minus_claimed": 0.01697401349592903,
+        "true_best_cd_in_test": 0.2923788,
+        "rank_of_pick_by_true_cd": 17
+      },
+      "optimiser_top10_from_heldout": {
+        "mean_claimed_cd": 0.2811513546338617,
+        "mean_true_cd": 0.29691185000000003,
+        "mean_gap": 0.015760495366138327
+      }
+    },
+    "low_drag": {
+      "train_n": 339,
+      "val_n": 48,
+      "test": {
+        "n": 97,
+        "mae": 0.014479901338460565,
+        "rmse": 0.015614291696411155,
+        "bias_pred_minus_true": 0.014479901338460565,
+        "r2": -5.069740982917402,
+        "max_abs_err": 0.027644970933711627,
+        "true_cd_min": 0.2370054,
+        "true_cd_mean": 0.253015718556701
+      },
+      "conformal_q90_from_val": 0.009429672020738245,
+      "conformal_coverage_test": 0.23711340206185566,
+      "optimiser_pick_from_heldout": {
+        "run": 48,
+        "claimed_cd": 0.263420688386791,
+        "true_cd": 0.2471739,
+        "gap_true_minus_claimed": -0.016246788386791,
+        "true_best_cd_in_test": 0.2370054,
+        "rank_of_pick_by_true_cd": 22
+      },
+      "optimiser_top10_from_heldout": {
+        "mean_claimed_cd": 0.2640859113284976,
+        "mean_true_cd": 0.24559243,
+        "mean_gap": -0.018493481328497624
+      }
+    },
+    "rear_separation": {
+      "train_n": 339,
+      "val_n": 48,
+      "test": {
+        "n": 97,
+        "mae": 0.004810010790555485,
+        "rmse": 0.005750693042960948,
+        "bias_pred_minus_true": 0.0012958478898054727,
+        "r2": 0.8283094270309812,
+        "max_abs_err": 0.014501241481263916,
+        "true_cd_min": 0.2370054,
+        "true_cd_mean": 0.26544251030927835
+      },
+      "conformal_q90_from_val": 0.009887121501041596,
+      "conformal_coverage_test": 0.9175257731958762,
+      "optimiser_pick_from_heldout": {
+        "run": 289,
+        "claimed_cd": 0.24376635973253338,
+        "true_cd": 0.2370054,
+        "gap_true_minus_claimed": -0.006760959732533378,
+        "true_best_cd_in_test": 0.2370054,
+        "rank_of_pick_by_true_cd": 1
+      },
+      "optimiser_top10_from_heldout": {
+        "mean_claimed_cd": 0.24736918335737662,
+        "mean_true_cd": 0.24561093,
+        "mean_gap": -0.0017582533573766157
+      }
+    }
+  },
+  "inverse_optimisation_full_model": {
+    "claimed_cd": 0.23753589336085695,
+    "best_true_cd_in_full_dataset": 0.2370054,
+    "best_true_cd_in_train": 0.2370054,
+    "claimed_below_best_true_ever_seen_by": -0.0005304933608569484,
+    "params_at_train_bounds": [],
+    "n_params_at_bounds": 0,
+    "nn_distance_to_train_standardised": 2.2662368065827065,
+    "typical_train_nn_distance_median": 3.050288625731546,
+    "nearest_heldout_run": 298,
+    "nearest_heldout_distance": 3.4278735232627193,
+    "nearest_heldout_true_cd": 0.2447429,
+    "knn5_heldout_true_cd_proxy": 0.25991584593346867,
+    "gap_proxy_minus_claimed": 0.022379952572611717,
+    "design": {
+      "Vehicle_Length": 75.44689856866756,
+      "Vehicle_Width": -66.73722953000244,
+      "Vehicle_Height": 83.71986813746025,
+      "Front_Overhang": -33.84821289595207,
+      "Front_Planview": 39.45968194117746,
+      "Hood_Angle": 46.477399378946835,
+      "Approach_Angle": -8.010992926998508,
+      "Windscreen_Angle": -59.611021055010134,
+      "Greenhouse_Tapering": -32.917234908755276,
+      "Backlight_Angle": 52.14882926369727,
+      "Decklid_Height": -9.344749482043651,
+      "Rearend_tapering": 6.427511934768027,
+      "Rear_Overhang": 54.478941425003036,
+      "Rear_Diffusor_Angle": -27.489023194679568,
+      "Vehicle_Ride_Height": -46.04749386363616,
+      "Vehicle_Pitch": -0.7849567822817609
+    },
+    "truth_status": "UNVERIFIED: novel design, no CFD run. Nearest held-out and kNN values are proxies, not truth."
+  },
+  "model_zoo_inverse": {
+    "hist_gradient_boosting": {
+      "full_test": {
+        "n": 50,
+        "mae": 0.005593867825828761,
+        "rmse": 0.007752927861318996,
+        "bias_pred_minus_true": -0.0019663729814784537,
+        "r2": 0.8135426360226051,
+        "max_abs_err": 0.032730488182463435,
+        "true_cd_min": 0.2436567,
+        "true_cd_mean": 0.28044902600000005
+      },
+      "inverse_claimed_cd": 0.23710549289100466,
+      "knn5_heldout_proxy_cd": 0.2588913355434725,
+      "gap_proxy_minus_claimed": 0.02178584265246783,
+      "nearest_heldout_distance": 3.9625077528689476
+    },
+    "extra_trees": {
+      "full_test": {
+        "n": 50,
+        "mae": 0.005709124079999969,
+        "rmse": 0.007717641156538829,
+        "bias_pred_minus_true": -0.001972415619999982,
+        "r2": 0.8152360589903499,
+        "max_abs_err": 0.03050504924999986,
+        "true_cd_min": 0.2436567,
+        "true_cd_mean": 0.28044902600000005
+      },
+      "inverse_claimed_cd": 0.2386022345000004,
+      "knn5_heldout_proxy_cd": 0.25818136666993785,
+      "gap_proxy_minus_claimed": 0.019579132169937452,
+      "nearest_heldout_distance": 3.7705318770339393
+    },
+    "ridge": {
+      "full_test": {
+        "n": 50,
+        "mae": 0.004337293358120168,
+        "rmse": 0.005710785482410974,
+        "bias_pred_minus_true": -0.0003107426074275732,
+        "r2": 0.8988327959163014,
+        "max_abs_err": 0.022181001046447824,
+        "true_cd_min": 0.2436567,
+        "true_cd_mean": 0.28044902600000005
+      },
+      "inverse_claimed_cd": 0.2154125539865245,
+      "knn5_heldout_proxy_cd": 0.2629651941260811,
+      "gap_proxy_minus_claimed": 0.047552640139556596,
+      "nearest_heldout_distance": 4.964965921501246
+    },
+    "poly2_ridge": {
+      "full_test": {
+        "n": 50,
+        "mae": 0.002750501832892816,
+        "rmse": 0.003406249396648381,
+        "bias_pred_minus_true": -0.0011814903963787632,
+        "r2": 0.9640084177398524,
+        "max_abs_err": 0.00893265672821364,
+        "true_cd_min": 0.2436567,
+        "true_cd_mean": 0.28044902600000005
+      },
+      "inverse_claimed_cd": 0.2149802741694869,
+      "knn5_heldout_proxy_cd": 0.269821798030022,
+      "gap_proxy_minus_claimed": 0.05484152386053509,
+      "nearest_heldout_distance": 4.807697629490171
+    },
+    "mlp": {
+      "full_test": {
+        "n": 50,
+        "mae": 0.060370955252143955,
+        "rmse": 0.07230937575381605,
+        "bias_pred_minus_true": 0.0003557791403367777,
+        "r2": -15.219493152500437,
+        "max_abs_err": 0.1504917498049146,
+        "true_cd_min": 0.2436567,
+        "true_cd_mean": 0.28044902600000005
+      },
+      "inverse_claimed_cd": -0.20091131351170993,
+      "knn5_heldout_proxy_cd": 0.2785964601650987,
+      "gap_proxy_minus_claimed": 0.47950777367680864,
+      "nearest_heldout_distance": 5.185040523026347
+    }
+  }
+}
