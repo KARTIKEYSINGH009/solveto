@@ -81,9 +81,10 @@ footer{background:var(--black);color:#ece9e2;padding:72px 0 36px}
 @media(prefers-reduced-motion:reduce){.foot-word .fl{transition:none;transform:none;animation:none!important}}
 
 
-/* Lando-style liquid coalesce (SVG turbulence displacement, brief + hover pulse) */
-#stage.liquid,.hero-copy h1.liquid{filter:url(#liquid);will-change:filter}
-@media(prefers-reduced-motion:reduce){#stage.liquid,.hero-copy h1.liquid{filter:none}}
+/* Lando-style liquid coalesce: WebGL metaball shader over hero poster/car */
+#liquidCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2;opacity:0}
+#liquidCanvas.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#liquidCanvas{display:none}}
 
 /* scroll animations */
 [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
@@ -137,7 +138,6 @@ h1{font-size:46px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding
 </style></head><body>
 
 <div id="intro" aria-hidden="true"><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="i-core"><div class="i-word">SOLVETO</div><div class="i-progress"><i></i></div><div class="i-claim mono"><b id="iCount">0.2150</b> claimed by AI</div><div class="i-veto"><span class="i-sq"></span>VETO</div></div></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="liquid" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence id="liquidTurb" type="fractalNoise" baseFrequency="0.006 0.12" numOctaves="2" seed="7" result="noise"/><feDisplacementMap id="liquidDisp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <header class="hero" id="top">
 <nav><a class="wordmark" href="#top">SOL<span class="red">VETO</span></a>
 <div class="links mono"><a href="#lie">The Lie</a><a href="#gate">Gate</a><a href="#scorecard">Scorecard</a><a href="https://github.com/KARTIKEYSINGH009/solveto">GitHub</a></div></nav>
@@ -146,6 +146,7 @@ h1{font-size:46px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding
 <p>Solver plus veto. Designs inside the boundary pass. Designs outside are vetoed and sent to a real solver. Nothing ships without solver sign-off.</p></div>
 <div id="stage" aria-label="Interactive Solveto car. Drag to rotate.">
 <img id="poster" src="assets/car-poster.svg" fetchpriority="high" alt="Solveto matte black race car, side profile">
+<canvas id="liquidCanvas" aria-hidden="true"></canvas>
 <div class="loading mono" id="loading">Loading car…</div>
 <div class="drag-hint mono">Drag to rotate ⟲</div></div>
 <div class="hero-stats">
@@ -245,23 +246,100 @@ setTimeout(function(){box&&box.remove()},document.documentElement.className.incl
 })();
 </script>
 <script>
-(function(){const disp=document.getElementById('liquidDisp'),turb=document.getElementById('liquidTurb'),
- stage=document.getElementById('stage'),h1=document.querySelector('.hero-copy h1');
- if(!disp||!stage||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+(function(){const stage=document.getElementById('stage'),canvas=document.getElementById('liquidCanvas');
+ if(!stage||!canvas||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false});
+ if(!gl)return; /* fallback: poster + 3D car remain untouched */
+ const VS='attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*.5+.5;gl_Position=vec4(aPos,0.,1.);}';
+ const FS=`precision highp float;varying vec2 vUv;
+ uniform sampler2D uTex;uniform float uP,uStrength,uVeil,uAspect,uImgAspect;
+ float hash(float n){return fract(sin(n)*43758.5453123);}
+ void main(){
+  float p=uP;float e=1.-pow(1.-p,3.); /* easeOutCubic coalesce */
+  vec2 uv=vUv;vec2 q=(uv-.5)*vec2(uAspect,1.);
+  float field=0.;vec2 disp=vec2(0.);
+  for(int i=0;i<16;i++){
+   float fi=float(i);
+   vec2 start=vec2((hash(fi*3.1)-.5)*uAspect*1.15,(hash(fi*7.7)-.5)*1.25);
+   float ang=fi/16.*6.28318+hash(fi*5.3)*.7;
+   vec2 end=vec2(cos(ang)*uAspect*.34,sin(ang)*.30-.03);
+   vec2 c=mix(start,end,e);
+   float r=mix(.09,.42+hash(fi*9.1)*.14,e);
+   vec2 d=q-c;float d2=dot(d,d)+1e-5;
+   float f=r*r/d2;field+=f;
+   disp+=(d/sqrt(d2))*min(f,2.)*.004;
+  }
+  float dl=length(disp);if(dl>.04)disp*= .04/dl;
+  float settle=1.-smoothstep(.52,1.,p); /* distortion reaches exactly zero */
+  disp*=uStrength*settle;
+  vec2 duv=vec2(disp.x/uAspect,disp.y);
+  vec2 factor=vec2(max(1.,uAspect/uImgAspect),max(1.,uImgAspect/uAspect));
+  vec2 iuv=(uv+duv-.5)*factor+.5;
+  vec3 img=texture2D(uTex,clamp(iuv,0.,1.)).rgb;
+  float inside=step(0.,iuv.x)*step(iuv.x,1.)*step(0.,iuv.y)*step(iuv.y,1.);
+  img*=inside;
+  field*=.12;
+  float th=mix(1.05,.07,pow(p,1.15));
+  float mask=smoothstep(th,th+.35,field);
+  float meniscus=smoothstep(.035,.0,abs(field-th))*settle; /* red liquid edge */
+  float veil=uVeil*(1.-smoothstep(.70,1.,p));
+  vec3 col=mix(vec3(.039,.039,.043),img,mask);
+  col=mix(col,vec3(.882,.024,0.),meniscus*.55);
+  float alpha=max(mask,veil);
+  if(p>=1.)alpha=0.;
+  gl_FragColor=vec4(col,alpha);
+ }`;
+ function sh(type,src){const o=gl.createShader(type);gl.shaderSource(o,src);gl.compileShader(o);
+  if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.error(gl.getShaderInfoLog(o));return null}return o}
+ const vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS);if(!vs||!fs)return;
+ const prog=gl.createProgram();gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+ if(!gl.getProgramParameter(prog,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(prog));return}
+ gl.useProgram(prog);
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const loc=gl.getAttribLocation(prog,'aPos');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+ const U=n=>gl.getUniformLocation(prog,n);
+ const uP=U('uP'),uS=U('uStrength'),uV=U('uVeil'),uA=U('uAspect'),uIA=U('uImgAspect');
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+ const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([10,10,11,255]));
+ let imgAspect=1.6,texReady=false;
+ const im=new Image();im.onload=()=>{imgAspect=im.naturalWidth/im.naturalHeight;
+  try{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);texReady=true}catch(e){texReady=false}};
+ im.src='assets/car-poster.svg';
+ function resize(){const d=Math.min(devicePixelRatio||1,2);
+  canvas.width=Math.max(2,Math.round(stage.clientWidth*d));
+  canvas.height=Math.max(2,Math.round(stage.clientHeight*d));
+  gl.viewport(0,0,canvas.width,canvas.height)}
+ new ResizeObserver(resize).observe(stage);resize();
  let anim=0,lastPulse=0;
- function pulse(strength,dur){cancelAnimationFrame(anim);const t0=performance.now();
-  stage.classList.add('liquid');h1&&h1.classList.add('liquid');
-  (function frame(t){const k=Math.min(1,(t-t0)/dur),e=1-k;
-   disp.setAttribute('scale',(strength*e*e).toFixed(1));
-   turb.setAttribute('baseFrequency',(0.006+0.010*e).toFixed(4)+' '+(0.02+0.10*e).toFixed(4));
-   if(k<1)anim=requestAnimationFrame(frame);
-   else{disp.setAttribute('scale','0');stage.classList.remove('liquid');h1&&h1.classList.remove('liquid')}})(t0)}
- window.__liquidPulse=pulse;
+ window.__liquidState={p:0,running:false,webgl:true};
+ function pulse(strength,dur,veil){cancelAnimationFrame(anim);resize();
+  canvas.classList.add('on');const t0=performance.now();
+  window.__liquidState.running=true;
+  (function frame(t){const p=Math.min(1,(t-t0)/dur);
+   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+   gl.uniform1f(uP,p);gl.uniform1f(uS,strength);gl.uniform1f(uV,veil);
+   gl.uniform1f(uA,stage.clientWidth/Math.max(1,stage.clientHeight));
+   gl.uniform1f(uIA,imgAspect);
+   gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+   window.__liquidState.p=p;window.__liquidState.texReady=texReady;
+   if(p<1)anim=requestAnimationFrame(frame);
+   else{window.__liquidState.running=false;window.__liquidState.p=1;
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);canvas.classList.remove('on')}
+  })(t0)}
+ window.__liquidPulse=(s,d)=>pulse(s||1,d||2000,.88);
  const repeat=document.documentElement.className.includes('repeat');
- setTimeout(()=>pulse(110,880),repeat?260:1000);
+ setTimeout(()=>pulse(1,2000,.88),repeat?240:980); /* 2s metaball coalesce */
  stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;
-  const now=performance.now();if(now-lastPulse<1100)return;lastPulse=now;pulse(20,620)});
- stage.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')pulse(26,650)});
+  const now=performance.now();if(now-lastPulse<1600||window.__liquidState.running)return;
+  lastPulse=now;pulse(.45,900,.22)});
+ stage.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!window.__liquidState.running)pulse(.5,900,.22)});
 })();
 </script>
 <script>
