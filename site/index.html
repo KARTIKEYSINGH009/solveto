@@ -5,7 +5,7 @@
 <meta name="description" content="Solveto: solver plus veto. A lie detector for AI car design. Nothing ships without solver sign-off.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;500;600&family=EB+Garamond:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
+<script>try{if(sessionStorage.getItem("solvetoSeen"))document.documentElement.className+=" repeat";sessionStorage.setItem("solvetoSeen","1")}catch(e){}</script><style>
 :root{--paper:#f4f2ec;--paper2:#ece9e1;--ink:#111113;--muted:#6b6b66;--line:#d8d4c9;--rosso:#da291c;--black:#0a0a0b;--green:#03904a}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.55;overflow-x:clip}
 a{color:inherit;text-decoration:none}.mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.16em;font-size:11px}
@@ -79,34 +79,48 @@ footer{background:var(--black);color:#ece9e2;padding:72px 0 36px}
 .kicker.in::after{transform:scaleX(1)}
 .step{transition:border-color .6s}.step.in{border-top-color:var(--rosso)}
 
-/* opening animation: CSS timeline, hides itself even if JS fails */
-#intro{position:fixed;inset:0;background:var(--black);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#ece9e2;animation:introOut .55s cubic-bezier(.76,0,.24,1) 1.28s forwards}
-@keyframes introOut{to{transform:translateY(-101%);visibility:hidden}}
-#intro .i-word{font-family:"Saira Condensed";font-size:clamp(44px,8vw,96px);letter-spacing:.34em;font-weight:600;text-indent:.34em;animation:iUp .7s cubic-bezier(.22,1,.36,1) both}
-#intro .i-claim{color:#9a9a93;animation:iUp .7s .15s cubic-bezier(.22,1,.36,1) both}
+/* opening: Lando mask + Spyker macro + slice coalesce, 2s cap */
+#intro{position:fixed;inset:0;z-index:60;color:#ece9e2;pointer-events:none}
+#intro .slice{position:absolute;left:0;right:0;height:20.2%;background:var(--black);animation:sliceOut .62s cubic-bezier(.76,0,.24,1) forwards}
+#intro .slice:nth-child(1){top:0;animation-delay:1.02s}#intro .slice:nth-child(2){top:20%;animation-delay:1.08s}
+#intro .slice:nth-child(3){top:40%;animation-delay:1.14s}#intro .slice:nth-child(4){top:60%;animation-delay:1.20s}
+#intro .slice:nth-child(5){top:80%;animation-delay:1.26s}
+#intro .slice:nth-child(odd){--sx:-102%}#intro .slice:nth-child(even){--sx:102%}
+@keyframes sliceOut{to{transform:translateX(var(--sx));visibility:hidden}}
+#intro .i-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:iCoreOut .3s ease 1.02s forwards}
+@keyframes iCoreOut{to{opacity:0;transform:scale(.985);visibility:hidden}}
+#intro .i-word{position:relative;font-family:"Saira Condensed";font-size:clamp(48px,9vw,110px);line-height:1;letter-spacing:.32em;text-indent:.32em;font-weight:600;color:transparent;-webkit-text-stroke:1px #55554f}
+#intro .i-word::after{content:"SOLVETO";position:absolute;inset:0;color:#ece9e2;clip-path:inset(0 100% 0 0);animation:maskFill .72s cubic-bezier(.76,0,.24,1) .05s forwards}
+@keyframes maskFill{to{clip-path:inset(0 0 0 0)}}
+#intro .i-progress{width:min(420px,64vw);height:2px;background:#262626;overflow:hidden}
+#intro .i-progress i{display:block;height:100%;background:var(--rosso);transform:scaleX(0);transform-origin:left;animation:prog .85s cubic-bezier(.76,0,.24,1) .05s forwards}
+@keyframes prog{to{transform:scaleX(1)}}
+#intro .i-claim{color:#9a9a93;opacity:0;animation:iUp .45s .42s cubic-bezier(.22,1,.36,1) forwards}
 #intro .i-claim b{color:#ece9e2;font-weight:500}
-#intro .i-veto{display:flex;align-items:center;gap:14px;font-family:"Saira Condensed";font-size:clamp(30px,5vw,54px);letter-spacing:.3em;text-indent:.1em;color:var(--rosso);opacity:0;animation:iSlam .38s cubic-bezier(.16,1.4,.3,1) .78s both}
+#intro .i-veto{display:flex;align-items:center;gap:14px;font-family:"Saira Condensed";font-size:clamp(30px,5vw,54px);line-height:1;letter-spacing:.3em;color:var(--rosso);opacity:0;animation:iSlam .34s cubic-bezier(.16,1.4,.3,1) .72s forwards}
 #intro .i-sq{width:.62em;height:.62em;background:var(--rosso);flex:none}
-@keyframes iSlam{0%{opacity:0;transform:scale(2.6) rotate(-4deg)}55%{opacity:1;transform:scale(.94)}75%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
-@keyframes iUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-#intro .i-fence{position:absolute;left:0;right:0;top:50%;height:1px;display:flex}
-#intro .i-fence i{flex:1;background:#3a3a3a;transform-origin:left;animation:iFence .5s cubic-bezier(.76,0,.24,1) 1.08s both}
-#intro .i-fence i:last-child{transform-origin:right}
-@keyframes iFence{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-.hero-copy>*{animation:iUp .85s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes iSlam{0%{opacity:0;transform:scale(2.4) rotate(-4deg)}55%{opacity:1;transform:scale(.94)}75%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes iUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* macro detail coalesces into full car right */
+#stage{clip-path:inset(18% 8% 18% 52%);animation:macroIn .78s cubic-bezier(.76,0,.24,1) 1.02s forwards}
+@keyframes macroIn{0%{clip-path:inset(18% 8% 18% 52%);transform:scale(1.55);opacity:.25}55%{opacity:1}100%{clip-path:inset(0 0 0 0);transform:scale(1);opacity:1}}
+.hero-copy>*{clip-path:inset(0 0 100% 0);transform:translateY(28px);animation:clipUp .62s cubic-bezier(.22,1,.36,1) forwards}
 .hero-copy .eyebrow{animation-delay:1.18s}.hero-copy h1{animation-delay:1.28s}.hero-copy p{animation-delay:1.42s}
-nav,.hero-stats{animation:iFade .8s 1.35s backwards}
-@keyframes iFade{from{opacity:0}to{opacity:1}}
-#stage{animation:iCar .9s cubic-bezier(.22,1,.36,1) 1.12s backwards}
-@keyframes iCar{from{opacity:0;transform:translateX(12%)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#intro{display:none}.hero-copy>*,nav,.hero-stats,#stage{animation:none}}
+@keyframes clipUp{to{clip-path:inset(0 0 -10% 0);transform:none}}
+nav,.hero-stats{opacity:0;animation:iFade .45s 1.55s forwards}
+@keyframes iFade{to{opacity:1}}
+/* repeat visit: short */
+html.repeat #intro .slice{animation-delay:.28s}html.repeat #intro .i-core{animation-delay:.28s}
+html.repeat #stage{animation-delay:.28s;animation-duration:.5s}
+html.repeat .hero-copy>*{animation-delay:.42s}html.repeat nav,html.repeat .hero-stats{animation-delay:.62s}
+@media(prefers-reduced-motion:reduce){#intro{display:none}.hero-copy>*,nav,.hero-stats,#stage{animation:none;clip-path:none;transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-reveal]{opacity:1;transform:none;transition:none}.numbers div::after,.kicker::after{transform:scaleX(1);transition:none}}
 @media(max-width:760px){[data-reveal="right"],[data-reveal="left"]{transform:translateY(30px)}nav .links{display:none}.hero-stats{grid-template-columns:1fr 1fr}.hero-stats div{border-bottom:1px solid #262626}
 .numbers,.steps,.gate,.split{grid-template-columns:1fr}.numbers div{border-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}
 h1{font-size:54px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding-right:20px}#stage{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:430px;flex:none;margin-top:8px}.hero{min-height:100svh}}
 </style></head><body>
 
-<div id="intro" aria-hidden="true"><div class="i-fence"><i></i><i></i></div><div class="i-word">SOLVETO</div><div class="i-claim mono"><b id="iCount">0.2150</b> claimed by AI</div><div class="i-veto"><span class="i-sq"></span>VETO</div></div>
+<div id="intro" aria-hidden="true"><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="i-core"><div class="i-word">SOLVETO</div><div class="i-progress"><i></i></div><div class="i-claim mono"><b id="iCount">0.2150</b> claimed by AI</div><div class="i-veto"><span class="i-sq"></span>VETO</div></div></div>
 <header class="hero" id="top">
 <nav><a class="wordmark" href="#top">SOLVETO</a>
 <div class="links mono"><a href="#lie">The Lie</a><a href="#gate">Gate</a><a href="#scorecard">Scorecard</a><a href="https://github.com/KARTIKEYSINGH009/solveto">GitHub</a></div></nav>
@@ -193,7 +207,7 @@ h1{font-size:54px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding
 <script>(function(){var el=document.getElementById('iCount'),box=document.getElementById('intro');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){box&&box.remove();return}
 var t0=performance.now();(function tick(t){var k=Math.min(1,(t-t0)/720);el.textContent=(0.2150*(1-Math.pow(1-k,3))).toFixed(4);if(k<1)requestAnimationFrame(tick)})(t0);
-setTimeout(function(){box&&box.remove()},2100)})();</script>
+setTimeout(function(){box&&box.remove()},document.documentElement.className.includes('repeat')?950:2000)})();</script>
 <script>
 // Gate demo
 const cd=document.getElementById('cd'),val=document.getElementById('cdVal'),ver=document.getElementById('verdict');
@@ -272,7 +286,7 @@ try{
   },e=>{throw e});
  }).catch(e=>{console.error(e);loading.style.display='none';poster.style.display='block';window.__carError=String(e)});
  (function loop(){requestAnimationFrame(loop);
-  if(!interacted)yaw+=0.0035; const hs=window.__heroScroll||0; var ik=Math.max(0,Math.min(1,(performance.now()-1050)/750)),ie=1-Math.pow(1-ik,3);pivot.rotation.y=hs*0.9+(1-ie)*-0.55;pivot.position.x=(1-ie)*(window.__carSize||5)*0.22;pivot.position.y=-hs*(window.__carSize||5)*0.05;
+  if(!interacted)yaw+=0.0035; const hs=window.__heroScroll||0; var ik=Math.max(0,Math.min(1,(performance.now()-(document.documentElement.className.includes('repeat')?280:1020))/700)),ie=1-Math.pow(1-ik,3);pivot.rotation.y=hs*0.9+(1-ie)*-0.55;pivot.position.x=(1-ie)*(window.__carSize||5)*0.22;pivot.position.y=-hs*(window.__carSize||5)*0.05;
   camera.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);
   camera.lookAt(0,0,0);renderer.render(scene,camera)})();
 }catch(e){loading.style.display='none';poster.style.display='block';window.__carError=String(e)}
