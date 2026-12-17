@@ -3,49 +3,50 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SOLVETO — AI Cannot Lie Past the Fence</title>
 <meta name="description" content="Solveto: solver plus veto. A lie detector for AI car design. Nothing ships without solver sign-off.">
+<link rel="preload" as="image" href="assets/car-poster.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;500;600&family=EB+Garamond:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;1,600;1,700;1,900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>try{if(sessionStorage.getItem("solvetoSeen"))document.documentElement.className+=" repeat";sessionStorage.setItem("solvetoSeen","1")}catch(e){}</script><style>
-:root{--paper:#f4f2ec;--paper2:#ece9e1;--ink:#111113;--muted:#6b6b66;--line:#d8d4c9;--rosso:#da291c;--black:#0a0a0b;--green:#03904a}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.55;overflow-x:clip}
+:root{--paper:#f4f2ec;--paper2:#ece9e1;--ink:#111113;--muted:#6b6b66;--line:#d8d4c9;--rosso:#e10600;--black:#0a0a0b;--green:#03904a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-family:"Titillium Web",Arial,sans-serif;font-size:18px;line-height:1.55;overflow-x:clip}
 a{color:inherit;text-decoration:none}.mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.16em;font-size:11px}
 .wrap{max-width:1280px;margin:auto;padding:0 clamp(20px,5vw,64px)}
 /* HERO black only */
 .hero{background:var(--black);color:#ece9e2;min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,64px);border-bottom:1px solid #262626;z-index:5}
-.wordmark{font-family:"Saira Condensed";font-size:22px;letter-spacing:.34em;font-weight:600}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,64px);border-bottom:3px solid var(--rosso);z-index:5}
+.wordmark{font-family:"Titillium Web";font-size:23px;letter-spacing:.22em;font-weight:700;font-style:italic;text-transform:uppercase}.wordmark .red{color:var(--rosso)}
 nav .links{display:flex;gap:28px;color:#a9a9a2}nav a:hover{color:#fff}
 .hero-copy{padding:clamp(28px,5vh,56px) 0 0 clamp(20px,5vw,64px);z-index:4;pointer-events:none;max-width:min(600px,40vw);position:relative;will-change:transform,opacity}
 .eyebrow{color:#9a9a93}.eyebrow b{color:var(--rosso);font-weight:500}
-h1{font-family:"Saira Condensed";font-weight:500;text-transform:uppercase;font-size:clamp(48px,5.4vw,84px);line-height:.96;letter-spacing:.01em;margin:14px 0 16px}
-.hero-copy p{color:#b9b7b0;max-width:520px;font-size:20px}
-#stage{position:absolute;left:41.5%;right:0;top:64px;bottom:88px;cursor:grab;touch-action:pan-y;will-change:transform}
+h1{font-family:"Titillium Web";font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(44px,4.6vw,76px);line-height:.98;letter-spacing:0;margin:14px 0 16px}h1 .fence{color:var(--rosso)}
+.hero-copy p{color:#c9c7c0;max-width:520px;font-size:19px;font-weight:400}
+#stage{position:absolute;left:41.5%;right:0;top:64px;bottom:88px;cursor:grab;touch-action:pan-y;will-change:transform;background:radial-gradient(ellipse 72% 34% at 50% 74%,rgba(255,255,255,.16),rgba(255,255,255,.045) 46%,transparent 72%),linear-gradient(to bottom,transparent calc(74% - 1px),rgba(225,6,0,.55) 74%,rgba(255,255,255,.10) calc(74% + 1px),transparent calc(74% + 2px))}
 #stage:active{cursor:grabbing}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4%;display:none}
+#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:2%;display:block;opacity:1;transition:opacity .6s ease;pointer-events:none}
 .drag-hint{position:absolute;right:clamp(20px,5vw,64px);bottom:18px;color:#8b8d92;z-index:4}
-.loading{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);color:#8b8d92;z-index:3}
-.hero-stats{margin-top:auto;position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #262626;z-index:4;background:var(--black)}
+.loading{position:absolute;left:24px;bottom:18px;color:#ece9e2;background:rgba(10,10,11,.72);border-left:3px solid var(--rosso);padding:6px 10px;z-index:3}
+.hero-stats{margin-top:auto;position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--rosso);z-index:4;background:var(--black)}
 .hero-stats div{padding:18px clamp(20px,3vw,40px);border-right:1px solid #262626}.hero-stats div:last-child{border:0}
-.hero-stats strong{font-family:"Saira Condensed";font-size:34px;font-weight:500;display:block;line-height:1}
+.hero-stats strong{font-family:"Titillium Web";font-size:36px;font-weight:700;font-style:italic;display:block;line-height:1}
 .hero-stats span{color:#8b8d92}.red{color:var(--rosso)!important}
 /* LIGHT sections */
 section.light{padding:clamp(72px,10vw,120px) 0}
 section.alt{background:var(--paper2)}
 .kicker{color:var(--muted);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:44px}
-h2{font-family:"Saira Condensed";font-weight:500;text-transform:uppercase;font-size:clamp(44px,5.5vw,76px);line-height:1;margin-bottom:20px}
-.lead{font-size:22px;color:#3d3d3a;max-width:640px}
+h2{font-family:"Titillium Web";font-weight:700;font-style:italic;text-transform:uppercase;font-size:clamp(40px,4.8vw,68px);line-height:1.02;margin-bottom:20px}h2 .red{color:var(--rosso)}
+.lead{font-size:20px;color:#3d3d3a;max-width:640px}
 .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--ink)}
 .numbers div{padding:28px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}.numbers div:last-child{border:0}
-.numbers strong{font-family:"Saira Condensed";font-size:clamp(48px,6vw,84px);font-weight:500;line-height:1;display:block}
+.numbers strong{font-family:"Titillium Web";font-size:clamp(44px,5.4vw,76px);font-weight:700;font-style:italic;line-height:1;display:block}
 .numbers p{color:var(--muted);font-size:16px;margin-top:8px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:52px}
-.step{border-top:2px solid var(--ink);padding-top:20px}.step i{font-family:"Saira Condensed";font-style:normal;font-size:20px;color:var(--rosso)}
-.step h3{font-family:"Saira Condensed";text-transform:uppercase;font-weight:500;font-size:32px;margin:8px 0}
+.step{border-top:2px solid var(--ink);padding-top:20px}.step i{font-family:"Titillium Web";font-style:italic;font-weight:700;font-size:22px;color:var(--rosso)}
+.step h3{font-family:"Titillium Web";text-transform:uppercase;font-weight:700;font-style:italic;font-size:30px;margin:8px 0}
 .step p{color:#4a4a46;font-size:17px}
 /* gate */
 .gate{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,88px);align-items:center}
 .panel{background:#fff;border:1px solid var(--line);padding:clamp(24px,4vw,44px)}
-.panel .big{font-family:"Saira Condensed";font-size:72px;line-height:1;font-weight:500}
+.panel .big{font-family:"Titillium Web";font-size:72px;line-height:1;font-weight:700;font-style:italic}
 input[type=range]{width:100%;accent-color:var(--rosso);height:36px;cursor:pointer}
 .scale{display:flex;justify-content:space-between;color:var(--muted)}
 .verdict{margin-top:20px;padding:16px;border:1px solid var(--line);font-family:"JetBrains Mono";font-size:13px;letter-spacing:.08em;text-transform:uppercase}
@@ -64,10 +65,25 @@ td:first-child{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.12em;
 .split ul{list-style:none;padding:0}.split li{padding:18px 0;border-bottom:1px solid var(--line);font-size:20px}
 .split li span{display:block;color:var(--muted);font-size:16px}
 footer{background:var(--black);color:#ece9e2;padding:72px 0 36px}
-.foot-word{font-family:"Saira Condensed";font-size:clamp(64px,13vw,190px);line-height:.9;letter-spacing:.08em;text-align:center;font-weight:600}
+.foot-word{font-family:"Titillium Web";font-size:clamp(56px,11vw,170px);line-height:.95;letter-spacing:.04em;text-align:center;font-weight:900;font-style:italic;text-transform:uppercase}.foot-word .red{color:var(--rosso)}
 .foot-tag{text-align:center;color:#a9a9a2;font-size:20px;margin:14px 0 52px}
 .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid #262626;padding-top:24px;color:#8b8d92;font-size:15px}
 .foot-grid a{color:#ece9e2}
+
+
+/* footer SOLVETO hover wave */
+.foot-word{cursor:default;user-select:none}
+.foot-word .fl{display:inline-block;--k:0;transform:translateY(calc(var(--k)*-0.09em)) scale(calc(1 + var(--k)*0.10));transition:transform .28s cubic-bezier(.22,1,.36,1),color .28s;will-change:transform}
+.foot-word .fl.sol{color:color-mix(in srgb,var(--rosso) calc(var(--k)*100%),#ece9e2)}
+.foot-word .fl.veto{color:color-mix(in srgb,#ffffff calc(var(--k)*100%),var(--rosso))}
+@media(hover:none){.foot-word.wave .fl{animation:footWave 1.15s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*90ms)}}
+@keyframes footWave{0%{transform:none}38%{transform:translateY(-0.09em) scale(1.08)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.foot-word .fl{transition:none;transform:none;animation:none!important}}
+
+
+/* Lando-style liquid coalesce (SVG turbulence displacement, brief + hover pulse) */
+#stage.liquid,.hero-copy h1.liquid{filter:url(#liquid);will-change:filter}
+@media(prefers-reduced-motion:reduce){#stage.liquid,.hero-copy h1.liquid{filter:none}}
 
 /* scroll animations */
 [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
@@ -89,7 +105,7 @@ footer{background:var(--black);color:#ece9e2;padding:72px 0 36px}
 @keyframes sliceOut{to{transform:translateX(var(--sx));visibility:hidden}}
 #intro .i-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:iCoreOut .3s ease 1.02s forwards}
 @keyframes iCoreOut{to{opacity:0;transform:scale(.985);visibility:hidden}}
-#intro .i-word{position:relative;font-family:"Saira Condensed";font-size:clamp(48px,9vw,110px);line-height:1;letter-spacing:.32em;text-indent:.32em;font-weight:600;color:transparent;-webkit-text-stroke:1px #55554f}
+#intro .i-word{position:relative;font-family:"Titillium Web";font-size:clamp(44px,8vw,104px);line-height:1;letter-spacing:.18em;text-indent:.18em;font-weight:900;font-style:italic;color:transparent;-webkit-text-stroke:1px #55554f}
 #intro .i-word::after{content:"SOLVETO";position:absolute;inset:0;color:#ece9e2;clip-path:inset(0 100% 0 0);animation:maskFill .72s cubic-bezier(.76,0,.24,1) .05s forwards}
 @keyframes maskFill{to{clip-path:inset(0 0 0 0)}}
 #intro .i-progress{width:min(420px,64vw);height:2px;background:#262626;overflow:hidden}
@@ -97,7 +113,7 @@ footer{background:var(--black);color:#ece9e2;padding:72px 0 36px}
 @keyframes prog{to{transform:scaleX(1)}}
 #intro .i-claim{color:#9a9a93;opacity:0;animation:iUp .45s .42s cubic-bezier(.22,1,.36,1) forwards}
 #intro .i-claim b{color:#ece9e2;font-weight:500}
-#intro .i-veto{display:flex;align-items:center;gap:14px;font-family:"Saira Condensed";font-size:clamp(30px,5vw,54px);line-height:1;letter-spacing:.3em;color:var(--rosso);opacity:0;animation:iSlam .34s cubic-bezier(.16,1.4,.3,1) .72s forwards}
+#intro .i-veto{display:flex;align-items:center;gap:14px;font-family:"Titillium Web";font-weight:900;font-style:italic;font-size:clamp(30px,5vw,54px);line-height:1;letter-spacing:.22em;color:var(--rosso);opacity:0;animation:iSlam .34s cubic-bezier(.16,1.4,.3,1) .72s forwards}
 #intro .i-sq{width:.62em;height:.62em;background:var(--rosso);flex:none}
 @keyframes iSlam{0%{opacity:0;transform:scale(2.4) rotate(-4deg)}55%{opacity:1;transform:scale(.94)}75%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
 @keyframes iUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
@@ -117,18 +133,19 @@ html.repeat .hero-copy>*{animation-delay:.42s}html.repeat nav,html.repeat .hero-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-reveal]{opacity:1;transform:none;transition:none}.numbers div::after,.kicker::after{transform:scaleX(1);transition:none}}
 @media(max-width:760px){[data-reveal="right"],[data-reveal="left"]{transform:translateY(30px)}nav .links{display:none}.hero-stats{grid-template-columns:1fr 1fr}.hero-stats div{border-bottom:1px solid #262626}
 .numbers,.steps,.gate,.split{grid-template-columns:1fr}.numbers div{border-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}
-h1{font-size:54px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding-right:20px}#stage{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:430px;flex:none;margin-top:8px}.hero{min-height:100svh}}
+h1{font-size:46px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding-right:20px}#stage{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:430px;flex:none;margin-top:8px}.hero{min-height:100svh}}
 </style></head><body>
 
 <div id="intro" aria-hidden="true"><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="i-core"><div class="i-word">SOLVETO</div><div class="i-progress"><i></i></div><div class="i-claim mono"><b id="iCount">0.2150</b> claimed by AI</div><div class="i-veto"><span class="i-sq"></span>VETO</div></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="liquid" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence id="liquidTurb" type="fractalNoise" baseFrequency="0.006 0.12" numOctaves="2" seed="7" result="noise"/><feDisplacementMap id="liquidDisp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <header class="hero" id="top">
-<nav><a class="wordmark" href="#top">SOLVETO</a>
+<nav><a class="wordmark" href="#top">SOL<span class="red">VETO</span></a>
 <div class="links mono"><a href="#lie">The Lie</a><a href="#gate">Gate</a><a href="#scorecard">Scorecard</a><a href="https://github.com/KARTIKEYSINGH009/solveto">GitHub</a></div></nav>
 <div class="hero-copy"><div class="eyebrow mono"><b>■</b>&nbsp; Trust boundary · Lie detector for AI car design</div>
-<h1>AI cannot lie<br>past the fence.</h1>
+<h1>AI cannot lie<br>past the <span class="fence">fence.</span></h1>
 <p>Solver plus veto. Designs inside the boundary pass. Designs outside are vetoed and sent to a real solver. Nothing ships without solver sign-off.</p></div>
 <div id="stage" aria-label="Interactive Solveto car. Drag to rotate.">
-<img id="poster" src="assets/car-poster.svg" alt="Solveto matte black race car, side profile">
+<img id="poster" src="assets/car-poster.svg" fetchpriority="high" alt="Solveto matte black race car, side profile">
 <div class="loading mono" id="loading">Loading car…</div>
 <div class="drag-hint mono">Drag to rotate ⟲</div></div>
 <div class="hero-stats">
@@ -140,7 +157,7 @@ h1{font-size:54px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding
 
 <section class="light" id="lie"><div class="wrap">
 <div class="kicker mono"><span>01 · The measured lie</span><span>484 real CFD runs</span></div>
-<h2>0.2150 was a lie.</h2>
+<h2><span class="red">0.2150</span> was a lie.</h2>
 <p class="lead">An AI optimiser claimed a drag coefficient better than every real CFD run in the dataset. Reality disagreed. Solveto exists so that claim can never ship.</p>
 <div class="numbers">
 <div><strong class="red">0.2150</strong><p class="mono">Claimed</p><p>AI optimiser prediction. Below physics.</p></div>
@@ -150,7 +167,7 @@ h1{font-size:54px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding
 
 <section class="light alt" id="how"><div class="wrap">
 <div class="kicker mono"><span>02 · How it works</span><span>Inside pass · Outside veto</span></div>
-<h2>Inside pass.<br>Outside veto.</h2>
+<h2>Inside pass.<br>Outside <span class="red">veto.</span></h2>
 <div class="steps">
 <div class="step"><i>01</i><h3>Claim</h3><p>The optimiser proposes a design and a drag number.</p></div>
 <div class="step"><i>02</i><h3>Boundary</h3><p>Solveto checks the claim against a trust boundary calibrated on 484 real CFD runs.</p></div>
@@ -195,7 +212,7 @@ h1{font-size:54px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding
 </div></section>
 
 <footer><div class="wrap">
-<div class="foot-word">SOLVETO</div>
+<div class="foot-word" aria-label="SOLVETO"><span class="fl sol" style="--i:0" aria-hidden="true">S</span><span class="fl sol" style="--i:1" aria-hidden="true">O</span><span class="fl sol" style="--i:2" aria-hidden="true">L</span><span class="fl veto" style="--i:3" aria-hidden="true">V</span><span class="fl veto" style="--i:4" aria-hidden="true">E</span><span class="fl veto" style="--i:5" aria-hidden="true">T</span><span class="fl veto" style="--i:6" aria-hidden="true">O</span></div>
 <p class="foot-tag">Nothing ships without solver sign-off.</p>
 <div class="foot-grid">
 <span><a href="https://github.com/KARTIKEYSINGH009/solveto">GitHub repository</a></span>
@@ -208,6 +225,45 @@ h1{font-size:54px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){box&&box.remove();return}
 var t0=performance.now();(function tick(t){var k=Math.min(1,(t-t0)/720);el.textContent=(0.2150*(1-Math.pow(1-k,3))).toFixed(4);if(k<1)requestAnimationFrame(tick)})(t0);
 setTimeout(function(){box&&box.remove()},document.documentElement.className.includes('repeat')?950:2000)})();</script>
+<script>
+(function(){const word=document.querySelector('.foot-word');if(!word)return;
+ const letters=[...word.querySelectorAll('.fl')];
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let raf=0;
+ function reset(){letters.forEach(l=>l.style.setProperty('--k',0))}
+ function move(e){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+  letters.forEach(l=>{const r=l.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+   const d=Math.hypot(e.clientX-cx,e.clientY-cy),k=Math.max(0,1-d/240);
+   l.style.setProperty('--k',(k*k*(3-2*k)).toFixed(3))})})}
+ word.addEventListener('pointermove',move);
+ word.addEventListener('pointerdown',move);
+ word.addEventListener('pointerleave',reset);
+ word.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')setTimeout(reset,650)});
+ if(matchMedia('(hover: none)').matches){
+  new IntersectionObserver((es,io)=>es.forEach(en=>{if(en.isIntersecting){word.classList.remove('wave');void word.offsetWidth;word.classList.add('wave');io.disconnect()}}),{threshold:.45}).observe(word);
+ }
+})();
+</script>
+<script>
+(function(){const disp=document.getElementById('liquidDisp'),turb=document.getElementById('liquidTurb'),
+ stage=document.getElementById('stage'),h1=document.querySelector('.hero-copy h1');
+ if(!disp||!stage||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ let anim=0,lastPulse=0;
+ function pulse(strength,dur){cancelAnimationFrame(anim);const t0=performance.now();
+  stage.classList.add('liquid');h1&&h1.classList.add('liquid');
+  (function frame(t){const k=Math.min(1,(t-t0)/dur),e=1-k;
+   disp.setAttribute('scale',(strength*e*e).toFixed(1));
+   turb.setAttribute('baseFrequency',(0.006+0.010*e).toFixed(4)+' '+(0.02+0.10*e).toFixed(4));
+   if(k<1)anim=requestAnimationFrame(frame);
+   else{disp.setAttribute('scale','0');stage.classList.remove('liquid');h1&&h1.classList.remove('liquid')}})(t0)}
+ window.__liquidPulse=pulse;
+ const repeat=document.documentElement.className.includes('repeat');
+ setTimeout(()=>pulse(110,880),repeat?260:1000);
+ stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;
+  const now=performance.now();if(now-lastPulse<1100)return;lastPulse=now;pulse(20,620)});
+ stage.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')pulse(26,650)});
+})();
+</script>
 <script>
 // Gate demo
 const cd=document.getElementById('cd'),val=document.getElementById('cdVal'),ver=document.getElementById('verdict');
@@ -261,7 +317,8 @@ try{
  scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=1.0;
  const key=new THREE.DirectionalLight(0xffffff,3.4);key.position.set(5,9,4);key.castShadow=true;
  key.shadow.mapSize.set(2048,2048);scene.add(key);
- const rim=new THREE.DirectionalLight(0xffffff,1.6);rim.position.set(-6,4,-6);scene.add(rim);
+ const rim=new THREE.DirectionalLight(0xffffff,2.2);rim.position.set(-6,4,-6);scene.add(rim);
+ const redRim=new THREE.DirectionalLight(0xe10600,1.15);redRim.position.set(-7,1.6,-4);scene.add(redRim);
  scene.add(new THREE.AmbientLight(0xffffff,0.4));
  const camera=new THREE.PerspectiveCamera(34,2,0.1,10000);
  const pivot=new THREE.Group();scene.add(pivot);
@@ -280,15 +337,22 @@ try{
   const box=new THREE.Box3().setFromObject(g.scene),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
   g.scene.position.sub(c);g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
   pivot.add(g.scene);
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:0.35}));
-  ground.rotation.x=-Math.PI/2;ground.position.y=-s.y/2-0.01;ground.receiveShadow=true;pivot.add(ground);
-  window.__carSize=Math.max(s.x,s.y,s.z);fitDist();pivot.position.set(0,0,0);loading.style.display='none';window.__carLoaded=true;
+  const gy=-s.y/2-0.01,gr=Math.max(s.x,s.z)*0.62;
+  const platform=new THREE.Mesh(new THREE.CircleGeometry(gr,72),new THREE.MeshStandardMaterial({color:0x070708,roughness:1,metalness:0,envMapIntensity:0.08}));
+  platform.rotation.x=-Math.PI/2;platform.position.y=gy;platform.receiveShadow=true;scene.add(platform);
+  const grid=new THREE.GridHelper(gr*2,20,0x2c2d31,0x1b1c1f);grid.position.y=gy+0.004;grid.material.transparent=true;grid.material.opacity=0.13;scene.add(grid);
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(gr,Math.max(s.x,s.z)*0.0045,10,128),new THREE.MeshBasicMaterial({color:0xe10600,toneMapped:false}));
+  ring.rotation.x=Math.PI/2;ring.position.y=gy+0.006;scene.add(ring);
+  const shadowCatcher=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:0.5}));
+  shadowCatcher.rotation.x=-Math.PI/2;shadowCatcher.position.y=gy+0.008;shadowCatcher.receiveShadow=true;scene.add(shadowCatcher);
+  key.shadow.camera.left=-gr;key.shadow.camera.right=gr;key.shadow.camera.top=gr;key.shadow.camera.bottom=-gr;key.shadow.camera.updateProjectionMatrix();
+  window.__carSize=Math.max(s.x,s.y,s.z);fitDist();pivot.position.set(0,0,0);loading.style.display='none';poster.style.opacity='0';setTimeout(()=>poster.style.display='none',650);window.__carLoaded=true;
   },e=>{throw e});
- }).catch(e=>{console.error(e);loading.style.display='none';poster.style.display='block';window.__carError=String(e)});
+ }).catch(e=>{console.error(e);loading.style.display='none';poster.style.display='block';poster.style.opacity='1';window.__carError=String(e)});
  (function loop(){requestAnimationFrame(loop);
   if(!interacted)yaw+=0.0035; const hs=window.__heroScroll||0; var ik=Math.max(0,Math.min(1,(performance.now()-(document.documentElement.className.includes('repeat')?280:1020))/700)),ie=1-Math.pow(1-ik,3);pivot.rotation.y=hs*0.9+(1-ie)*-0.55;pivot.position.x=(1-ie)*(window.__carSize||5)*0.22;pivot.position.y=-hs*(window.__carSize||5)*0.05;
   camera.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);
   camera.lookAt(0,0,0);renderer.render(scene,camera)})();
-}catch(e){loading.style.display='none';poster.style.display='block';window.__carError=String(e)}
+}catch(e){loading.style.display='none';poster.style.display='block';poster.style.opacity='1';window.__carError=String(e)}
 </script>
 </body></html>
