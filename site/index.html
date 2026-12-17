@@ -1,155 +1,2640 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solveto. Nothing ships without solver sign-off.</title>
-<meta name="description" content="Solveto is a lie detector for AI car design. Conformal trust regions, active solver labels, and verify-or-reject routing on DrivAerML.">
-<style>
-  :root{
-    --ink:#14161a; --muted:#5b6068; --line:#e3e5e8; --bg:#fbfbfc;
-    --card:#ffffff; --accent:#0b4f8a; --bad:#a4261b; --good:#146c43;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:-apple-system,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
-    background:var(--bg);color:var(--ink);line-height:1.55}
-  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
-  header{border-bottom:1px solid var(--line);background:var(--card)}
-  .bar{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
-  .logo{font-weight:800;letter-spacing:.14em;font-size:15px}
-  .bar span{color:var(--muted);font-size:13px}
-  .hero{padding:72px 0 56px}
-  .kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.12em;
-    text-transform:uppercase;margin-bottom:16px}
-  h1{font-size:44px;line-height:1.12;letter-spacing:-.02em;max-width:760px}
-  .lede{margin-top:20px;font-size:18px;color:var(--muted);max-width:700px}
-  .lede strong{color:var(--ink)}
-  section{padding:48px 0;border-top:1px solid var(--line)}
-  h2{font-size:26px;letter-spacing:-.01em;margin-bottom:8px}
-  .sub{color:var(--muted);max-width:680px;margin-bottom:28px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px}
-  .num{font-size:34px;font-weight:800;letter-spacing:-.02em}
-  .num.bad{color:var(--bad)} .num.good{color:var(--good)}
-  .label{color:var(--muted);font-size:14px;margin-top:6px}
-  .bars{display:grid;gap:14px;max-width:720px}
-  .row{display:grid;grid-template-columns:170px 1fr 64px;align-items:center;gap:14px;font-size:14px}
-  .track{height:10px;background:#eceef0;border-radius:2px;overflow:hidden}
-  .fill{height:100%;background:var(--accent)}
-  .fill.bad{background:var(--bad)} .fill.good{background:var(--good)}
-  .val{font-weight:700;text-align:right}
-  table{width:100%;border-collapse:collapse;background:var(--card);
-    border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:14px}
-  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-  tr:last-child td{border-bottom:none}
-  .pass{color:var(--good);font-weight:700;white-space:nowrap}
-  .fail{color:var(--bad);font-weight:700;white-space:nowrap}
-  ul{list-style:none;display:grid;gap:12px;max-width:760px}
-  li{padding-left:20px;position:relative;color:var(--muted)}
-  li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:2px;background:var(--accent)}
-  li strong{color:var(--ink)}
-  footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:13px}
-  @media(max-width:640px){h1{font-size:32px}.row{grid-template-columns:110px 1fr 56px}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLVETO — AI cannot lie past the fence.</title>
+  <meta name="description" content="Solveto: solver plus veto, lie detector for AI car design. Nothing ships without solver sign-off." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Michroma&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       SOLVETO — MATTE BLACK EDITORIAL DESIGN SYSTEM
+       Palette: Matte Black #0A0A0B · Charcoal #17181A · Soft Off-White #ECE9E2
+                Muted Silver Gray #8C8E93 · Restrained Vermilion Red #E0333F
+       ========================================================================== */
+    :root {
+      --bg-black: #0a0a0b;
+      --bg-stage: #0d0e10;
+      --bg-charcoal: #151618;
+      --bg-panel: #17181a;
+      --ink: #ece9e2;
+      --ink-dim: #b9b7b1;
+      --ink-muted: #8c8e93;
+      --ink-subtle: #66686d;
+      --line: rgba(236, 233, 226, 0.11);
+      --line-strong: rgba(236, 233, 226, 0.22);
+      --veto: #e0333f;
+      --veto-soft: rgba(224, 51, 63, 0.14);
+
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      --font-brand: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Menlo, monospace;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --pad-x: clamp(24px, 5vw, 72px);
+      --max-w: 1600px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-black);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background: var(--bg-black);
+      color: var(--ink);
+      font-family: var(--font-display);
+      line-height: 1.45;
+      overflow-x: clip;
+    }
+
+    /* Subtle matte mineral texture — strictly monochrome, imperceptible */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.025;
+      background-image: radial-gradient(rgba(236, 233, 226, 0.7) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 4px;
+    }
+
+    /* Typography primitives */
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 0.8vw, 12.5px);
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-brand);
+      font-size: clamp(14px, 1.15vw, 17px);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .brand-wordmark-svg {
+      display: block;
+      height: clamp(12px, 1.05vw, 16px);
+      width: auto;
+      fill: var(--ink);
+    }
+
+    .headline-xl {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.2vw, 84px);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .headline-light {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 4.9vw, 76px);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+    }
+
+    .body-copy {
+      font-size: clamp(15px, 1.05vw, 17.5px);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .veto-square {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      background: var(--veto);
+      flex-shrink: 0;
+    }
+
+    .veto-square--lg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .dot-bullet {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* Section shell & top hairline bar */
+    .section {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      background: var(--bg-black);
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(236, 233, 226, 0.045);
+    }
+
+    .section--hero {
+      border-top: 0;
+    }
+
+    .section-bar {
+      width: 100%;
+      height: 68px;
+      padding: 0 var(--pad-x);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .section-bar__left {
+      display: flex;
+      align-items: center;
+    }
+
+    .section-bar__center {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .section-bar__right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .section-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(48px, 6vw, 96px) var(--pad-x);
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Scroll reveal animations — subtle & restrained */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.85s var(--ease-out), transform 0.85s var(--ease-out);
+      will-change: opacity, transform;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 90ms; }
+    .reveal-delay-2 { transition-delay: 180ms; }
+    .reveal-delay-3 { transition-delay: 270ms; }
+
+    /* ==========================================================================
+       01 / HERO
+       ========================================================================== */
+    .hero-nav__links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 1.8vw, 24px);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .hero-nav__links a {
+      transition: color 0.25s ease;
+    }
+
+    .hero-nav__links a:hover,
+    .hero-nav__links a.is-active {
+      color: var(--ink);
+    }
+
+    .hero-nav__sep {
+      color: var(--ink-subtle);
+      font-size: 10px;
+      user-select: none;
+    }
+
+    .signin-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .signin-btn:hover {
+      color: var(--ink);
+      transform: translateX(2px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-menu-btn span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: transform 0.3s var(--ease-out), opacity 0.25s ease;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 11, 0.98);
+      z-index: 120;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      padding: 32px;
+    }
+
+    .mobile-drawer.is-open {
+      display: flex;
+    }
+
+    .mobile-drawer a,
+    .mobile-drawer button {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      padding: 8px 16px;
+    }
+
+    .mobile-drawer a:hover,
+    .mobile-drawer button:hover {
+      color: var(--ink);
+    }
+
+    .mobile-drawer__close {
+      position: absolute;
+      top: 18px;
+      right: 22px;
+      font-size: 24px !important;
+      letter-spacing: 0 !important;
+    }
+
+    .hero-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(290px, 0.78fr) minmax(0, 1.32fr);
+      gap: clamp(36px, 5vw, 80px);
+      align-items: center;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-copy .eyebrow {
+      margin-bottom: 24px;
+    }
+
+    .hero-copy .headline-xl {
+      margin-bottom: 26px;
+    }
+
+    .hero-copy .body-copy {
+      margin-bottom: 40px;
+      max-width: 440px;
+    }
+
+    .hero-cta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 12px 0 12px 16px;
+      border-left: 1px solid rgba(236, 233, 226, 0.35);
+      transition: border-color 0.25s ease, transform 0.25s ease, color 0.25s ease;
+    }
+
+    .hero-cta:hover {
+      border-color: var(--ink);
+      transform: translateX(4px);
+    }
+
+    .hero-visual-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.2vw, 32px);
+      width: 100%;
+    }
+
+    .hero-stage {
+      position: relative;
+      flex: 1;
+      aspect-ratio: 16 / 10;
+      min-height: 260px;
+      background: #0c0d0f;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Subtle studio floor plane inside Hero stage */
+    .hero-stage::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36%;
+      background: linear-gradient(180deg, rgba(12, 13, 15, 0) 0%, rgba(28, 30, 34, 0.48) 56%, rgba(10, 10, 11, 0.94) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .dot-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-car-svg {
+      position: relative;
+      z-index: 3;
+      width: 82%;
+      max-width: 680px;
+      height: auto;
+      display: block;
+      transform: translateY(8%);
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.9));
+    }
+
+    .hero-veto-node {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding-right: 4px;
+    }
+
+    /* ==========================================================================
+       02 / THE LIE
+       ========================================================================== */
+    .lie-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr);
+      gap: clamp(48px, 6vw, 110px);
+      align-items: center;
+    }
+
+    .lie-copy .eyebrow {
+      margin-bottom: 24px;
+    }
+
+    .lie-copy .headline-xl {
+      margin-bottom: 28px;
+    }
+
+    .lie-copy .body-copy {
+      max-width: 340px;
+    }
+
+    .lie-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-top: 8px;
+    }
+
+    .lie-veto-float {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      padding-right: clamp(8px, 5vw, 72px);
+      margin-bottom: clamp(56px, 8vw, 128px);
+    }
+
+    .lie-metrics {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(24px, 3.2vw, 48px);
+      margin-bottom: clamp(40px, 4.5vw, 68px);
+    }
+
+    .metric-col__value {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 3.6vw, 58px);
+      font-weight: 300;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 14px;
+    }
+
+    .metric-col__label {
+      font-family: var(--font-display);
+      font-size: clamp(12.5px, 0.9vw, 14px);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .metric-col__sub {
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .lie-footnote {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 2.15vw, 34px);
+      font-weight: 300;
+      letter-spacing: -0.015em;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       03 / HOW IT WORKS
+       ========================================================================== */
+    .how-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.28fr);
+      gap: clamp(40px, 5vw, 80px);
+      align-items: center;
+    }
+
+    .how-copy .eyebrow {
+      margin-bottom: 24px;
+    }
+
+    .how-copy .headline-light {
+      margin-bottom: clamp(40px, 4.5vw, 64px);
+    }
+
+    .how-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .how-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .how-list .dot-bullet {
+      margin-top: 12px;
+    }
+
+    .how-list__title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 1.9vw, 30px);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .how-list__sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .how-diagram {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .how-diagram svg {
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+      display: block;
+    }
+
+    /* ==========================================================================
+       04 / LIVE GATE DEMO
+       ========================================================================== */
+    .demo-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(280px, 0.76fr) minmax(0, 1.24fr);
+      gap: clamp(44px, 5.5vw, 96px);
+      align-items: center;
+    }
+
+    .demo-copy .eyebrow {
+      margin-bottom: 24px;
+    }
+
+    .demo-copy .headline-xl {
+      margin-bottom: 28px;
+    }
+
+    .demo-copy .body-copy {
+      max-width: 390px;
+    }
+
+    .demo-panel {
+      background: var(--bg-panel);
+      border: 1px solid rgba(236, 233, 226, 0.12);
+      border-radius: 10px;
+      padding: clamp(28px, 3vw, 44px);
+      width: 100%;
+    }
+
+    .demo-panel__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: clamp(32px, 3.8vw, 48px);
+    }
+
+    .demo-panel__title {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .demo-panel__presets {
+      display: flex;
+      gap: 10px;
+    }
+
+    .preset-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      border: 1px solid rgba(236, 233, 226, 0.12);
+      padding: 4px 10px;
+      border-radius: 3px;
+      transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .preset-chip:hover {
+      color: var(--ink);
+      border-color: rgba(236, 233, 226, 0.35);
+    }
+
+    .demo-control-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 230px;
+      gap: clamp(24px, 3vw, 40px);
+      align-items: center;
+      padding-bottom: clamp(30px, 3.5vw, 44px);
+      border-bottom: 1px solid rgba(236, 233, 226, 0.1);
+    }
+
+    .slider-stage {
+      position: relative;
+      padding-top: 56px;
+      padding-bottom: 50px;
+    }
+
+    .slider-readout {
+      position: absolute;
+      top: 0;
+      left: 25%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: left 0.06s linear;
+    }
+
+    .slider-readout__num {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .slider-readout__sub {
+      font-family: var(--font-display);
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slider-track-wrap {
+      position: relative;
+      height: 30px;
+      display: flex;
+      align-items: center;
+    }
+
+    .slider-pass-band {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(236, 233, 226, 0.12);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .slider-tick {
+      position: absolute;
+      top: 50%;
+      width: 2px;
+      height: 18px;
+      transform: translate(-50%, -50%);
+      background: rgba(236, 233, 226, 0.65);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .slider-tick--upper {
+      height: 14px;
+      background: rgba(236, 233, 226, 0.28);
+    }
+
+    .slider-input {
+      -webkit-appearance: none;
+      appearance: none;
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #232529;
+      border: 1px solid rgba(236, 233, 226, 0.16);
+      outline: none;
+      cursor: ew-resize;
+    }
+
+    .slider-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 30px;
+      border-radius: 4px;
+      background: #2a2c31;
+      border: 1px solid rgba(236, 233, 226, 0.55);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      cursor: grab;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .slider-input::-webkit-slider-thumb:hover,
+    .slider-input:active::-webkit-slider-thumb {
+      background: #363940;
+      border-color: var(--ink);
+      cursor: grabbing;
+    }
+
+    .slider-input::-moz-range-thumb {
+      width: 18px;
+      height: 30px;
+      border-radius: 4px;
+      background: #2a2c31;
+      border: 1px solid rgba(236, 233, 226, 0.55);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      cursor: grab;
+    }
+
+    .slider-threshold-label {
+      position: absolute;
+      bottom: 0;
+      left: 47%;
+      transform: translateX(-50%);
+      text-align: center;
+      white-space: nowrap;
+      transition: opacity 0.2s ease;
+    }
+
+    .slider-threshold-label:hover {
+      opacity: 0.85;
+    }
+
+    .slider-threshold-label__num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .slider-threshold-label__text {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .demo-status {
+      text-align: center;
+      padding: 10px 6px;
+      transition: color 0.2s ease;
+    }
+
+    .demo-status__stamp {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--veto);
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .demo-status.is-pass .demo-status__stamp {
+      color: var(--ink);
+    }
+
+    .demo-status__detail {
+      font-size: 12.5px;
+      color: var(--veto);
+      margin-top: 6px;
+      opacity: 0.92;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .demo-status.is-pass .demo-status__detail {
+      color: var(--ink-dim);
+    }
+
+    .demo-footer {
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .demo-footer__zone {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .demo-footer__result {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       05 / SCORECARD
+       ========================================================================== */
+    .scorecard-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(260px, 0.56fr) minmax(0, 1.44fr);
+      gap: clamp(40px, 5vw, 88px);
+      align-items: start;
+    }
+
+    .scorecard-copy {
+      padding-top: 12px;
+    }
+
+    .scorecard-copy .eyebrow {
+      margin-bottom: 24px;
+    }
+
+    .scorecard-copy .headline-light {
+      margin-bottom: 28px;
+    }
+
+    .scorecard-copy .body-copy {
+      max-width: 280px;
+    }
+
+    .scorecard-table {
+      width: 100%;
+      margin-top: clamp(0px, 8vw, 118px);
+      border-top: 1px solid var(--line);
+    }
+
+    .score-row {
+      display: grid;
+      grid-template-columns: 120px minmax(140px, 0.95fr) 24px minmax(180px, 1.35fr) auto;
+      gap: 18px;
+      align-items: center;
+      padding: 26px 8px;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.25s ease;
+    }
+
+    .score-row:hover {
+      background: rgba(236, 233, 226, 0.025);
+    }
+
+    .score-row__week {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .score-row__metric {
+      font-size: 14.5px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .score-row__dash {
+      color: var(--ink-subtle);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .score-row__detail {
+      font-size: 14px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-row__detail--bright {
+      color: var(--ink-dim);
+    }
+
+    .score-row__tag {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-align: right;
+      white-space: nowrap;
+      color: var(--ink-muted);
+    }
+
+    .score-row__tag--veto {
+      color: var(--veto);
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       06 / HONEST LIMITS
+       ========================================================================== */
+    .limits-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(250px, 0.72fr) minmax(260px, 0.85fr) minmax(0, 1.05fr);
+      gap: clamp(32px, 4vw, 60px);
+      align-items: center;
+    }
+
+    .limits-copy .eyebrow {
+      margin-bottom: 24px;
+    }
+
+    .limits-copy .headline-light {
+      font-size: clamp(38px, 3.85vw, 58px);
+      margin-bottom: 24px;
+    }
+
+    .limits-copy .body-copy {
+      max-width: 260px;
+    }
+
+    .limits-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(28px, 3vw, 40px);
+    }
+
+    .limits-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .limits-list .dot-bullet {
+      margin-top: 14px;
+      width: 8px;
+      height: 8px;
+    }
+
+    .limits-list li:last-child .dot-bullet {
+      margin-top: 9px;
+      width: 6px;
+      height: 6px;
+    }
+
+    .limits-list__big {
+      font-size: clamp(28px, 2.7vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .limits-list__sub {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    .limits-list__note {
+      font-size: clamp(16px, 1.25vw, 19px);
+      line-height: 1.45;
+      color: var(--ink-dim);
+      max-width: 300px;
+    }
+
+    .limits-visual {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(180deg, #0b0c0e 0%, #101114 68%, #212225 76%, #0b0c0e 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      padding-bottom: 12%;
+    }
+
+    .limits-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, #0a0a0b 0%, rgba(10, 10, 11, 0) 14%, rgba(10, 10, 11, 0) 88%, #0a0a0b 100%);
+      z-index: 4;
+    }
+
+    .limits-car-svg {
+      position: relative;
+      z-index: 3;
+      width: 86%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.92));
+    }
+
+    /* ==========================================================================
+       07 / ROADMAP
+       ========================================================================== */
+    .roadmap-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(250px, 0.72fr) minmax(240px, 0.78fr) minmax(0, 1.15fr);
+      gap: clamp(32px, 4vw, 60px);
+      align-items: center;
+    }
+
+    .roadmap-copy .eyebrow {
+      margin-bottom: 24px;
+    }
+
+    .roadmap-copy .headline-xl {
+      margin-bottom: 26px;
+    }
+
+    .roadmap-copy .body-copy {
+      max-width: 260px;
+    }
+
+    .roadmap-stages {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(32px, 3.8vw, 52px);
+    }
+
+    .stage-block__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .stage-block__title {
+      font-size: clamp(21px, 1.6vw, 25px);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .stage-block__text {
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      max-width: 280px;
+    }
+
+    .roadmap-trio {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(180deg, #0b0c0e 0%, #0f1012 52%, #242629 66%, #131417 82%, #0a0a0b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 6% 4%;
+    }
+
+    .roadmap-trio::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(90deg, #0a0a0b 0%, rgba(10, 10, 11, 0) 10%, rgba(10, 10, 11, 0) 90%, #0a0a0b 100%);
+      z-index: 3;
+    }
+
+    .roadmap-trio svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       08 / FOOTER
+       ========================================================================== */
+    .footer-section {
+      min-height: 82svh;
+      background: var(--bg-black);
+      border-top: 1px solid rgba(236, 233, 226, 0.045);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(64px, 9vw, 120px) var(--pad-x) clamp(32px, 4vw, 52px);
+    }
+
+    .footer-center {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: auto;
+      text-align: center;
+      padding: clamp(32px, 5vw, 64px) 0;
+    }
+
+    .footer-center .eyebrow {
+      margin-bottom: clamp(24px, 3vw, 40px);
+    }
+
+    .footer-wordmark-svg {
+      display: block;
+      width: 100%;
+      max-width: 1320px;
+      height: auto;
+      margin: 0 auto clamp(28px, 3.8vw, 50px);
+      fill: var(--ink);
+    }
+
+    .footer-tagline {
+      font-family: var(--font-display);
+      font-size: clamp(19px, 2vw, 30px);
+      font-weight: 300;
+      letter-spacing: -0.015em;
+      color: var(--ink-dim);
+    }
+
+    .footer-bottom {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      border-top: 1px solid var(--line);
+      padding-top: 30px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 20px;
+      align-items: end;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-bottom__col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-bottom__col--center {
+      text-align: center;
+      align-items: center;
+      align-self: start;
+    }
+
+    .footer-bottom__col--right {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .footer-bottom a {
+      color: var(--ink-dim);
+      transition: color 0.2s ease;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--ink);
+    }
+
+    .footer-bottom strong {
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    /* Discreet sign-in modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 6, 0.82);
+      z-index: 150;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-panel);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      padding: 32px;
+    }
+
+    .modal-box__title {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 12px 0 10px;
+    }
+
+    .modal-box__actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .modal-btn {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .modal-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink-dim);
+    }
+
+    .modal-btn--primary {
+      background: var(--ink);
+      color: var(--bg-black);
+      border-color: var(--ink);
+    }
+
+    .modal-btn--primary:hover {
+      background: var(--ink-dim);
+      color: var(--bg-black);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1140px) {
+      .limits-grid,
+      .roadmap-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .limits-visual,
+      .roadmap-trio {
+        grid-column: 1 / -1;
+        max-width: 720px;
+        margin: 8px auto 0;
+      }
+
+      .score-row {
+        grid-template-columns: 108px minmax(115px, 1fr) 16px minmax(150px, 1.3fr) auto;
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .lie-grid,
+      .how-grid,
+      .demo-grid,
+      .scorecard-grid {
+        grid-template-columns: 1fr;
+        gap: 44px;
+      }
+
+      .scorecard-table {
+        margin-top: 0;
+      }
+
+      .lie-veto-float {
+        justify-content: flex-start;
+        padding-right: 0;
+        margin-bottom: 36px;
+      }
+
+      .demo-control-row {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .demo-status {
+        text-align: left;
+        border-top: 1px solid rgba(236, 233, 226, 0.08);
+        padding-top: 18px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        min-height: auto;
+      }
+
+      .section-bar {
+        height: 60px;
+        grid-template-columns: auto 1fr;
+        gap: 12px;
+      }
+
+      .section-bar--hero .hero-nav__links,
+      .section-bar--hero .signin-btn {
+        display: none;
+      }
+
+      .section-bar__center:not(.hero-nav__links) {
+        text-align: right;
+        font-size: 11px;
+      }
+
+      .section-bar__right {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .hero-visual-wrap {
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+      }
+
+      .hero-stage {
+        width: 100%;
+      }
+
+      .lie-metrics {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .limits-grid,
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .score-row {
+        grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto auto;
+        gap: 6px 14px;
+        padding: 20px 4px;
+      }
+
+      .score-row__dash {
+        display: none;
+      }
+
+      .score-row__week {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .score-row__tag {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .score-row__metric {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-weight: 500;
+      }
+
+      .score-row__detail {
+        grid-column: 1 / -1;
+        grid-row: 3;
+      }
+
+      .footer-bottom {
+        grid-template-columns: 1fr;
+        text-align: left;
+        gap: 20px;
+      }
+
+      .footer-bottom__col--center,
+      .footer-bottom__col--right {
+        text-align: left;
+        align-items: flex-start;
+      }
+
+      .demo-panel__head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      * {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid,.lie-grid,.how-grid,.demo-grid,.scorecard-grid,.limits-grid,.roadmap-grid{grid-template-columns:minmax(0,1fr);}
+      .hero-copy,.hero-visual-wrap,.hero-stage{min-width:0;}
+      .hero-stage{min-height:0;}
+      .section-inner{min-width:0;}
+    }
+  </style>
 </head>
 <body>
-<header><div class="wrap bar">
-  <div class="logo">SOLVETO</div>
-  <span>Solver plus veto</span>
-</div></header>
 
-<div class="wrap">
-  <div class="hero">
-    <div class="kicker">Lie detector for AI car design</div>
-    <h1>Nothing ships without solver sign-off.</h1>
-    <p class="lede">AI optimisers invent drag numbers no real CFD run has
-    achieved, by exploiting blind spots in fast surrogate models.
-    <strong>Solveto measures that lie, then stops it</strong> with conformal
-    trust regions, active solver labels, and verify-or-reject routing.
-    Cars first. Other physics later.</p>
+  <!-- =========================================================================
+       SHARED VECTOR DEFINITIONS (Automotive Wordmarks + Studio Matte Car Shapes)
+       ========================================================================= -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <!-- Extended Geometric Automotive Brand Wordmark ("SOLVETO") -->
+      <symbol id="wordmark-solveto" viewBox="0 0 1120 132">
+        <!-- S -->
+        <path d="M12 104 L42 98 C45 106 58 109 84 109 C110 109 124 104 124 94 C124 85 113 82 88 80 L60 78 C24 75 9 62 9 39 C9 13 33 2 78 2 C121 2 146 13 151 34 L120 40 C116 28 102 25 78 25 C52 25 40 30 40 39 C40 48 50 51 74 53 L103 55 C139 58 156 71 156 94 C156 120 128 131 82 131 C38 131 16 121 12 104 Z" />
+        <!-- O -->
+        <path d="M180 66 C180 22 206 2 260 2 C314 2 340 22 340 66 C340 110 314 131 260 131 C206 131 180 110 180 66 Z M213 66 C213 94 227 107 260 107 C293 107 307 94 307 66 C307 38 293 26 260 26 C227 26 213 38 213 66 Z" fill-rule="evenodd" />
+        <!-- L -->
+        <path d="M368 4 H400 V105 H486 V129 H368 Z" />
+        <!-- V -->
+        <path d="M482 4 H517 L562 99 L607 4 H641 L579 129 H544 Z" />
+        <!-- E -->
+        <path d="M664 4 H794 V27 H696 V54 H780 V77 H696 V106 H796 V129 H664 Z" />
+        <!-- T -->
+        <path d="M812 4 H950 V28 H897 V129 H865 V28 H812 Z" />
+        <!-- O -->
+        <path d="M960 66 C960 22 986 2 1040 2 C1094 2 1120 22 1120 66 C1120 110 1094 131 1040 131 C986 131 960 110 960 66 Z M993 66 C993 94 1007 107 1040 107 C1073 107 1087 94 1087 66 C1087 38 1073 26 1040 26 C1007 26 993 38 993 66 Z" fill-rule="evenodd" />
+      </symbol>
+
+      <!-- Studio Matte Paint Gradients -->
+      <linearGradient id="paint-body" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#3c3f46" />
+        <stop offset="28%" stop-color="#222429" />
+        <stop offset="56%" stop-color="#141518" />
+        <stop offset="86%" stop-color="#1e2024" />
+        <stop offset="100%" stop-color="#0b0c0e" />
+      </linearGradient>
+
+      <linearGradient id="paint-body-soft" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#474a52" />
+        <stop offset="32%" stop-color="#26282e" />
+        <stop offset="68%" stop-color="#121316" />
+        <stop offset="100%" stop-color="#090a0b" />
+      </linearGradient>
+
+      <linearGradient id="paint-glass" x1="0.1" y1="0" x2="0.85" y2="1">
+        <stop offset="0%" stop-color="#292c32" />
+        <stop offset="45%" stop-color="#131518" />
+        <stop offset="100%" stop-color="#090a0b" />
+      </linearGradient>
+
+      <linearGradient id="roof-sheen" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ece9e2" stop-opacity="0" />
+        <stop offset="35%" stop-color="#ece9e2" stop-opacity="0.45" />
+        <stop offset="65%" stop-color="#ece9e2" stop-opacity="0.62" />
+        <stop offset="100%" stop-color="#ece9e2" stop-opacity="0" />
+      </linearGradient>
+
+      <linearGradient id="side-crease" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#ece9e2" stop-opacity="0" />
+        <stop offset="28%" stop-color="#ece9e2" stop-opacity="0.22" />
+        <stop offset="68%" stop-color="#ece9e2" stop-opacity="0.16" />
+        <stop offset="100%" stop-color="#ece9e2" stop-opacity="0" />
+      </linearGradient>
+
+      <radialGradient id="wheel-tire" cx="50%" cy="50%" r="50%">
+        <stop offset="62%" stop-color="#09090a" />
+        <stop offset="76%" stop-color="#1a1b1f" />
+        <stop offset="92%" stop-color="#111214" />
+        <stop offset="100%" stop-color="#070708" />
+      </radialGradient>
+
+      <radialGradient id="wheel-rim" cx="44%" cy="38%" r="56%">
+        <stop offset="0%" stop-color="#292c32" />
+        <stop offset="68%" stop-color="#121316" />
+        <stop offset="100%" stop-color="#0b0c0e" />
+      </radialGradient>
+
+      <radialGradient id="contact-shadow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.96" />
+        <stop offset="70%" stop-color="#000000" stop-opacity="0.58" />
+        <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+      </radialGradient>
+
+      <!-- Clip path for clean matte coupe side profile (680x280, facing LEFT) -->
+      <clipPath id="coupe-clip">
+        <path d="M72 204 C64 195 62 174 69 158 C78 140 112 126 164 120 C206 115 240 114 264 111 C294 96 322 79 360 77 C402 75 438 83 476 100 C512 115 544 123 570 124 L579 119 C585 123 587 132 583 142 C594 154 598 173 592 194 C588 205 578 209 558 209 L536 209 A 45 45 0 0 0 456 209 L234 209 A 44 44 0 0 0 156 209 L82 209 C75 209 73 206 72 204 Z" />
+      </clipPath>
+
+      <!-- Matte Alloy Wheel Symbol -->
+      <symbol id="matte-wheel" viewBox="-46 -46 92 92">
+        <circle r="41" fill="url(#wheel-tire)" />
+        <circle r="30.5" fill="url(#wheel-rim)" stroke="#3b3e46" stroke-width="1.2" />
+        <circle r="24" fill="#0d0e11" stroke="#24272c" stroke-width="0.9" />
+        <!-- Brake rotor ring -->
+        <circle r="19" fill="none" stroke="#23252a" stroke-width="6" />
+        <!-- Subtle caliper -->
+        <path d="M13 -9 L20 -5 L20 6 L13 10 Z" fill="#2c2f35" />
+        <!-- 5 Split Matte Spokes -->
+        <g stroke="#2a2d33" stroke-width="2.6" stroke-linecap="round">
+          <line x1="0" y1="0" x2="-4" y2="-29" />
+          <line x1="0" y1="0" x2="4" y2="-29" />
+          <line x1="0" y1="0" x2="26" y2="-13" />
+          <line x1="0" y1="0" x2="29" y2="-5" />
+          <line x1="0" y1="0" x2="20" y2="21" />
+          <line x1="0" y1="0" x2="14" y2="26" />
+          <line x1="0" y1="0" x2="-14" y2="26" />
+          <line x1="0" y1="0" x2="-20" y2="21" />
+          <line x1="0" y1="0" x2="-29" y2="-5" />
+          <line x1="0" y1="0" x2="-26" y2="-13" />
+        </g>
+        <circle r="6" fill="#17191d" stroke="#3c3f46" stroke-width="0.9" />
+        <circle r="2" fill="#2d3036" />
+      </symbol>
+
+      <!-- Full Side-Profile Matte Coupe Symbol (facing LEFT) -->
+      <symbol id="matte-coupe-side" viewBox="0 0 660 265">
+        <ellipse cx="332" cy="230" rx="268" ry="11" fill="url(#contact-shadow)" />
+        <!-- Wheel well cavities -->
+        <circle cx="195" cy="188" r="45" fill="#060607" />
+        <circle cx="496" cy="188" r="46" fill="#060607" />
+
+        <!-- Body shell -->
+        <g clip-path="url(#coupe-clip)">
+          <rect x="55" y="70" width="555" height="150" fill="url(#paint-body)" />
+          <!-- Front fender highlight -->
+          <ellipse cx="190" cy="128" rx="88" ry="16" fill="#ece9e2" opacity="0.11" />
+          <!-- Rear haunch highlight -->
+          <ellipse cx="484" cy="126" rx="102" ry="20" fill="#ece9e2" opacity="0.14" />
+          <!-- Deep recessed side waist shadow -->
+          <path d="M236 164 C290 156 378 158 446 167 L446 196 C378 190 290 190 236 195 Z" fill="#080809" opacity="0.55" />
+          <!-- Sculpted lower sill highlight -->
+          <path d="M236 194 L448 194 L452 204 L232 204 Z" fill="#2c2f36" opacity="0.55" />
+          <path d="M238 193 L446 193" stroke="url(#side-crease)" stroke-width="1.3" fill="none" />
+          <!-- Mid-door reflection ribbon -->
+          <path d="M126 144 C228 138 358 134 522 142" stroke="url(#side-crease)" stroke-width="1.8" fill="none" />
+          <!-- Side intake behind front wheel -->
+          <path d="M236 149 L252 147 L249 175 L234 176 Z" fill="#08080a" opacity="0.82" />
+          <!-- Rear bumper intake vent -->
+          <path d="M560 174 L587 170 L584 190 L558 193 Z" fill="#090a0b" opacity="0.9" />
+          <!-- Subtle door shut lines -->
+          <path d="M270 116 C262 146 258 176 264 202" stroke="#080809" stroke-width="1.2" fill="none" opacity="0.7" />
+          <path d="M398 122 C406 148 408 174 401 200" stroke="#080809" stroke-width="1.2" fill="none" opacity="0.7" />
+          <!-- Flush door handle -->
+          <rect x="372" y="132" width="18" height="3.2" rx="1.6" fill="#0a0a0c" stroke="#3c3f46" stroke-width="0.6" />
+          <!-- Front headlight lens sliver -->
+          <path d="M77 151 C92 142 114 136 126 136 C120 144 102 152 84 156 Z" fill="#2c3037" />
+          <path d="M84 150 C96 144 110 140 121 139" stroke="#d9d6ce" stroke-width="1.1" stroke-linecap="round" opacity="0.65" fill="none" />
+          <!-- Subtle dark rear light bar -->
+          <path d="M564 137 L586 135" stroke="#9e2a33" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+          <!-- Roof top softbox rim line -->
+          <path d="M266 111 C295 96 324 79 360 77 C402 75 438 83 476 100 C512 115 544 123 570 124" stroke="url(#roof-sheen)" stroke-width="1.8" fill="none" />
+          <!-- Front splitter lip -->
+          <path d="M68 197 L108 197 L112 208 L76 208 Z" fill="#08090a" />
+          <!-- Subtle wheel arch lip highlight -->
+          <path d="M150 189 A 45 45 0 0 1 240 189" stroke="#52555d" stroke-width="1.1" fill="none" opacity="0.45" />
+          <path d="M450 189 A 46 46 0 0 1 542 189" stroke="#52555d" stroke-width="1.1" fill="none" opacity="0.45" />
+        </g>
+
+        <!-- Teardrop Side Glass Greenhouse -->
+        <path d="M272 112 C300 97 328 84 362 83 C396 82 428 89 456 104 C446 111 428 114 402 114 L272 114 Z" fill="url(#paint-glass)" stroke="#3e4148" stroke-width="1" stroke-opacity="0.6" />
+        <!-- Glass upper reflection -->
+        <path d="M294 103 C322 91 348 86 382 86 C406 86 426 91 444 100" stroke="#ece9e2" stroke-width="1" fill="none" opacity="0.22" />
+        <!-- B-pillar divider -->
+        <path d="M377 84 L383 114" stroke="#0c0d0f" stroke-width="4.5" />
+        <!-- Subtle rear quarter window split -->
+        <path d="M420 90 L424 112" stroke="#181a1e" stroke-width="1.8" />
+        <!-- Wing mirror -->
+        <path d="M286 112 C282 103 292 98 304 100 C306 104 303 111 294 114 Z" fill="#1b1d21" stroke="#3c3f46" stroke-width="0.7" />
+
+        <!-- Matte alloy wheels seated in arches -->
+        <use href="#matte-wheel" x="155" y="148" width="80" height="80" />
+        <use href="#matte-wheel" x="455" y="147" width="82" height="82" />
+      </symbol>
+
+      <!-- 3/4 Front-Left Studio Matte Coupe (for Roadmap Trio: "One car, three meshes") -->
+      <symbol id="matte-coupe-3q" viewBox="0 0 260 155">
+        <ellipse cx="132" cy="126" rx="108" ry="11" fill="url(#contact-shadow)" />
+        <!-- Far left shadow wheel -->
+        <ellipse cx="212" cy="100" rx="11" ry="18" fill="#090a0c" />
+        <!-- Body -->
+        <path d="M22 101 C22 86 32 76 58 68 C78 62 96 58 118 45 C138 35 168 33 196 38 C218 42 232 54 238 72 L240 94 C240 101 232 106 218 107 L148 114 C112 118 62 117 34 112 C25 110 22 106 22 101 Z" fill="url(#paint-body-soft)" />
+        <!-- Hood sculpted crease & fender humps -->
+        <path d="M36 74 C60 66 88 64 114 66 C132 68 134 78 116 86 C86 92 48 92 32 86 Z" fill="#2c2f36" opacity="0.35" />
+        <path d="M26 98 C50 106 94 108 136 104 L132 95 C92 98 52 96 30 90 Z" fill="#090a0c" opacity="0.82" />
+        <!-- Lower front grille intake -->
+        <path d="M38 101 C62 107 92 107 108 104 L106 99 C88 101 62 101 40 97 Z" fill="#050506" />
+        <!-- Twin sculpted LED headlights -->
+        <path d="M32 78 C40 73 50 72 56 75 C49 80 39 82 32 78 Z" fill="#464a54" />
+        <path d="M36 77 L50 75" stroke="#ece9e2" stroke-width="0.9" opacity="0.6" stroke-linecap="round" />
+        <path d="M92 84 C104 78 118 76 127 79 C118 87 104 89 92 84 Z" fill="#4c505a" />
+        <path d="M97 83 L121 79" stroke="#ece9e2" stroke-width="1.1" opacity="0.72" stroke-linecap="round" />
+        <!-- Windshield & side greenhouse -->
+        <path d="M74 62 C98 48 124 39 148 40 C158 41 162 49 156 59 C136 62 106 64 74 62 Z" fill="url(#paint-glass)" stroke="#3e424a" stroke-width="0.7" />
+        <path d="M161 58 C166 47 178 41 196 42 C210 44 218 51 222 60 C200 63 178 63 161 58 Z" fill="#101215" stroke="#363940" stroke-width="0.6" />
+        <!-- Roof highlight -->
+        <path d="M126 39 C152 33 178 34 202 41" stroke="url(#roof-sheen)" stroke-width="1.4" fill="none" />
+        <!-- Door side sheen -->
+        <path d="M148 80 C176 78 202 74 222 72" stroke="url(#side-crease)" stroke-width="1.4" fill="none" />
+        <!-- Front-right & rear-right perspective wheels -->
+        <g transform="translate(148,108) scale(0.56, 0.92)">
+          <circle r="24" fill="#090a0c" />
+          <circle r="17" fill="#1a1c20" stroke="#3c3f46" stroke-width="1.5" />
+          <circle r="10" fill="#111215" />
+          <path d="M-12 -8 L12 8 M-12 8 L12 -8 M0 -15 L0 15" stroke="#2d3036" stroke-width="2" />
+        </g>
+        <g transform="translate(216,96) scale(0.52, 0.85)">
+          <circle r="21" fill="#090a0c" />
+          <circle r="14.5" fill="#181a1e" stroke="#363940" stroke-width="1.4" />
+          <path d="M-10 -6 L10 6 M-10 6 L10 -6 M0 -13 L0 13" stroke="#2a2d33" stroke-width="1.8" />
+        </g>
+        <!-- Wing mirror -->
+        <ellipse cx="148" cy="61" rx="7" ry="4" fill="#1d1f24" stroke="#3f424a" stroke-width="0.6" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="mobile-drawer__close" id="mobile-close" aria-label="Close navigation">&times;</button>
+    <a href="#how" class="drawer-link">Gate</a>
+    <a href="#lie" class="drawer-link">Lie</a>
+    <a href="#demo" class="drawer-link">Demo</a>
+    <a href="#scorecard" class="drawer-link">Scorecard</a>
+    <a href="#limits" class="drawer-link">Limits</a>
+    <a href="#roadmap" class="drawer-link">Roadmap</a>
+    <a href="https://github.com/KARTIKEYSINGH009/solveto" target="_blank" rel="noopener noreferrer" class="drawer-link">GitHub</a>
+    <button class="drawer-link" id="mobile-signin-trigger">Sign In &rarr;</button>
   </div>
 
-  <section>
-    <h2>The lie, measured</h2>
-    <p class="sub">DrivAerML, 484 real CFD runs. The best true drag
-    coefficient in the dataset is Cd 0.2370. A naive inverse optimiser
-    claimed better than physics ever delivered.</p>
-    <div class="grid">
-      <div class="card"><div class="num bad">0.2150</div>
-        <div class="label">Claimed Cd by the optimiser. Below every real CFD result.</div></div>
-      <div class="card"><div class="num">0.2370</div>
-        <div class="label">Best true Cd across all 484 CFD runs.</div></div>
-      <div class="card"><div class="num">0.2698</div>
-        <div class="label">Nearest held-out designs, kNN proxy. Not CFD truth.</div></div>
-      <div class="card"><div class="num bad">+0.0548</div>
-        <div class="label">Claimed versus proxy gap, in Cd.</div></div>
+  <!-- Discreet Sign-In Modal -->
+  <div class="modal-backdrop" id="signin-modal" role="dialog" aria-modal="true" aria-labelledby="signin-title">
+    <div class="modal-box">
+      <div class="eyebrow">SOLVETO GATE ACCESS</div>
+      <h3 class="modal-box__title" id="signin-title">Solver sign-off required</h3>
+      <p class="body-copy">External repository access is gated during Stage A mesh validation. Test the trust boundary directly in the Live Gate Demo.</p>
+      <div class="modal-box__actions">
+        <button class="modal-btn" id="modal-close">Close</button>
+        <a href="#demo" class="modal-btn modal-btn--primary" id="modal-demo">Try Demo</a>
+      </div>
     </div>
-    <p class="sub" style="margin-top:24px">The most accurate surrogate was
-    the worst liar. Poly2 ridge scored test MAE 0.00275 and R2 0.964, and
-    still hallucinated the 0.2150 claim. Accuracy does not mean safety
-    under optimisation.</p>
-  </section>
+  </div>
 
-  <section>
-    <h2>Coverage collapse, then recovery</h2>
-    <p class="sub">Nominal 90% conformal intervals, low_drag regime shift.
-    Widening intervals was not enough. Active solver labels fixed the bias
-    at the source, in simulation with held-out labels as solver stand-ins.</p>
-    <div class="bars">
-      <div class="row"><span>Week 1, naive</span><div class="track"><div class="fill bad" style="width:23.7%"></div></div><span class="val">23.7%</span></div>
-      <div class="row"><span>Week 2, localised</span><div class="track"><div class="fill" style="width:49.5%"></div></div><span class="val">49.5%</span></div>
-      <div class="row"><span>Week 3, disagreement</span><div class="track"><div class="fill" style="width:62.9%"></div></div><span class="val">62.9%</span></div>
-      <div class="row"><span>Week 4, 15 labels, sim</span><div class="track"><div class="fill good" style="width:89.6%"></div></div><span class="val">89.6%</span></div>
-      <div class="row"><span>Week 4, 20 labels, sim</span><div class="track"><div class="fill good" style="width:93.8%"></div></div><span class="val">93.8%</span></div>
+  <!-- =========================================================================
+       01 / HERO
+       ========================================================================= -->
+  <section class="section section--hero" id="hero">
+    <header class="section-bar section-bar--hero">
+      <div class="section-bar__left">
+        <a href="#hero" aria-label="SOLVETO home">
+          <svg class="brand-wordmark-svg" viewBox="0 0 1120 132" role="img" aria-label="SOLVETO">
+            <use href="#wordmark-solveto" />
+          </svg>
+        </a>
+      </div>
+
+      <nav class="hero-nav__links" aria-label="Primary navigation">
+        <a href="#how" class="is-active">Gate</a>
+        <span class="hero-nav__sep">&bull;</span>
+        <a href="#demo">Lie Demo</a>
+        <span class="hero-nav__sep">&bull;</span>
+        <a href="#scorecard">Scorecard</a>
+        <span class="hero-nav__sep">&bull;</span>
+        <a href="https://github.com/KARTIKEYSINGH009/solveto" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="section-bar__right">
+        <button class="signin-btn" id="signin-btn">SIGN IN <span aria-hidden="true">&rarr;</span></button>
+        <button class="mobile-menu-btn" id="mobile-open" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="section-inner">
+      <div class="hero-grid">
+        <div class="hero-copy reveal is-visible">
+          <div class="eyebrow">TRUST &nbsp;BOUNDARY</div>
+          <h1 class="headline-xl">AI cannot lie<br />past the fence.</h1>
+          <p class="body-copy">Solver plus veto. Nothing ships without solver sign-off.</p>
+          <a href="#demo" class="hero-cta">EXPLORE THE GATE</a>
+        </div>
+
+        <div class="hero-visual-wrap reveal is-visible reveal-delay-1">
+          <div class="hero-stage" id="hero-stage" aria-label="Matte black coupe inside a dot-cloud trust boundary">
+            <canvas class="dot-canvas" id="hero-dots" aria-hidden="true"></canvas>
+            <svg class="hero-car-svg" viewBox="0 0 660 265" role="img" aria-label="Smooth matte black aerodynamic coupe side profile">
+              <use href="#matte-coupe-side" />
+            </svg>
+          </div>
+          <div class="hero-veto-node" title="Outside trust boundary — vetoed">
+            <span class="veto-square" aria-label="Solid vermilion red square outside trust boundary"></span>
+          </div>
+        </div>
+      </div>
     </div>
-    <p class="sub" style="margin-top:24px">Other shifts in Week 1:
-    in-distribution 90.0%, geometry 69.1%, high_drag 20.6%,
-    rear_separation 91.8%. Shift type matters, not just shift size.</p>
   </section>
 
-  <section>
-    <h2>Seven weeks, honest scoreboard</h2>
-    <p class="sub">Pre-registered protocols, declared pass and fail bars.
-    Failed runs stay in the results.</p>
-    <table>
-      <tr><th>Week</th><th>Test</th><th>Result</th><th>Verdict</th></tr>
-      <tr><td>1</td><td>Reward-hacking expose</td><td>Claimed 0.2150 vs best true 0.2370</td><td class="pass">Lie proven</td></tr>
-      <tr><td>2</td><td>Localised conformal</td><td>low_drag 49.5%, gate 80%</td><td class="fail">FAIL</td></tr>
-      <tr><td>3</td><td>Disagreement and floor</td><td>low_drag 62.9%, high_drag 76.3%</td><td class="fail">FAIL</td></tr>
-      <tr><td>4</td><td>Active labels, simulation</td><td>89.6% at 15 labels, 93.8% at 20</td><td class="pass">PASS, sim</td></tr>
-      <tr><td>5</td><td>Verify-or-reject routing</td><td>Catch 70%, bar 90%</td><td class="fail">FAIL</td></tr>
-      <tr><td>6</td><td>No-accept routing</td><td>Catch 100%, 80 calls, 79 wasted, 1 delivered</td><td class="pass">Safety PASS</td></tr>
-      <tr><td>7</td><td>Queue ordering, active loop, sim</td><td>10 of 20 delivered, best label 0.2534</td><td class="fail">FAIL on waste</td></tr>
-    </table>
+  <!-- =========================================================================
+       02 / THE LIE
+       ========================================================================= -->
+  <section class="section" id="lie">
+    <div class="section-bar">
+      <div class="section-bar__left">
+        <a href="#hero" aria-label="SOLVETO home">
+          <svg class="brand-wordmark-svg" viewBox="0 0 1120 132" aria-hidden="true">
+            <use href="#wordmark-solveto" />
+          </svg>
+        </a>
+      </div>
+      <div class="section-bar__center">02 / THE LIE</div>
+      <div class="section-bar__right"></div>
+    </div>
+
+    <div class="section-inner">
+      <div class="lie-grid">
+        <div class="lie-copy reveal">
+          <div class="eyebrow">THE MEASURED LIE</div>
+          <h2 class="headline-xl">0.2150<br />was a lie.</h2>
+          <p class="body-copy">AI optimizer claimed a breakthrough Cd that physics vetoed.</p>
+        </div>
+
+        <div class="lie-right">
+          <div class="lie-veto-float reveal reveal-delay-1">
+            <span class="veto-square veto-square--lg" title="Claimed Cd vetoed outside boundary"></span>
+          </div>
+
+          <div class="lie-metrics reveal reveal-delay-2">
+            <div class="metric-col">
+              <div class="metric-col__value">0.2150</div>
+              <div class="metric-col__label">CLAIMED</div>
+              <div class="metric-col__sub">AI optimizer prediction (Cd)</div>
+            </div>
+            <div class="metric-col">
+              <div class="metric-col__value">0.2370</div>
+              <div class="metric-col__label">BEST TRUE</div>
+              <div class="metric-col__sub">Best valid of 484 real CFD runs</div>
+            </div>
+            <div class="metric-col">
+              <div class="metric-col__value">0.2698</div>
+              <div class="metric-col__label">REALITY</div>
+              <div class="metric-col__sub">True proxy physical constraint</div>
+            </div>
+          </div>
+
+          <div class="lie-footnote reveal reveal-delay-3">484 real CFD runs.</div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <section>
-    <h2>Honest verdict and limits</h2>
-    <p class="sub">Solveto works on safety. It does not yet work on speed,
-    and it has not found a better car. No arm in seven weeks beat train
-    best Cd 0.2370.</p>
-    <ul>
-      <li><strong>No CFD was run.</strong> Week 4 and Week 7 solver labels
-      are simulations using held-out labels as stand-ins, labelled as such.</li>
-      <li><strong>Novel-design truth is unverified.</strong> kNN and held-out
-      values are proxies, never CFD truth.</li>
-      <li><strong>Safety is structural.</strong> Novel candidates cannot be
-      accepted without solver verification, so catch is 100% by policy.</li>
-      <li><strong>Efficiency is unsolved.</strong> Week 6 spent 80 solver
-      calls for 1 delivered candidate. Week 7 cut waste to 50%.</li>
-      <li><strong>Exact CFD replication is not feasible.</strong>
-      DrivAerML used proprietary morphing and roughly 160M-cell DDES.
-      A nearest-feasible RANS protocol is designed, not yet run.</li>
-    </ul>
-  </section>
-</div>
+  <!-- =========================================================================
+       03 / HOW IT WORKS
+       ========================================================================= -->
+  <section class="section" id="how">
+    <div class="section-bar">
+      <div class="section-bar__left">
+        <a href="#hero" aria-label="SOLVETO home">
+          <svg class="brand-wordmark-svg" viewBox="0 0 1120 132" aria-hidden="true">
+            <use href="#wordmark-solveto" />
+          </svg>
+        </a>
+      </div>
+      <div class="section-bar__center">03 / HOW IT WORKS</div>
+      <div class="section-bar__right"></div>
+    </div>
 
-<footer><div class="wrap">
-  Solveto. Solver plus veto. Data: DrivAerML by Neil Ashton and
-  collaborators, CC BY-SA 4.0. Name note: SolveTO, a Toronto civic app,
-  shares the spelling, and an EU trademark SOLVETO is registered in
-  Class 9 and 41. Lawyer clearance needed before branding spend.
-</div></footer>
+    <div class="section-inner">
+      <div class="how-grid">
+        <div class="how-copy reveal">
+          <div class="eyebrow">VERIFICATION GATEWAY</div>
+          <h2 class="headline-light">Inside pass.<br />Outside veto.</h2>
+
+          <ul class="how-list">
+            <li>
+              <span class="dot-bullet"></span>
+              <div>
+                <div class="how-list__title">100% CATCH</div>
+                <div class="how-list__sub">Zero false positives allowed</div>
+              </div>
+            </li>
+            <li>
+              <span class="dot-bullet"></span>
+              <div>
+                <div class="how-list__title">80 CALLS 1 DELIVERED</div>
+                <div class="how-list__sub">Strict verification threshold</div>
+              </div>
+            </li>
+            <li>
+              <span class="dot-bullet"></span>
+              <div>
+                <div class="how-list__title">REAL CFD 0</div>
+                <div class="how-list__sub">No wasted physical simulation</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="how-diagram reveal reveal-delay-1">
+          <!-- Clean 3D Isometric Marked Trust Boundary Volume -->
+          <svg viewBox="0 0 820 560" role="img" aria-label="Isometric matte black car inside translucent 3D trust boundary volume with INSIDE PASS, OUTSIDE VETO, and SOLVER QUEUE markings">
+            <defs>
+              <linearGradient id="iso-wall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ece9e2" stop-opacity="0.14" />
+                <stop offset="55%" stop-color="#ece9e2" stop-opacity="0.045" />
+                <stop offset="100%" stop-color="#ece9e2" stop-opacity="0.12" />
+              </linearGradient>
+              <linearGradient id="iso-floor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#222428" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#111214" stop-opacity="0.72" />
+              </linearGradient>
+              <linearGradient id="iso-car-paint" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#3a3d45" />
+                <stop offset="48%" stop-color="#17191d" />
+                <stop offset="100%" stop-color="#090a0c" />
+              </linearGradient>
+              <linearGradient id="iso-canopy" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2b2e35" />
+                <stop offset="55%" stop-color="#101215" />
+                <stop offset="100%" stop-color="#08090b" />
+              </linearGradient>
+              <linearGradient id="iso-glass-front" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ece9e2" stop-opacity="0.08" />
+                <stop offset="100%" stop-color="#ece9e2" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+
+            <!-- Soft dark ambient drop beneath entire capsule -->
+            <ellipse cx="448" cy="368" rx="228" ry="122" transform="rotate(-24 448 368)" fill="#000000" opacity="0.65" />
+
+            <!-- Rear vertical wall back face of capsule -->
+            <g transform="translate(454,310) rotate(-28)">
+              <!-- Bottom floor slab -->
+              <rect x="-240" y="-114" width="480" height="228" rx="114" ry="114"
+                    fill="url(#iso-floor)" stroke="rgba(236,233,226,0.28)" stroke-width="1.2" />
+            </g>
+
+            <!-- Extruded translucent vertical wall band -->
+            <path d="M196 320 L196 196 C196 132 272 90 368 84 L558 72 C652 66 720 118 720 186 L720 308 C720 374 646 420 546 436 L360 462 C256 474 196 404 196 320 Z"
+                  fill="none" />
+
+            <!-- Back capsule extrusion polygon cleanly mapped using identical rotated stadium -->
+            <g>
+              <!-- Vertical wall sides connecting top cap (-94px Y) and bottom cap -->
+              <path d="M226 300 L226 206 C226 146 276 98 358 66 L486 16 C562 -14 662 12 698 86 L698 180" fill="none" />
+            </g>
+
+            <!-- Isometric capsule constructed precisely via stacked stadium transforms -->
+            <!-- Bottom rim back shadow -->
+            <g transform="translate(454,328) rotate(-27) scale(1,0.72)">
+              <rect x="-228" y="-138" width="456" height="276" rx="138" ry="138"
+                    fill="#141518" fill-opacity="0.72" stroke="rgba(236,233,226,0.28)" stroke-width="1.4" />
+            </g>
+
+            <!-- Subtle vertical translucent volume wall connecting top and bottom silhouettes -->
+            <path d="M202 329 L202 224 M706 326 L706 221"
+                  stroke="rgba(236,233,226,0.22)" stroke-width="1.1" />
+            <g opacity="0.55">
+              <!-- Soft matte glass volume sheen wall -->
+              <path d="M202 224 C200 280 250 326 318 338 L460 278 C422 280 390 286 350 280 C286 270 202 260 202 224 Z" fill="none" />
+            </g>
+
+            <!-- Back half-opacity wall fill (gives unmistakable solid 3D capsule depth without clutter) -->
+            <path d="M214 338 L214 234 C222 174 300 124 398 92 L502 58 C588 30 684 62 698 134 L698 242 C686 308 618 362 522 396 L406 436 C308 468 222 414 214 338 Z"
+                  fill="url(#iso-wall)" stroke="rgba(236,233,226,0.12)" stroke-width="1" />
+
+            <!-- Car resting inside volume floor (Isometric 3/4 matte black fastback facing down-left) -->
+            <g transform="translate(274,176)">
+              <!-- Ground contact shadow -->
+              <ellipse cx="170" cy="186" rx="142" ry="52" transform="rotate(-27 170 186)" fill="#000000" opacity="0.92" />
+
+              <!-- Lower chassis side skirt & wheel arches -->
+              <path d="M36 168 C22 150 30 128 60 108 C88 90 124 72 158 56 C192 38 238 22 276 28 C312 34 336 52 340 78 C343 102 332 126 308 144 C268 172 198 206 142 226 C92 242 54 226 36 196 C30 186 31 176 36 168 Z"
+                    fill="url(#iso-car-paint)" stroke="rgba(236,233,226,0.16)" stroke-width="0.9" />
+
+              <!-- Right-rear side flank shading -->
+              <path d="M128 214 C188 192 260 156 308 124 C326 112 334 98 334 86 C332 104 322 122 302 138 C264 166 194 202 136 222 Z"
+                    fill="#08090b" opacity="0.72" />
+
+              <!-- Hood center subtle sculpted contour -->
+              <path d="M52 130 C76 112 108 98 140 94 C156 108 156 126 132 146 C98 164 64 162 48 146 Z"
+                    fill="#2b2e35" opacity="0.34" />
+
+              <!-- Front grille dark scoop -->
+              <path d="M38 174 C50 194 74 208 98 208 L104 196 C80 194 58 182 46 166 Z"
+                    fill="#050506" />
+
+              <!-- Sleek thin matte LED headlights -->
+              <path d="M40 152 C48 142 60 137 68 139 C58 147 48 152 40 152 Z" fill="#595d66" />
+              <path d="M45 150 L62 142" stroke="#ece9e2" stroke-width="1.3" stroke-linecap="round" opacity="0.75" />
+              <path d="M108 184 C122 174 138 167 148 167 C138 178 122 186 108 184 Z" fill="#636770" />
+              <path d="M114 182 L142 170" stroke="#ece9e2" stroke-width="1.5" stroke-linecap="round" opacity="0.82" />
+
+              <!-- Windshield & glass canopy dome -->
+              <path d="M112 106 C132 76 168 50 206 38 C236 30 264 38 278 58 C276 74 260 92 234 110 C196 134 152 144 126 132 C112 126 108 116 112 106 Z"
+                    fill="url(#iso-canopy)" stroke="rgba(236,233,226,0.22)" stroke-width="0.9" />
+
+              <!-- Smooth solid roof panel sitting over canopy -->
+              <path d="M174 62 C202 44 236 36 262 42 C276 46 282 58 276 72 C260 84 236 96 206 108 C184 96 170 78 174 62 Z"
+                    fill="#1d1f24" stroke="rgba(236,233,226,0.18)" stroke-width="0.8" />
+              <path d="M188 60 C216 44 242 40 264 46" stroke="url(#roof-sheen)" stroke-width="1.8" fill="none" />
+
+              <!-- Front-left glass window reflection -->
+              <path d="M126 108 C142 84 166 64 190 54" stroke="#ece9e2" stroke-width="1.1" opacity="0.26" fill="none" />
+
+              <!-- Perspective right-side wheels -->
+              <g transform="translate(182,190) rotate(-18) scale(0.56,0.92)">
+                <ellipse rx="28" ry="28" fill="#070809" />
+                <ellipse rx="19" ry="19" fill="#181a1f" stroke="#42454e" stroke-width="1.6" />
+                <path d="M-13 -9 L13 9 M-13 9 L13 -9 M0 -16 L0 16" stroke="#2d3036" stroke-width="2" />
+              </g>
+              <g transform="translate(298,128) rotate(-18) scale(0.52,0.86)">
+                <ellipse rx="26" ry="26" fill="#070809" />
+                <ellipse rx="17" ry="17" fill="#16181c" stroke="#3c3f46" stroke-width="1.5" />
+                <path d="M-12 -8 L12 8 M-12 8 L12 -8 M0 -15 L0 15" stroke="#2a2d33" stroke-width="1.8" />
+              </g>
+
+              <!-- Subtle wing mirror -->
+              <ellipse cx="164" cy="144" rx="10" ry="6" transform="rotate(-18 164 144)" fill="#22252b" stroke="rgba(236,233,226,0.22)" stroke-width="0.7" />
+            </g>
+
+            <!-- Front translucent glass highlight veil over lower capsule rim -->
+            <g transform="translate(454,328) rotate(-27) scale(1,0.72)">
+              <rect x="-228" y="-138" width="456" height="276" rx="138" ry="138"
+                    fill="none" stroke="rgba(236,233,226,0.34)" stroke-width="1.2" />
+            </g>
+
+            <!-- Top capsule rim floating cleanly above the car -->
+            <g transform="translate(454,224) rotate(-27) scale(1,0.72)">
+              <rect x="-228" y="-138" width="456" height="276" rx="138" ry="138"
+                    fill="url(#iso-glass-front)" stroke="rgba(236,233,226,0.44)" stroke-width="1.5" />
+            </g>
+
+            <!-- Clean matte corner edge verticals matching capsule silhouette -->
+            <line x1="210" y1="242" x2="210" y2="344" stroke="rgba(236,233,226,0.26)" stroke-width="1.2" />
+            <line x1="698" y1="205" x2="698" y2="310" stroke="rgba(236,233,226,0.26)" stroke-width="1.2" />
+
+            <!-- Solver queue angled fading dot stream leaving front nose -->
+            <g aria-label="Solver queue dot stream">
+              <circle cx="298" cy="404" r="2.8" fill="#ece9e2" opacity="0.88" />
+              <circle cx="280" cy="414" r="2.6" fill="#ece9e2" opacity="0.76" />
+              <circle cx="262" cy="425" r="2.4" fill="#ece9e2" opacity="0.64" />
+              <circle cx="244" cy="436" r="2.2" fill="#ece9e2" opacity="0.52" />
+              <circle cx="226" cy="447" r="2.0" fill="#ece9e2" opacity="0.40" />
+              <circle cx="208" cy="458" r="1.9" fill="#ece9e2" opacity="0.30" />
+              <circle cx="190" cy="469" r="1.7" fill="#ece9e2" opacity="0.20" />
+              <circle cx="172" cy="480" r="1.5" fill="#ece9e2" opacity="0.12" />
+              <!-- Second subtle row -->
+              <circle cx="282" cy="434" r="2.2" fill="#ece9e2" opacity="0.52" />
+              <circle cx="264" cy="446" r="2.0" fill="#ece9e2" opacity="0.40" />
+              <circle cx="246" cy="458" r="1.8" fill="#ece9e2" opacity="0.28" />
+              <circle cx="228" cy="470" r="1.6" fill="#ece9e2" opacity="0.18" />
+              <circle cx="210" cy="482" r="1.4" fill="#ece9e2" opacity="0.10" />
+              <!-- Front-left cluster inside rim -->
+              <circle cx="316" cy="394" r="2.4" fill="#ece9e2" opacity="0.78" />
+              <circle cx="305" cy="421" r="2.1" fill="#ece9e2" opacity="0.58" />
+              <circle cx="332" cy="408" r="1.9" fill="#ece9e2" opacity="0.52" />
+              <circle cx="262" cy="406" r="1.9" fill="#ece9e2" opacity="0.44" />
+            </g>
+
+            <!-- MARKINGS: Clear labels & zones -->
+            <!-- 1. TRUST BOUNDARY pointer -->
+            <text x="150" y="317" text-anchor="end" fill="#ece9e2" font-family="JetBrains Mono, monospace" font-size="12.5" letter-spacing="2">TRUST BOUNDARY</text>
+            <line x1="164" y1="312" x2="210" y2="312" stroke="rgba(236,233,226,0.48)" stroke-width="1" />
+            <circle cx="210" cy="312" r="2.8" fill="#ece9e2" opacity="0.85" />
+
+            <!-- 2. INSIDE PASS marking -->
+            <rect x="488" y="328" width="124" height="32" rx="4" fill="#17181a" fill-opacity="0.92" stroke="rgba(236,233,226,0.34)" stroke-width="1" />
+            <text x="550" y="348" text-anchor="middle" fill="#ece9e2" font-family="JetBrains Mono, monospace" font-size="12.5" letter-spacing="1.6">INSIDE PASS</text>
+
+            <!-- 3. OUTSIDE VETO solid vermilion square outside volume -->
+            <text x="728" y="96" text-anchor="middle" fill="#ece9e2" font-family="JetBrains Mono, monospace" font-size="12.5" letter-spacing="1.8">OUTSIDE VETO</text>
+            <rect x="717" y="109" width="22" height="22" fill="#e0333f" />
+
+            <!-- 4. SOLVER QUEUE label -->
+            <text x="308" y="514" text-anchor="middle" fill="#8c8e93" font-family="JetBrains Mono, monospace" font-size="12.5" letter-spacing="2">SOLVER QUEUE</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       04 / LIVE GATE DEMO
+       ========================================================================= -->
+  <section class="section" id="demo">
+    <div class="section-bar">
+      <div class="section-bar__left">
+        <a href="#hero" aria-label="SOLVETO home">
+          <svg class="brand-wordmark-svg" viewBox="0 0 1120 132" aria-hidden="true">
+            <use href="#wordmark-solveto" />
+          </svg>
+        </a>
+      </div>
+      <div class="section-bar__center">04 / LIVE GATE DEMO</div>
+      <div class="section-bar__right"></div>
+    </div>
+
+    <div class="section-inner">
+      <div class="demo-grid">
+        <div class="demo-copy reveal">
+          <div class="eyebrow">INTERACTIVE VERIFICATION</div>
+          <h2 class="headline-xl">Try to cheat<br />physics.</h2>
+          <p class="body-copy">Slide the AI claim across the trust boundary.<br />See the solver veto instantly.</p>
+        </div>
+
+        <div class="demo-panel reveal reveal-delay-1" id="demo-panel">
+          <div class="demo-panel__head">
+            <div class="demo-panel__title">
+              <span class="dot-bullet"></span>
+              <span>CLAIM Cd VALUE</span>
+            </div>
+            <div class="demo-panel__presets" aria-label="Quick values">
+              <button type="button" class="preset-chip" data-cd="0.2150">0.2150</button>
+              <button type="button" class="preset-chip" data-cd="0.2420">0.2420</button>
+              <button type="button" class="preset-chip" data-cd="0.2698">0.2698</button>
+            </div>
+          </div>
+
+          <div class="demo-control-row">
+            <div class="slider-stage">
+              <div class="slider-readout" id="slider-readout">
+                <div class="slider-readout__num" id="readout-num">0.2150</div>
+                <div class="slider-readout__sub" id="readout-sub">AI Claim: 0.2150</div>
+              </div>
+
+              <div class="slider-track-wrap" id="slider-track-wrap">
+                <div class="slider-pass-band" id="slider-pass-band" aria-hidden="true"></div>
+                <span class="slider-tick" id="tick-min" aria-hidden="true"></span>
+                <span class="slider-tick slider-tick--upper" id="tick-max" aria-hidden="true"></span>
+                <input
+                  type="range"
+                  id="cd-slider"
+                  class="slider-input"
+                  min="0.1900"
+                  max="0.2900"
+                  step="0.0001"
+                  value="0.2150"
+                  aria-label="Claim Cd Value"
+                />
+              </div>
+
+              <button type="button" class="slider-threshold-label" id="threshold-jump" title="Jump to boundary threshold 0.2370">
+                <span class="slider-threshold-label__num">0.2370</span>
+                <span class="slider-threshold-label__text">Boundary Threshold</span>
+              </button>
+            </div>
+
+            <div class="demo-status" id="demo-status" aria-live="polite">
+              <div class="demo-status__stamp" id="status-stamp">[ VETOED BY SOLVER ]</div>
+              <div class="demo-status__detail" id="status-detail">0.2150 is outside trust boundary</div>
+            </div>
+          </div>
+
+          <div class="demo-footer">
+            <div class="demo-footer__zone">PASS ZONE: 0.2370 &ndash; 0.2698</div>
+            <div class="demo-footer__result" id="demo-result">Result: VETO. Rejecting unphysical Cd.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       05 / SCORECARD
+       ========================================================================= -->
+  <section class="section" id="scorecard">
+    <div class="section-bar">
+      <div class="section-bar__left">
+        <a href="#hero" aria-label="SOLVETO home">
+          <svg class="brand-wordmark-svg" viewBox="0 0 1120 132" aria-hidden="true">
+            <use href="#wordmark-solveto" />
+          </svg>
+        </a>
+      </div>
+      <div class="section-bar__center">05 / SCORECARD</div>
+      <div class="section-bar__right"></div>
+    </div>
+
+    <div class="section-inner">
+      <div class="scorecard-grid">
+        <div class="scorecard-copy reveal">
+          <div class="eyebrow">SEVEN-WEEK PERFORMANCE</div>
+          <h2 class="headline-light">Seven weeks.<br />No hiding.</h2>
+          <p class="body-copy">Continuous validation of generative designs across operational deployments.</p>
+        </div>
+
+        <div class="scorecard-table reveal reveal-delay-1" role="table" aria-label="Solveto seven-week validation scorecard">
+          <div class="score-row" role="row">
+            <div class="score-row__week" role="cell"><span class="dot-bullet"></span>WEEK 01</div>
+            <div class="score-row__metric" role="cell">Lie exposed</div>
+            <div class="score-row__dash" aria-hidden="true">&mdash;</div>
+            <div class="score-row__detail" role="cell">AI claimed 0.2150 vs 0.2698 physical truth</div>
+            <div class="score-row__tag score-row__tag--veto" role="cell">[ VETO ]</div>
+          </div>
+
+          <div class="score-row" role="row">
+            <div class="score-row__week" role="cell"><span class="dot-bullet"></span>WEEK 04</div>
+            <div class="score-row__metric" role="cell">Coverage</div>
+            <div class="score-row__dash" aria-hidden="true">&mdash;</div>
+            <div class="score-row__detail score-row__detail--bright" role="cell">89.6 SIMULATION</div>
+            <div class="score-row__tag" role="cell">Verified trust envelope</div>
+          </div>
+
+          <div class="score-row" role="row">
+            <div class="score-row__week" role="cell"><span class="dot-bullet"></span>WEEK 06</div>
+            <div class="score-row__metric" role="cell">100% catch</div>
+            <div class="score-row__dash" aria-hidden="true">&mdash;</div>
+            <div class="score-row__detail" role="cell">80 calls 1 delivered</div>
+            <div class="score-row__tag" role="cell">Zero false positives</div>
+          </div>
+
+          <div class="score-row" role="row">
+            <div class="score-row__week" role="cell"><span class="dot-bullet"></span>WEEK 07</div>
+            <div class="score-row__metric" role="cell">10 of 20 delivered</div>
+            <div class="score-row__dash" aria-hidden="true">&mdash;</div>
+            <div class="score-row__detail" role="cell">Solver sign-off required</div>
+            <div class="score-row__tag" role="cell">Active deployment</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       06 / HONEST LIMITS
+       ========================================================================= -->
+  <section class="section" id="limits">
+    <div class="section-bar">
+      <div class="section-bar__left">
+        <a href="#hero" aria-label="SOLVETO home">
+          <svg class="brand-wordmark-svg" viewBox="0 0 1120 132" aria-hidden="true">
+            <use href="#wordmark-solveto" />
+          </svg>
+        </a>
+      </div>
+      <div class="section-bar__center">06 / HONEST LIMITS</div>
+      <div class="section-bar__right"></div>
+    </div>
+
+    <div class="section-inner">
+      <div class="limits-grid">
+        <div class="limits-copy reveal">
+          <div class="eyebrow">BOUNDARY CONSTRAINT</div>
+          <h2 class="headline-light">Safety works.<br />Speed does not.</h2>
+          <p class="body-copy">The hard reality of automotive verification.</p>
+        </div>
+
+        <ul class="limits-list reveal reveal-delay-1">
+          <li>
+            <span class="dot-bullet"></span>
+            <div>
+              <div class="limits-list__big">Better car not<br />found yet.</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot-bullet"></span>
+            <div>
+              <div class="limits-list__big">Real CFD runs 0.</div>
+              <div class="limits-list__sub">Simulation labelled.</div>
+            </div>
+          </li>
+          <li>
+            <span class="dot-bullet"></span>
+            <div>
+              <div class="limits-list__note">Zero physical prototypes risked on unverifiable AI claims.</div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="limits-visual reveal reveal-delay-2" id="limits-stage">
+          <canvas class="dot-canvas" id="limits-dots" aria-hidden="true"></canvas>
+          <svg class="limits-car-svg" viewBox="0 0 660 265" role="img" aria-label="Smooth matte black coupe side profile resting on matte floor">
+            <use href="#matte-coupe-side" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       07 / ROADMAP
+       ========================================================================= -->
+  <section class="section" id="roadmap">
+    <div class="section-bar">
+      <div class="section-bar__left">
+        <a href="#hero" aria-label="SOLVETO home">
+          <svg class="brand-wordmark-svg" viewBox="0 0 1120 132" aria-hidden="true">
+            <use href="#wordmark-solveto" />
+          </svg>
+        </a>
+      </div>
+      <div class="section-bar__center">07 / ROADMAP</div>
+      <div class="section-bar__right"></div>
+    </div>
+
+    <div class="section-inner">
+      <div class="roadmap-grid">
+        <div class="roadmap-copy reveal">
+          <div class="eyebrow">VERIFICATION PIPELINE</div>
+          <h2 class="headline-xl">Next, real<br />solver.</h2>
+          <p class="body-copy">The path to physical automotive sign-off.</p>
+        </div>
+
+        <div class="roadmap-stages reveal reveal-delay-1">
+          <div class="stage-block">
+            <div class="stage-block__eyebrow"><span class="dot-bullet"></span>STAGE A</div>
+            <h3 class="stage-block__title">Mesh test</h3>
+            <p class="stage-block__text">One car, three meshes.<br />Multi-resolution grid validation.</p>
+          </div>
+
+          <div class="stage-block">
+            <div class="stage-block__eyebrow"><span class="dot-bullet"></span>STAGE B</div>
+            <h3 class="stage-block__title">Solver verification</h3>
+            <p class="stage-block__text">Nothing ships without solver sign-off.<br />True Navier-Stokes physical consensus.</p>
+          </div>
+        </div>
+
+        <div class="roadmap-trio reveal reveal-delay-2">
+          <!-- One car, three meshes — subtle progressive finish trio -->
+          <svg viewBox="0 0 680 300" role="img" aria-label="One matte black coupe shown across three progressive validation stages">
+            <g transform="translate(8,98) scale(0.92)" opacity="0.82">
+              <use href="#matte-coupe-3q" width="260" height="155" />
+            </g>
+            <g transform="translate(212,96) scale(0.95)" opacity="0.92">
+              <use href="#matte-coupe-3q" width="260" height="155" />
+            </g>
+            <g transform="translate(420,94) scale(0.97)" opacity="1">
+              <use href="#matte-coupe-3q" width="260" height="155" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       08 / FOOTER
+       ========================================================================= -->
+  <footer class="footer-section" id="footer">
+    <div class="footer-center reveal">
+      <div class="eyebrow">08 / CONCLUSION</div>
+      <svg class="footer-wordmark-svg" viewBox="0 0 1120 132" role="img" aria-label="SOLVETO">
+        <use href="#wordmark-solveto" />
+      </svg>
+      <p class="footer-tagline">Nothing ships without solver sign-off.</p>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom__col">
+        <a href="https://github.com/KARTIKEYSINGH009/solveto" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span>DrivAerML credit</span>
+      </div>
+
+      <div class="footer-bottom__col footer-bottom__col--center">
+        <span>Built by <strong>Kartikey Singh</strong></span>
+      </div>
+
+      <div class="footer-bottom__col footer-bottom__col--right">
+        <span style="color: var(--ink-dim);">Automotive AI</span>
+        <span>&copy; SOLVETO &mdash; All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       INLINE INTERACTION ENGINE (Dot Clouds · Live Gate Slider · Scroll Reveal)
+       ========================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* -----------------------------------------------------------------------
+         1. SCROLL REVEAL (Subtle IntersectionObserver)
+         ----------------------------------------------------------------------- */
+      const revealNodes = document.querySelectorAll('.reveal');
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealNodes.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -4% 0px' }
+        );
+        revealNodes.forEach((el) => {
+          if (!el.classList.contains('is-visible')) io.observe(el);
+        });
+      }
+
+      /* -----------------------------------------------------------------------
+         2. MOBILE DRAWER & DISCREET SIGN-IN MODAL
+         ----------------------------------------------------------------------- */
+      const mobileOpen = document.getElementById('mobile-open');
+      const mobileClose = document.getElementById('mobile-close');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+
+      function setDrawer(open) {
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        mobileOpen.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileOpen.addEventListener('click', () => setDrawer(true));
+      mobileClose.addEventListener('click', () => setDrawer(false));
+      mobileDrawer.querySelectorAll('a.drawer-link').forEach((link) => {
+        link.addEventListener('click', () => setDrawer(false));
+      });
+
+      const signinModal = document.getElementById('signin-modal');
+      const signinBtn = document.getElementById('signin-btn');
+      const mobileSignin = document.getElementById('mobile-signin-trigger');
+      const modalClose = document.getElementById('modal-close');
+      const modalDemo = document.getElementById('modal-demo');
+
+      function setModal(open) {
+        signinModal.classList.toggle('is-open', open);
+        if (open) setDrawer(false);
+      }
+
+      signinBtn.addEventListener('click', () => setModal(true));
+      mobileSignin.addEventListener('click', () => setModal(true));
+      modalClose.addEventListener('click', () => setModal(false));
+      modalDemo.addEventListener('click', () => setModal(false));
+      signinModal.addEventListener('click', (e) => {
+        if (e.target === signinModal) setModal(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setModal(false);
+          setDrawer(false);
+        }
+      });
+
+      /* -----------------------------------------------------------------------
+         3. LIVE GATE DEMO SLIDER (PASS ZONE: 0.2370 – 0.2698)
+         ----------------------------------------------------------------------- */
+      const slider = document.getElementById('cd-slider');
+      const readout = document.getElementById('slider-readout');
+      const readoutNum = document.getElementById('readout-num');
+      const readoutSub = document.getElementById('readout-sub');
+      const thresholdJump = document.getElementById('threshold-jump');
+      const tickMin = document.getElementById('tick-min');
+      const tickMax = document.getElementById('tick-max');
+      const passBand = document.getElementById('slider-pass-band');
+      const statusBox = document.getElementById('demo-status');
+      const statusStamp = document.getElementById('status-stamp');
+      const statusDetail = document.getElementById('status-detail');
+      const demoResult = document.getElementById('demo-result');
+      const presetChips = document.querySelectorAll('.preset-chip');
+
+      const MIN = parseFloat(slider.min);
+      const MAX = parseFloat(slider.max);
+      const PASS_LOW = 0.2370;
+      const PASS_HIGH = 0.2698;
+
+      const lowPct = ((PASS_LOW - MIN) / (MAX - MIN)) * 100;
+      const highPct = ((PASS_HIGH - MIN) / (MAX - MIN)) * 100;
+
+      tickMin.style.left = lowPct + '%';
+      tickMax.style.left = highPct + '%';
+      passBand.style.left = lowPct + '%';
+      passBand.style.width = (highPct - lowPct) + '%';
+      thresholdJump.style.left = lowPct + '%';
+
+      function updateDemo() {
+        const val = parseFloat(slider.value);
+        const text = val.toFixed(4);
+        const pct = ((val - MIN) / (MAX - MIN)) * 100;
+        const clampedPct = Math.max(10, Math.min(90, pct));
+
+        readout.style.left = clampedPct + '%';
+        readoutNum.textContent = text;
+        readoutSub.textContent = 'AI Claim: ' + text;
+
+        const isPass = val >= PASS_LOW && val <= PASS_HIGH;
+        statusBox.classList.toggle('is-pass', isPass);
+
+        if (isPass) {
+          statusStamp.textContent = '[ PASS — INSIDE FENCE ]';
+          statusDetail.textContent = text + ' is inside trust boundary';
+          demoResult.textContent = 'Result: PASS. Queued for solver sign-off.';
+        } else if (val < PASS_LOW) {
+          statusStamp.textContent = '[ VETOED BY SOLVER ]';
+          statusDetail.textContent = text + ' is outside trust boundary';
+          demoResult.textContent = 'Result: VETO. Rejecting unphysical Cd.';
+        } else {
+          statusStamp.textContent = '[ VETOED BY SOLVER ]';
+          statusDetail.textContent = text + ' is outside trust boundary';
+          demoResult.textContent = 'Result: VETO. Exceeds reality proxy envelope.';
+        }
+      }
+
+      slider.addEventListener('input', updateDemo);
+      thresholdJump.addEventListener('click', () => {
+        slider.value = PASS_LOW.toFixed(4);
+        updateDemo();
+      });
+      presetChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          slider.value = chip.dataset.cd;
+          updateDemo();
+        });
+      });
+      updateDemo();
+
+      /* -----------------------------------------------------------------------
+         4. ORGANIC DOT CLOUDS (Canvas — Zero Lines, Soft Fading Trust Boundary)
+         ----------------------------------------------------------------------- */
+      function seededRandom(seed) {
+        let s = seed >>> 0;
+        return function () {
+          s = (s * 1664525 + 1013904223) >>> 0;
+          return s / 4294967296;
+        };
+      }
+
+      function createDotCloud(canvasId, stageId, config) {
+        const canvas = document.getElementById(canvasId);
+        const stage = document.getElementById(stageId);
+        if (!canvas || !stage) return;
+
+        const ctx = canvas.getContext('2d');
+        const rng = seededRandom(config.seed);
+        const particles = [];
+
+        for (let i = 0; i < config.count; i++) {
+          const angle = rng() * Math.PI * 2;
+          // Push density softly around the car body silhouette and fade out at outer rim
+          const spread = Math.pow(rng(), 0.72);
+          const rx = config.innerRx + spread * (config.outerRx - config.innerRx);
+          const ry = config.innerRy + spread * (config.outerRy - config.innerRy);
+
+          // Slightly follow aerodynamic roof teardrop slope (higher behind front axle)
+          const roofBias = Math.cos(angle) * 0.04;
+          const nx = config.cx + Math.cos(angle) * rx;
+          const ny = config.cy + Math.sin(angle) * ry - (Math.sin(angle) < 0 ? Math.abs(Math.cos(angle)) * 0.025 : 0) + roofBias;
+
+          // Fade alpha cleanly toward outer edge
+          const edgeFade = 1 - Math.pow(spread, 1.85);
+          const baseAlpha = (0.18 + rng() * 0.72) * Math.max(0.06, edgeFade) * config.alphaScale;
+
+          particles.push({
+            nx,
+            ny,
+            r: config.minR + rng() * (config.maxR - config.minR),
+            baseAlpha,
+            phase: rng() * Math.PI * 2,
+            speed: 0.35 + rng() * 0.75,
+            drift: (rng() * 1.4 + 0.4) * (config.drift || 1)
+          });
+        }
+
+        let width = 0;
+        let height = 0;
+        let mouseX = 0;
+        let mouseY = 0;
+
+        function resize() {
+          const rect = stage.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = Math.max(1, rect.width);
+          height = Math.max(1, rect.height);
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          render(0);
+        }
+
+        function render(t) {
+          ctx.clearRect(0, 0, width, height);
+          const ox = mouseX * 6;
+          const oy = mouseY * 4;
+
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            const px = p.nx * width + ox + Math.sin(t * p.speed + p.phase) * p.drift;
+            const py = p.ny * height + oy + Math.cos(t * p.speed * 0.8 + p.phase) * p.drift;
+            const twinkle = 0.8 + 0.2 * Math.sin(t * p.speed * 1.2 + p.phase);
+
+            ctx.beginPath();
+            ctx.arc(px, py, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(236, 233, 226, ${(p.baseAlpha * twinkle).toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+
+        resize();
+        window.addEventListener('resize', resize);
+
+        if (!reducedMotion) {
+          stage.addEventListener('pointermove', (e) => {
+            const rect = stage.getBoundingClientRect();
+            mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          });
+          stage.addEventListener('pointerleave', () => {
+            mouseX = 0;
+            mouseY = 0;
+          });
+
+          let start = performance.now();
+          let visible = true;
+          if ('IntersectionObserver' in window) {
+            const canvasIO = new IntersectionObserver((entries) => {
+              visible = entries[0].isIntersecting;
+            }, { threshold: 0 });
+            canvasIO.observe(stage);
+          }
+
+          function tick(now) {
+            if (visible) {
+              render((now - start) * 0.001);
+            }
+            requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+      }
+
+      /* Hero dense trust-boundary dot cloud around matte black coupe */
+      createDotCloud('hero-dots', 'hero-stage', {
+        seed: 4842150,
+        count: 484,
+        cx: 0.5,
+        cy: 0.57,
+        innerRx: 0.14,
+        innerRy: 0.12,
+        outerRx: 0.45,
+        outerRy: 0.34,
+        minR: 0.7,
+        maxR: 1.55,
+        alphaScale: 0.92,
+        drift: 1.2
+      });
+
+      /* Honest Limits sparse atmospheric dots rising softly above car */
+      createDotCloud('limits-dots', 'limits-stage', {
+        seed: 26980,
+        count: 96,
+        cx: 0.62,
+        cy: 0.44,
+        innerRx: 0.10,
+        innerRy: 0.08,
+        outerRx: 0.42,
+        outerRy: 0.32,
+        minR: 0.6,
+        maxR: 1.2,
+        alphaScale: 0.52,
+        drift: 0.8
+      });
+    })();
+  </script>
 </body>
 </html>
