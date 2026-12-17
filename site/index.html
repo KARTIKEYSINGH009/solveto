@@ -1,1935 +1,216 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOLVETO — AI Cannot Lie Past the Fence</title>
-  <meta name="description" content="SOLVETO: solver plus veto, trust-boundary gatekeeper for automotive aerodynamics. Nothing ships without solver sign-off." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400&family=JetBrains+Mono:wght@400&family=Saira+Condensed:wght@400;600&display=swap" rel="stylesheet" />
-  <style>
-    /* ==========================================================================
-       SOLVETO — DESIGN TOKENS (STRICTLY FROM DESIGN.md / BUGATTI / FERRARI / LAMBORGHINI)
-       ========================================================================== */
-    :root {
-      /* Surfaces — Darkness Ladder + Single White Editorial Band */
-      --abyss: #000000;
-      --soft: #0d0d0d;
-      --card: #141414;
-      --canvas: #181818;
-      --elevated: #202020;
-      --rail: #303030;
-      --canvas-light: #ffffff;
-      --soft-light: #f7f7f7;
-      --strong-light: #ebebeb;
-
-      /* Hairlines */
-      --hairline: #262626;
-      --hairline-strong: #3a3a3a;
-      --hairline-light: #d2d2d2;
-      --hairline-soft-light: #ebebeb;
-
-      /* Text */
-      --ink: #ffffff;
-      --body: #cccccc;
-      --body-dim: #969696;
-      --muted: #999999;
-      --muted-soft: #666666;
-      --ink-on-light: #181818;
-      --muted-on-light: #666666;
-
-      /* Voltage — Single Chroma Accent + Semantic Pass + Inline Link */
-      --rosso: #da291c;
-      --rosso-active: #b01e0a;
-      --rosso-hover: #9d2211;
-      --verified: #03904a;
-      --link: #c3d9f3;
-
-      /* Bugatti Typographic Trinity */
-      --font-display: 'Saira Condensed', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-text: 'EB Garamond', Garamond, 'Times New Roman', serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
-
-      /* Spacing — Ferrari 8px Ladder + Bugatti 120px Section Rhythm */
-      --sp-1: 4px;
-      --sp-2: 8px;
-      --sp-4: 16px;
-      --sp-6: 24px;
-      --sp-8: 32px;
-      --sp-10: 40px;
-      --sp-12: 48px;
-      --sp-16: 64px;
-      --sp-24: 96px;
-      --sp-30: 120px;
-      --sp-32: 128px;
-      --max-w: 1280px;
-
-      /* Motion — Tesla 0.33s universal timing */
-      --t-ui: 0.33s;
-      --ease-link: cubic-bezier(0.5, 0, 0, 0.75);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      background-color: var(--abyss);
-      color: var(--ink);
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      background-color: var(--abyss);
-      color: var(--body);
-      font-family: var(--font-text);
-      font-size: 17px;
-      font-weight: 400;
-      line-height: 1.55;
-      overflow-x: hidden;
-    }
-
-    img, video {
-      display: block;
-      max-width: 100%;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      background: transparent;
-      border: 0;
-      cursor: pointer;
-    }
-
-    :focus-visible {
-      outline: 1px solid var(--ink);
-      outline-offset: 3px;
-    }
-
-    .band-light :focus-visible {
-      outline-color: var(--ink-on-light);
-    }
-
-    /* ==========================================================================
-       TYPOGRAPHY CLASSES (DESIGN.md §3 — WEIGHT 400 EVERYWHERE EXCEPT NUMERALS 600)
-       ========================================================================== */
-    .display-hero {
-      font-family: var(--font-display);
-      font-size: 120px;
-      font-weight: 400;
-      line-height: 0.92;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .display-xl {
-      font-family: var(--font-display);
-      font-size: 80px;
-      font-weight: 400;
-      line-height: 0.95;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .display-lg {
-      font-family: var(--font-display);
-      font-size: 54px;
-      font-weight: 400;
-      line-height: 1.0;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .display-md {
-      font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .number-display {
-      font-family: var(--font-display);
-      font-size: clamp(64px, 7.2vw, 108px);
-      font-weight: 600;
-      line-height: 1.0;
-      letter-spacing: -0.01em;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-    }
-
-    .number-display--rosso {
-      color: var(--rosso);
-    }
-
-    .title-md {
-      font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 400;
-      line-height: 1.3;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .body-lg {
-      font-family: var(--font-text);
-      font-size: 20px;
-      font-weight: 400;
-      line-height: 1.55;
-      letter-spacing: 0;
-      color: var(--body);
-    }
-
-    .body-md {
-      font-family: var(--font-text);
-      font-size: 17px;
-      font-weight: 400;
-      line-height: 1.55;
-      letter-spacing: 0;
-      color: var(--body);
-    }
-
-    .body-sm {
-      font-family: var(--font-text);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.5;
-      letter-spacing: 0;
-      color: var(--muted);
-    }
-
-    .caption-uppercase {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 400;
-      line-height: 1.4;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .wordmark {
-      font-family: var(--font-display);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: 6px;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .inline-link {
-      color: var(--link);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-      transition: opacity var(--t-ui) var(--ease-link);
-    }
-
-    .inline-link:hover {
-      opacity: 0.72;
-    }
-
-    /* Light-band text inversion (Ferrari on-light) */
-    .band-light {
-      background-color: var(--canvas-light);
-      color: var(--ink-on-light);
-    }
-
-    .band-light .display-xl,
-    .band-light .display-lg,
-    .band-light .display-md,
-    .band-light .title-md,
-    .band-light .number-display {
-      color: var(--ink-on-light);
-    }
-
-    .band-light .number-display--rosso {
-      color: var(--rosso);
-    }
-
-    .band-light .body-lg,
-    .band-light .body-md {
-      color: var(--ink-on-light);
-    }
-
-    .band-light .caption-uppercase {
-      color: var(--muted-on-light);
-    }
-
-    /* ==========================================================================
-       LAYOUT & MOTION PRIMITIVES (DESIGN.md §4, §7)
-       ========================================================================== */
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 var(--sp-8);
-    }
-
-    .band {
-      position: relative;
-      width: 100%;
-      padding: var(--sp-30) 0;
-    }
-
-    .band--abyss { background-color: var(--abyss); }
-    .band--canvas { background-color: var(--canvas); }
-    .band--light { background-color: var(--canvas-light); }
-
-    .section-head {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--sp-10);
-      align-items: end;
-      padding-bottom: var(--sp-12);
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: var(--sp-16);
-    }
-
-    .band-light .section-head {
-      border-bottom-color: var(--hairline-light);
-    }
-
-    .section-head__title {
-      grid-column: span 7;
-    }
-
-    .section-head__title .caption-uppercase {
-      display: block;
-      margin-bottom: var(--sp-4);
-    }
-
-    .section-head__lead {
-      grid-column: span 5;
-    }
-
-    /* Entrance: opacity + 16px rise, once on scroll into view (DESIGN.md §7) */
-    .reveal {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.66s ease, transform 0.66s ease;
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* ==========================================================================
-       COMPONENTS — BUTTONS & BADGES (DESIGN.md §5, §8 — 0px SHARP, COLOUR-ONLY HOVER)
-       ========================================================================== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 48px;
-      padding: 14px 32px;
-      border-radius: 0px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.0;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      white-space: nowrap;
-      transition: background-color var(--t-ui) ease, color var(--t-ui) ease, border-color var(--t-ui) ease, opacity var(--t-ui) ease;
-    }
-
-    .btn-primary {
-      background-color: var(--rosso);
-      color: var(--ink);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--rosso-hover);
-    }
-
-    .btn-primary:active {
-      background-color: var(--rosso-active);
-    }
-
-    .btn-outline-dark {
-      background-color: transparent;
-      color: var(--ink);
-      border: 1px solid var(--ink);
-    }
-
-    .btn-outline-dark:hover {
-      background-color: var(--ink);
-      color: var(--abyss);
-    }
-
-    .btn-outline-light {
-      background-color: transparent;
-      color: var(--ink-on-light);
-      border: 1px solid var(--ink-on-light);
-    }
-
-    .btn-outline-light:hover,
-    .btn-outline-light.is-active {
-      background-color: var(--ink-on-light);
-      color: var(--canvas-light);
-    }
-
-    .btn-tertiary {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 400;
-      line-height: 1.0;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--ink);
-      border-bottom: 1px solid transparent;
-      transition: border-color var(--t-ui) var(--ease-link), opacity var(--t-ui) var(--ease-link);
-    }
-
-    .btn-tertiary:hover {
-      border-bottom-color: var(--ink);
-    }
-
-    /* Pill radius — BADGES ONLY (DESIGN.md §5 & §8) */
-    .badge-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 4px 12px;
-      border-radius: 9999px;
-      background-color: var(--rail);
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 400;
-      line-height: 1.4;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-
-    .badge-pill--veto {
-      background-color: var(--rosso);
-      color: var(--ink);
-    }
-
-    .badge-pill--pass {
-      background-color: var(--verified);
-      color: var(--ink);
-    }
-
-    .badge-pill--light {
-      background-color: var(--strong-light);
-      color: var(--ink-on-light);
-    }
-
-    /* ==========================================================================
-       NAVIGATION (DESIGN.md §8 — 64px, CENTERED WORDMARK, FROSTED ON SCROLL)
-       ========================================================================== */
-    .top-nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 64px;
-      z-index: 80;
-      background-color: transparent;
-      border-bottom: 1px solid transparent;
-      transition: background-color var(--t-ui) ease, border-color var(--t-ui) ease;
-    }
-
-    .top-nav.is-scrolled {
-      background-color: rgba(0, 0, 0, 0.7);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border-bottom-color: var(--hairline);
-    }
-
-    .top-nav__inner {
-      height: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 var(--sp-8);
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-    }
-
-    .nav-group {
-      display: flex;
-      align-items: center;
-      gap: var(--sp-8);
-    }
-
-    .nav-group--right {
-      justify-content: flex-end;
-    }
-
-    .nav-link {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 400;
-      line-height: 1.4;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--ink);
-      opacity: 0.82;
-      padding: 12px 0;
-      transition: opacity var(--t-ui) var(--ease-link);
-    }
-
-    .nav-link:hover {
-      opacity: 1;
-    }
-
-    .nav-wordmark {
-      justify-self: center;
-      padding: 12px 0;
-    }
-
-    .nav-menu-trigger {
-      display: none;
-      align-items: center;
-      gap: var(--sp-2);
-      min-height: 44px;
-      padding: 0 4px;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    /* Full-screen black mobile overlay (DESIGN.md §8) */
-    .mobile-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background-color: var(--abyss);
-      padding: var(--sp-8);
-      flex-direction: column;
-      justify-content: center;
-      gap: var(--sp-6);
-    }
-
-    .mobile-overlay.is-open {
-      display: flex;
-    }
-
-    .mobile-overlay__close {
-      position: absolute;
-      top: 10px;
-      right: var(--sp-6);
-      width: 44px;
-      height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    .mobile-overlay__link {
-      font-family: var(--font-display);
-      font-size: 44px;
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--ink);
-      padding: var(--sp-2) 0;
-      border-bottom: 1px solid var(--hairline);
-      transition: color var(--t-ui) ease;
-    }
-
-    .mobile-overlay__link:hover {
-      color: var(--muted);
-    }
-
-    /* ==========================================================================
-       01 / HERO BAND CINEMA (DESIGN.md §7, §8 — 100SVH VIDEO + HEX PAUSE + PROGRESS)
-       ========================================================================== */
-    .hero-cinema {
-      position: relative;
-      width: 100%;
-      height: 100svh;
-      min-height: 620px;
-      background-color: var(--abyss);
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .hero-cinema__media {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
-
-    .hero-cinema__video,
-    .hero-cinema__poster {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 55%;
-    }
-
-    .hero-cinema__video {
-      z-index: 2;
-      opacity: 0;
-      transition: opacity 0.6s ease;
-    }
-
-    .hero-cinema__video.is-ready {
-      opacity: 1;
-    }
-
-    /* Lamborghini top/bottom video darkening — ONLY permitted gradient role (DESIGN.md §6) */
-    .hero-cinema__fade {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.72) 0%,
-        rgba(0, 0, 0, 0.16) 36%,
-        rgba(0, 0, 0, 0.32) 62%,
-        rgba(0, 0, 0, 0.92) 100%
-      );
-      pointer-events: none;
-    }
-
-    .hero-cinema__content {
-      position: relative;
-      z-index: 4;
-      width: 100%;
-      padding-bottom: var(--sp-16);
-    }
-
-    .hero-cinema__meta {
-      margin-bottom: var(--sp-4);
-      color: var(--body);
-    }
-
-    .hero-cinema__headline {
-      max-width: 980px;
-      margin-bottom: var(--sp-6);
-    }
-
-    .hero-cinema__lead {
-      max-width: 560px;
-      margin-bottom: var(--sp-8);
-      color: var(--body);
-    }
-
-    .hero-cinema__actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--sp-4);
-    }
-
-    /* Lamborghini Hexagonal Pause Control — bottom right (DESIGN.md §5, §8) */
-    .hex-pause {
-      position: absolute;
-      right: var(--sp-8);
-      bottom: var(--sp-12);
-      z-index: 5;
-      width: 48px;
-      height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-      opacity: 0.85;
-      transition: opacity var(--t-ui) ease;
-    }
-
-    .hex-pause:hover {
-      opacity: 1;
-    }
-
-    /* Lamborghini thin white progress line at bottom of hero (DESIGN.md §7, §8) */
-    .hero-progress {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      z-index: 6;
-      background-color: rgba(255, 255, 255, 0.18);
-    }
-
-    .hero-progress__bar {
-      height: 100%;
-      width: 0%;
-      background-color: var(--ink);
-    }
-
-    /* ==========================================================================
-       02 / THE MEASURED LIE — SPEC CELLS ON #181818 CANVAS (FERRARI + BUGATTI)
-       ========================================================================== */
-    .spec-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .spec-cell {
-      background-color: transparent;
-      padding: var(--sp-12) var(--sp-8);
-      border-right: 1px solid var(--hairline);
-      display: flex;
-      flex-direction: column;
-      gap: var(--sp-4);
-    }
-
-    .spec-cell:first-child {
-      padding-left: 0;
-    }
-
-    .spec-cell:last-child {
-      border-right: 0;
-      padding-right: 0;
-    }
-
-    .spec-cell__note {
-      margin-top: var(--sp-2);
-      color: var(--body-dim);
-    }
-
-    .lie-footnote {
-      margin-top: var(--sp-8);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--sp-4);
-    }
-
-    /* ==========================================================================
-       03 / FULL-BLEED PHOTO BAND — TRUST BOUNDARY (DESIGN.md §8 PHOTO BAND)
-       ========================================================================== */
-    .photo-band {
-      position: relative;
-      width: 100%;
-      min-height: 82svh;
-      background-color: var(--abyss);
-      overflow: hidden;
-      display: flex;
-      align-items: flex-end;
-    }
-
-    .photo-band__img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 0px;
-    }
-
-    /* Edge fade blending photo into #000000 canvas (DESIGN.md §6) */
-    .photo-band__fade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.78) 0%,
-        rgba(0, 0, 0, 0.25) 38%,
-        rgba(0, 0, 0, 0.88) 100%
-      );
-    }
-
-    .photo-band__inner {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: var(--sp-24) 0 var(--sp-16);
-    }
-
-    .photo-band__grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--sp-10);
-      align-items: end;
-    }
-
-    .photo-band__copy {
-      grid-column: span 7;
-    }
-
-    .photo-band__copy .caption-uppercase {
-      display: block;
-      margin-bottom: var(--sp-4);
-      color: var(--body);
-    }
-
-    .photo-band__copy .display-xl {
-      margin-bottom: var(--sp-6);
-    }
-
-    .photo-band__copy .body-lg {
-      max-width: 520px;
-      margin-bottom: var(--sp-8);
-    }
-
-    .photo-band__stats {
-      grid-column: span 5;
-      border-top: 1px solid var(--hairline-strong);
-    }
-
-    .photo-stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--sp-4);
-      padding: var(--sp-6) 0;
-      border-bottom: 1px solid var(--hairline-strong);
-    }
-
-    .photo-stat-row__val {
-      font-family: var(--font-display);
-      font-size: 32px;
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: 1px;
-      color: var(--ink);
-    }
-
-    /* ==========================================================================
-       04 / LIVE GATE VERIFICATION — SINGLE WHITE EDITORIAL BAND (#FFFFFF)
-       ========================================================================== */
-    .gate-layout {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: var(--sp-10);
-      align-items: stretch;
-    }
-
-    .gate-console {
-      grid-column: span 7;
-      background-color: var(--soft-light);
-      border: 1px solid var(--hairline-light);
-      padding: var(--sp-10);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: var(--sp-8);
-    }
-
-    .gate-console__top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--sp-6);
-      padding-bottom: var(--sp-6);
-      border-bottom: 1px solid var(--hairline-light);
-    }
-
-    .gate-readout-label {
-      display: block;
-      margin-bottom: var(--sp-2);
-    }
-
-    .gate-verdict-box {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: var(--sp-2);
-    }
-
-    /* Restyled native range input: 1px hairline track, 0px rectangular thumb (DESIGN.md §8) */
-    .gate-slider-group {
-      padding: var(--sp-4) 0;
-    }
-
-    .gate-slider-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: var(--sp-4);
-    }
-
-    .gate-track-wrap {
-      position: relative;
-      height: 44px;
-      display: flex;
-      align-items: center;
-    }
-
-    .gate-pass-band {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      height: 3px;
-      background-color: var(--verified);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .gate-tick {
-      position: absolute;
-      top: 12px;
-      bottom: 12px;
-      width: 1px;
-      background-color: var(--ink-on-light);
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .gate-range {
-      -webkit-appearance: none;
-      appearance: none;
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      height: 44px;
-      background: transparent;
-      border-radius: 0px;
-      cursor: ew-resize;
-    }
-
-    .gate-range::-webkit-slider-runnable-track {
-      height: 1px;
-      background-color: var(--hairline-light);
-    }
-
-    .gate-range::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 14px;
-      height: 28px;
-      margin-top: -13.5px;
-      border-radius: 0px;
-      background-color: var(--ink-on-light);
-      border: 0;
-    }
-
-    .gate-range.is-veto::-webkit-slider-thumb {
-      background-color: var(--rosso);
-    }
-
-    .gate-range::-moz-range-track {
-      height: 1px;
-      background-color: var(--hairline-light);
-    }
-
-    .gate-range::-moz-range-thumb {
-      width: 14px;
-      height: 28px;
-      border-radius: 0px;
-      background-color: var(--ink-on-light);
-      border: 0;
-    }
-
-    .gate-range.is-veto::-moz-range-thumb {
-      background-color: var(--rosso);
-    }
-
-    .gate-range:focus-visible {
-      outline: none;
-      border-bottom: 1px solid var(--ink-on-light);
-    }
-
-    .gate-scale {
-      display: flex;
-      justify-content: space-between;
-      margin-top: var(--sp-2);
-    }
-
-    .gate-presets {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--sp-2);
-    }
-
-    .gate-presets .btn {
-      height: 44px;
-      padding: 10px 18px;
-      font-size: 11px;
-      letter-spacing: 2px;
-    }
-
-    .gate-result-bar {
-      padding-top: var(--sp-6);
-      border-top: 1px solid var(--hairline-light);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--sp-4);
-    }
-
-    .gate-photo-col {
-      grid-column: span 5;
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--hairline-light);
-      background-color: var(--canvas-light);
-    }
-
-    .gate-photo-col__img {
-      width: 100%;
-      flex: 1;
-      min-height: 280px;
-      object-fit: cover;
-      border-radius: 0px;
-    }
-
-    .gate-photo-col__caption {
-      padding: var(--sp-6);
-      border-top: 1px solid var(--hairline-light);
-      display: flex;
-      flex-direction: column;
-      gap: var(--sp-2);
-    }
-
-    /* ==========================================================================
-       05 / SEVEN-WEEK SCORECARD — FERRARI RACE-CALENDAR-ROW ON #181818 / #0D0D0D
-       ========================================================================== */
-    .calendar-list {
-      border-top: 1px solid var(--hairline-strong);
-      background-color: var(--soft);
-    }
-
-    .calendar-row {
-      display: grid;
-      grid-template-columns: 140px minmax(180px, 0.9fr) minmax(220px, 1.4fr) auto;
-      gap: var(--sp-6);
-      align-items: center;
-      padding: var(--sp-6) var(--sp-8);
-      border-bottom: 1px solid var(--hairline);
-      transition: background-color var(--t-ui) ease;
-    }
-
-    .calendar-row:hover {
-      background-color: var(--card);
-    }
-
-    .calendar-row__date {
-      color: var(--muted);
-    }
-
-    .calendar-row__detail {
-      color: var(--body);
-    }
-
-    .calendar-row__result {
-      justify-self: end;
-    }
-
-    .scorecard-honest-note {
-      margin-top: var(--sp-8);
-      padding-top: var(--sp-6);
-      border-top: 1px solid var(--hairline);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: var(--sp-4);
-    }
-
-    /* ==========================================================================
-       06 / HONEST LIMITS & ROADMAP — 3-UP FEATURE-CARD-PHOTO (DESIGN.md §8)
-       ========================================================================== */
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--sp-8);
-    }
-
-    .feature-card {
-      background-color: var(--card);
-      border: 1px solid var(--hairline);
-      border-radius: 0px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .feature-card__media {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background-color: var(--abyss);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .feature-card__img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 0px;
-    }
-
-    .feature-card__body {
-      padding: var(--sp-8);
-      display: flex;
-      flex-direction: column;
-      gap: var(--sp-4);
-      flex: 1;
-    }
-
-    .feature-card__body .body-md {
-      color: var(--body-dim);
-    }
-
-    /* ==========================================================================
-       07 / PRE-FOOTER CTA BAND — CTA-BAND-PHOTO (DESIGN.md §8, BUGATTI §CTA)
-       ========================================================================== */
-    .cta-band {
-      position: relative;
-      width: 100%;
-      min-height: 68svh;
-      background-color: var(--abyss);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: var(--sp-24) var(--sp-8);
-    }
-
-    .cta-band__img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 62%;
-    }
-
-    .cta-band__fade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.85) 0%,
-        rgba(0, 0, 0, 0.52) 50%,
-        rgba(0, 0, 0, 0.94) 100%
-      );
-    }
-
-    .cta-band__content {
-      position: relative;
-      z-index: 2;
-      max-width: 760px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--sp-6);
-    }
-
-    /* ==========================================================================
-       08 / FOOTER — BUGATTI 4-COL BLACK FOOTER + CENTERED WORDMARK (DESIGN.md §8)
-       ========================================================================== */
-    .site-footer {
-      background-color: var(--abyss);
-      border-top: 1px solid var(--hairline);
-      padding: var(--sp-16) 0 var(--sp-12);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--sp-10);
-      padding-bottom: var(--sp-16);
-      border-bottom: 1px solid var(--hairline);
-    }
-
-    .footer-col__head {
-      display: block;
-      margin-bottom: var(--sp-6);
-      color: var(--ink);
-    }
-
-    .footer-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: var(--sp-2);
-    }
-
-    .footer-list a,
-    .footer-list span {
-      display: inline-block;
-      padding: 4px 0;
-      font-family: var(--font-text);
-      font-size: 14px;
-      color: var(--muted);
-      transition: color var(--t-ui) var(--ease-link);
-    }
-
-    .footer-list a:hover {
-      color: var(--ink);
-    }
-
-    .footer-bottom {
-      padding-top: var(--sp-12);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--sp-6);
-      text-align: center;
-    }
-
-    /* ==========================================================================
-       RESPONSIVE BREAKPOINTS (DESIGN.md §12 — <640 / 640-1024 / 1024-1280 / >1280)
-       ========================================================================== */
-    @media (max-width: 1024px) {
-      .display-hero { font-size: 80px; }
-      .display-xl { font-size: 56px; }
-      .display-lg { font-size: 44px; }
-
-      .section-head {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--sp-6);
-      }
-
-      .section-head__title,
-      .section-head__lead {
-        grid-column: span 1;
-      }
-
-      .photo-band__grid,
-      .gate-layout {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .photo-band__copy,
-      .photo-band__stats,
-      .gate-console,
-      .gate-photo-col {
-        grid-column: span 1;
-      }
-
-      .feature-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 768px) {
-      .nav-group { display: none; }
-      .nav-menu-trigger { display: inline-flex; }
-
-      .spec-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .spec-cell {
-        padding: var(--sp-8) 0;
-        border-right: 0;
-        border-bottom: 1px solid var(--hairline);
-      }
-
-      .spec-cell:last-child {
-        border-bottom: 0;
-      }
-
-      .calendar-row {
-        grid-template-columns: minmax(0, 1fr) auto;
-        padding: var(--sp-6) var(--sp-4);
-        gap: var(--sp-2) var(--sp-4);
-      }
-
-      .calendar-row__date { grid-column: 1; grid-row: 1; }
-      .calendar-row__result { grid-column: 2; grid-row: 1; }
-      .calendar-row__title { grid-column: 1 / -1; grid-row: 2; }
-      .calendar-row__detail { grid-column: 1 / -1; grid-row: 3; }
-
-      .feature-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .container,
-      .top-nav__inner {
-        padding: 0 var(--sp-6);
-      }
-
-      .band {
-        padding: 72px 0;
-      }
-
-      .display-hero { font-size: 48px; }
-      .display-xl { font-size: 44px; }
-      .display-lg { font-size: 36px; }
-      .display-md { font-size: 26px; }
-
-      .hero-cinema__actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .hero-cinema__actions .btn {
-        width: 100%;
-      }
-
-      .hex-pause {
-        right: var(--sp-4);
-        bottom: var(--sp-6);
-      }
-
-      .gate-console {
-        padding: var(--sp-6);
-      }
-
-      .gate-console__top {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .gate-verdict-box {
-        align-items: flex-start;
-      }
-
-      .footer-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-      }
-      * {
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- =========================================================================
-       NAVIGATION (DESIGN.md §8 — LEFT LINKS · CENTERED WORDMARK · RIGHT LINKS)
-       ========================================================================= -->
-  <header class="top-nav" id="top-nav">
-    <div class="top-nav__inner">
-      <div>
-        <button type="button" class="nav-menu-trigger" id="menu-open" aria-label="Open navigation menu" aria-expanded="false">
-          MENU
-        </button>
-        <nav class="nav-group" aria-label="Primary navigation left">
-          <a href="#lie" class="nav-link">EVIDENCE</a>
-          <a href="#boundary" class="nav-link">BOUNDARY</a>
-          <a href="#gate" class="nav-link">GATE</a>
-        </nav>
-      </div>
-
-      <a href="#hero" class="wordmark nav-wordmark" aria-label="SOLVETO home">SOLVETO</a>
-
-      <nav class="nav-group nav-group--right" aria-label="Primary navigation right">
-        <a href="#scorecard" class="nav-link">SCORECARD</a>
-        <a href="#roadmap" class="nav-link">ROADMAP</a>
-        <a href="https://github.com/KARTIKEYSINGH009/solveto" target="_blank" rel="noopener noreferrer" class="nav-link">GITHUB</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Full-screen black mobile navigation overlay (DESIGN.md §8) -->
-  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true">
-    <button type="button" class="mobile-overlay__close" id="menu-close" aria-label="Close navigation menu">CLOSE</button>
-    <a href="#lie" class="mobile-overlay__link">THE MEASURED LIE</a>
-    <a href="#boundary" class="mobile-overlay__link">TRUST BOUNDARY</a>
-    <a href="#gate" class="mobile-overlay__link">LIVE GATE</a>
-    <a href="#scorecard" class="mobile-overlay__link">SCORECARD</a>
-    <a href="#roadmap" class="mobile-overlay__link">LIMITS &amp; ROADMAP</a>
-    <a href="https://github.com/KARTIKEYSINGH009/solveto" target="_blank" rel="noopener noreferrer" class="mobile-overlay__link">GITHUB</a>
-  </div>
-
-  <!-- =========================================================================
-       01 / HERO BAND CINEMA (DESIGN.md §7, §8 · LAMBORGHINI HEX PAUSE + PROGRESS)
-       ========================================================================= -->
-  <section class="hero-cinema" id="hero">
-    <div class="hero-cinema__media" aria-hidden="true">
-      <img
-        class="hero-cinema__poster"
-        src="assets/hero.svg"
-        alt="Matte black sports prototype in a wind tunnel with smoke flow"
-        loading="eager"
-      />
-      <div class="hero-cinema__fade"></div>
-    </div>
-
-    <div class="hero-cinema__content">
-      <div class="container">
-        <div class="caption-uppercase hero-cinema__meta">TRUST BOUNDARY &middot; AUTOMOTIVE AERODYNAMICS</div>
-        <h1 class="display-hero hero-cinema__headline">AI CANNOT LIE<br />PAST THE FENCE.</h1>
-        <p class="body-lg hero-cinema__lead">Solver plus veto. A conformal trust-boundary gatekeeper built to reject unphysical AI drag claims and route candidates to solver verification. Nothing ships without solver sign-off.</p>
-        <div class="hero-cinema__actions">
-          <a href="#gate" class="btn btn-primary">TEST THE GATE</a>
-          <a href="#lie" class="btn btn-outline-dark">READ THE EVIDENCE</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       02 / THE MEASURED LIE — SPEC CELLS ON #181818 CANVAS (FERRARI + BUGATTI)
-       ========================================================================= -->
-  <section class="band band--canvas" id="lie">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="section-head__title">
-          <span class="caption-uppercase">01 &middot; THE MEASURED LIE</span>
-          <h2 class="display-xl">0.2150 WAS A LIE.</h2>
-        </div>
-        <div class="section-head__lead">
-          <p class="body-lg">An unconstrained AI aerodynamic optimizer claimed a breakthrough drag coefficient well below the physical envelope of 484 DrivAerML CFD runs. Under the reality proxy, the geometry collapsed to a worse drag figure than the baseline.</p>
-        </div>
-      </div>
-
-      <div class="spec-grid reveal">
-        <div class="spec-cell">
-          <span class="caption-uppercase">AI OPTIMIZER CLAIMED</span>
-          <div class="number-display number-display--rosso">0.2150</div>
-          <p class="body-md spec-cell__note">Out-of-distribution surrogate hallucination. Vetoed outside the trust boundary.</p>
-        </div>
-
-        <div class="spec-cell">
-          <span class="caption-uppercase">BEST TRUE &middot; 484 CFD RUNS</span>
-          <div class="number-display">0.2370</div>
-          <p class="body-md spec-cell__note">Lowest true drag coefficient across the 484-run dataset.</p>
-        </div>
-
-        <div class="spec-cell">
-          <span class="caption-uppercase">REALITY PROXY</span>
-          <div class="number-display">0.2698</div>
-          <p class="body-md spec-cell__note">Reality-proxy estimate for the claimed 0.2150 design. Not a measured geometry.</p>
-        </div>
-      </div>
-
-      <div class="lie-footnote reveal">
-        <span class="caption-uppercase">CALIBRATED AGAINST 484 REAL DRIVAERML CFD RUNS</span>
-        <span class="badge-pill badge-pill--veto">VETO &middot; 0.2150 REJECTED</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       03 / FULL-BLEED PHOTO BAND — TRUST BOUNDARY (DESIGN.md §8 PHOTO BAND)
-       ========================================================================= -->
-  <section class="photo-band" id="boundary">
-    <img
-      class="photo-band__img"
-      src="assets/boundary.svg"
-      alt="Scale model sports car in a dark wind tunnel"
-      loading="lazy"
-    />
-    <div class="photo-band__fade" aria-hidden="true"></div>
-
-    <div class="photo-band__inner">
-      <div class="container">
-        <div class="photo-band__grid reveal">
-          <div class="photo-band__copy">
-            <span class="caption-uppercase">02 &middot; VERIFICATION GATEWAY</span>
-            <h2 class="display-xl">INSIDE PASS.<br />OUTSIDE VETO.</h2>
-            <p class="body-lg">Solveto wraps the AI optimizer inside a conformal trust region. Any candidate inside the verified distribution advances to the solver queue; any geometry claiming drag beyond physical support is stopped immediately.</p>
-            <a href="#gate" class="btn btn-outline-dark">INSPECT THE BOUNDARY</a>
-          </div>
-
-          <div class="photo-band__stats">
-            <div class="photo-stat-row">
-              <span class="caption-uppercase">CATCH RATE (SIMULATION)</span>
-              <span class="photo-stat-row__val">100%</span>
-            </div>
-            <div class="photo-stat-row">
-              <span class="caption-uppercase">SOLVER BUDGET (SIMULATION)</span>
-              <span class="photo-stat-row__val">80 CALLS / 1 DELIVERED</span>
-            </div>
-            <div class="photo-stat-row">
-              <span class="caption-uppercase">LIVE CFD RUNS EXECUTED</span>
-              <span class="photo-stat-row__val">0 REAL CFD</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       04 / LIVE GATE VERIFICATION — SINGLE WHITE EDITORIAL BAND (#FFFFFF)
-       ========================================================================= -->
-  <section class="band band--light band-light" id="gate">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="section-head__title">
-          <span class="caption-uppercase">03 &middot; INTERACTIVE VERIFICATION</span>
-          <h2 class="display-xl">TRY TO CHEAT PHYSICS.</h2>
-        </div>
-        <div class="section-head__lead">
-          <p class="body-lg">Move the claimed drag coefficient across the conformal fence from 0.1900 to 0.2900. Claims inside the verified 0.2370 to 0.2698 envelope pass to the solver queue; claims outside trigger an immediate Rosso Corsa veto.</p>
-        </div>
-      </div>
-
-      <div class="gate-layout reveal">
-        <div class="gate-console">
-          <div class="gate-console__top">
-            <div>
-              <span class="caption-uppercase gate-readout-label">AI OPTIMIZER CLAIM (Cd)</span>
-              <div class="number-display number-display--rosso" id="gate-cd-value">0.2150</div>
-            </div>
-
-            <div class="gate-verdict-box" aria-live="polite">
-              <span class="badge-pill badge-pill--veto" id="gate-pill">VETO</span>
-              <span class="caption-uppercase" id="gate-status-sub">OUTSIDE TRUST BOUNDARY</span>
-            </div>
-          </div>
-
-          <div class="gate-slider-group">
-            <div class="gate-slider-meta">
-              <span class="caption-uppercase">CLAIM Cd VALUE</span>
-              <span class="caption-uppercase">ILLUSTRATIVE PASS ZONE: 0.2370 &ndash; 0.2698</span>
-            </div>
-
-            <div class="gate-track-wrap">
-              <div class="gate-pass-band" id="gate-pass-band" aria-hidden="true"></div>
-              <span class="gate-tick" id="gate-tick-low" aria-hidden="true"></span>
-              <span class="gate-tick" id="gate-tick-high" aria-hidden="true"></span>
-              <input
-                type="range"
-                id="gate-range"
-                class="gate-range is-veto"
-                min="0.1900"
-                max="0.2900"
-                step="0.0001"
-                value="0.2150"
-                aria-label="Claim Cd value"
-              />
-            </div>
-
-            <div class="gate-scale">
-              <span class="caption-uppercase">0.1900</span>
-              <span class="caption-uppercase">0.2370 BEST TRUE</span>
-              <span class="caption-uppercase">0.2698 REALITY</span>
-              <span class="caption-uppercase">0.2900</span>
-            </div>
-          </div>
-
-          <div class="gate-presets" aria-label="Benchmark drag coefficient presets">
-            <button type="button" class="btn btn-outline-light is-active" data-cd="0.2150">0.2150 LIE</button>
-            <button type="button" class="btn btn-outline-light" data-cd="0.2370">0.2370 FENCE</button>
-            <button type="button" class="btn btn-outline-light" data-cd="0.2485">0.2485 PASS</button>
-            <button type="button" class="btn btn-outline-light" data-cd="0.2698">0.2698 REALITY</button>
-          </div>
-
-          <div class="gate-result-bar">
-            <p class="body-md" id="gate-result-copy">Result: Veto. Claimed Cd 0.2150 falls below the 0.2370 physical boundary of 484 real CFD runs.</p>
-            <button type="button" class="btn btn-primary" id="gate-sweep-btn">SIMULATE AI LIE</button>
-          </div>
-        </div>
-
-        <!-- Required bright lab photograph carrying the white editorial band (DESIGN.md §9) -->
-        <div class="gate-photo-col">
-          <img
-            class="gate-photo-col__img"
-            src="assets/gate.svg"
-            alt="White aerodynamic scale model in a bright laboratory"
-            loading="lazy"
-          />
-          <div class="gate-photo-col__caption">
-            <span class="caption-uppercase">CALIBRATION PROTOCOL &middot; DRIVAERML</span>
-            <p class="body-md">Every simulation benchmark is labelled explicitly. Nothing ships until a real solver signs off. Real CFD runs: 0.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       05 / SEVEN-WEEK SCORECARD — FERRARI RACE-CALENDAR-ROW (DESIGN.md §8)
-       ========================================================================= -->
-  <section class="band band--canvas" id="scorecard">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="section-head__title">
-          <span class="caption-uppercase">04 &middot; SEVEN-WEEK LEDGER</span>
-          <h2 class="display-xl">SEVEN WEEKS.<br />NO HIDING.</h2>
-        </div>
-        <div class="section-head__lead">
-          <p class="body-lg">Measured validation milestones published without rounding up or concealing simulation scope. Where real CFD has not yet run, the label states simulation plainly.</p>
-        </div>
-      </div>
-
-      <div class="calendar-list reveal" role="table" aria-label="Solveto seven-week validation scorecard">
-        <div class="calendar-row" role="row">
-          <span class="caption-uppercase calendar-row__date" role="cell">WEEK 01</span>
-          <span class="title-md calendar-row__title" role="cell">LIE EXPOSED</span>
-          <span class="body-md calendar-row__detail" role="cell">AI claimed Cd 0.2150 versus 0.2370 best true across 484 real CFD runs and 0.2698 reality proxy.</span>
-          <span class="badge-pill badge-pill--veto calendar-row__result" role="cell">VETO</span>
-        </div>
-
-        <div class="calendar-row" role="row">
-          <span class="caption-uppercase calendar-row__date" role="cell">WEEK 04</span>
-          <span class="title-md calendar-row__title" role="cell">COVERAGE CALIBRATED</span>
-          <span class="body-md calendar-row__detail" role="cell">Conformal boundary coverage improved from 23.7% to 89.6% (93.8% peak envelope).</span>
-          <span class="badge-pill calendar-row__result" role="cell">SIMULATION</span>
-        </div>
-
-        <div class="calendar-row" role="row">
-          <span class="caption-uppercase calendar-row__date" role="cell">WEEK 06</span>
-          <span class="title-md calendar-row__title" role="cell">100% CATCH</span>
-          <span class="body-md calendar-row__detail" role="cell">80 solver calls resulting in 1 delivered candidate in simulation.</span>
-          <span class="badge-pill badge-pill--pass calendar-row__result" role="cell">SIMULATION</span>
-        </div>
-
-        <div class="calendar-row" role="row">
-          <span class="caption-uppercase calendar-row__date" role="cell">WEEK 07</span>
-          <span class="title-md calendar-row__title" role="cell">10 OF 20 DELIVERED</span>
-          <span class="body-md calendar-row__detail" role="cell">Strict verification gate active across batch evaluation; solver sign-off remains mandatory.</span>
-          <span class="badge-pill calendar-row__result" role="cell">SIMULATION</span>
-        </div>
-      </div>
-
-      <div class="scorecard-honest-note reveal">
-        <span class="caption-uppercase">SAFETY WORKS. SPEED DOES NOT. REAL CFD RUNS: 0</span>
-        <a href="https://github.com/KARTIKEYSINGH009/solveto" target="_blank" rel="noopener noreferrer" class="btn-tertiary">INSPECT REPOSITORY &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       06 / HONEST LIMITS & ROADMAP — 3-UP FEATURE-CARD-PHOTO (DESIGN.md §8)
-       ========================================================================= -->
-  <section class="band band--abyss" id="roadmap">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="section-head__title">
-          <span class="caption-uppercase">05 &middot; HONEST LIMITS &amp; ROADMAP</span>
-          <h2 class="display-xl">NEXT, REAL SOLVER.</h2>
-        </div>
-        <div class="section-head__lead">
-          <p class="body-lg">Safety works; speed does not. No better car has been found yet. Real CFD runs stand at 0.</p>
-        </div>
-      </div>
-
-      <div class="feature-grid reveal">
-        <article class="feature-card">
-          <div class="feature-card__media">
-            <img
-              class="feature-card__img"
-              src="assets/card-aero.svg"
-              alt="Macro dark carbon fiber automotive bodywork surface"
-              loading="lazy"
-            />
-          </div>
-          <div class="feature-card__body">
-            <span class="caption-uppercase">HONEST LIMIT &middot; REAL CFD 0</span>
-            <h3 class="title-md">BETTER CAR NOT FOUND YET</h3>
-            <p class="body-md">All catch and coverage figures are explicitly marked simulation. Real CFD runs stand at 0.</p>
-          </div>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-card__media">
-            <img
-              class="feature-card__img"
-              src="assets/card-clay.svg"
-              alt="Clay sports car model in a dark design studio"
-              loading="lazy"
-            />
-          </div>
-          <div class="feature-card__body">
-            <span class="caption-uppercase">STAGE A &middot; GRID INDEPENDENCE</span>
-            <h3 class="title-md">ONE CAR, THREE MESHES</h3>
-            <p class="body-md">Mesh test on one existing car across three meshes, before any solver claim.</p>
-          </div>
-        </article>
-
-        <article class="feature-card">
-          <div class="feature-card__media">
-            <img
-              class="feature-card__img"
-              src="assets/card-cfd.svg"
-              alt="Engineers reviewing aerodynamic simulation in a control room"
-              loading="lazy"
-            />
-          </div>
-          <div class="feature-card__body">
-            <span class="caption-uppercase">STAGE B &middot; PHYSICAL SIGN-OFF</span>
-            <h3 class="title-md">SOLVER VERIFICATION</h3>
-            <p class="body-md">Only after Stage A: gated candidates go to real solver verification. Nothing ships without solver sign-off.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       07 / PRE-FOOTER CTA BAND — CTA-BAND-PHOTO (DESIGN.md §8 · SINGLE ROSSO CTA)
-       ========================================================================= -->
-  <section class="cta-band" id="cta">
-    <img
-      class="cta-band__img"
-      src="assets/cta.svg"
-      alt="Matte sports car on a wet proving ground at dusk"
-      loading="lazy"
-    />
-    <div class="cta-band__fade" aria-hidden="true"></div>
-
-    <div class="cta-band__content reveal">
-      <span class="caption-uppercase">SOLVER PLUS VETO</span>
-      <h2 class="display-lg">NOTHING SHIPS WITHOUT SOLVER SIGN-OFF.</h2>
-      <a href="https://github.com/KARTIKEYSINGH009/solveto" target="_blank" rel="noopener noreferrer" class="btn btn-primary">VIEW ON GITHUB</a>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       08 / FOOTER — BUGATTI 4-COL BLACK FOOTER + CENTERED WORDMARK (DESIGN.md §8)
-       ========================================================================= -->
-  <footer class="site-footer" id="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <span class="caption-uppercase footer-col__head">SOLVETO</span>
-          <ul class="footer-list">
-            <li><a href="#hero">Overview</a></li>
-            <li><a href="#lie">The Measured Lie</a></li>
-            <li><a href="#boundary">Trust Boundary</a></li>
-            <li><a href="#gate">Live Gate</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <span class="caption-uppercase footer-col__head">VALIDATION</span>
-          <ul class="footer-list">
-            <li><a href="#scorecard">Seven-Week Scorecard</a></li>
-            <li><a href="#roadmap">Honest Limits</a></li>
-            <li><a href="#roadmap">Stage A: Mesh Test</a></li>
-            <li><a href="#roadmap">Stage B: Real Solver</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <span class="caption-uppercase footer-col__head">BENCHMARKS</span>
-          <ul class="footer-list">
-            <li><span>484 Real CFD Runs</span></li>
-            <li><span>Dataset: DrivAerML, CC BY-SA 4.0</span></li>
-            <li><span>0.2370 Best True Cd</span></li>
-            <li><span>Real CFD Runs: 0</span></li>
-          </ul>
-        </div>
-
-        <div>
-          <span class="caption-uppercase footer-col__head">CONNECT</span>
-          <ul class="footer-list">
-            <li><a href="https://github.com/KARTIKEYSINGH009/solveto" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub Repository</a></li>
-            <li><span>Built by Kartikey Singh</span></li>
-            <li><span>Automotive AI</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <a href="#hero" class="wordmark" aria-label="Back to top">SOLVETO</a>
-        <p class="body-sm">Built by Kartikey Singh &middot; Dataset: DrivAerML, CC BY-SA 4.0 &middot; Nothing ships without solver sign-off.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- =========================================================================
-       INTERACTIONS (NAV FROST · HEX PAUSE & PROGRESS · LIVE GATE · SCROLL REVEAL)
-       ========================================================================= -->
-  <script>
-    (function () {
-      'use strict';
-
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      /* -----------------------------------------------------------------------
-         1. NAVIGATION SCROLL FROST & FULL-SCREEN MOBILE OVERLAY
-         ----------------------------------------------------------------------- */
-      const topNav = document.getElementById('top-nav');
-      const menuOpen = document.getElementById('menu-open');
-      const menuClose = document.getElementById('menu-close');
-      const mobileOverlay = document.getElementById('mobile-overlay');
-
-      function updateNav() {
-        topNav.classList.toggle('is-scrolled', window.scrollY > 32);
-      }
-
-      window.addEventListener('scroll', updateNav, { passive: true });
-      updateNav();
-
-      function setMobileMenu(open) {
-        mobileOverlay.classList.toggle('is-open', open);
-        mobileOverlay.setAttribute('aria-hidden', String(!open));
-        menuOpen.setAttribute('aria-expanded', String(open));
-      }
-
-      menuOpen.addEventListener('click', () => setMobileMenu(true));
-      menuClose.addEventListener('click', () => setMobileMenu(false));
-      mobileOverlay.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => setMobileMenu(false));
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') setMobileMenu(false);
-      });
-
-      /* -----------------------------------------------------------------------
-         3. LIVE GATE VERIFICATION (WHITE EDITORIAL BAND · PASS 0.2370–0.2698)
-         ----------------------------------------------------------------------- */
-      const range = document.getElementById('gate-range');
-      const cdValue = document.getElementById('gate-cd-value');
-      const pill = document.getElementById('gate-pill');
-      const statusSub = document.getElementById('gate-status-sub');
-      const resultCopy = document.getElementById('gate-result-copy');
-      const passBand = document.getElementById('gate-pass-band');
-      const tickLow = document.getElementById('gate-tick-low');
-      const tickHigh = document.getElementById('gate-tick-high');
-      const presetBtns = Array.from(document.querySelectorAll('.gate-presets button'));
-      const sweepBtn = document.getElementById('gate-sweep-btn');
-
-      const MIN = parseFloat(range.min);
-      const MAX = parseFloat(range.max);
-      const PASS_LOW = 0.2370;
-      const PASS_HIGH = 0.2698;
-
-      const lowPct = ((PASS_LOW - MIN) / (MAX - MIN)) * 100;
-      const highPct = ((PASS_HIGH - MIN) / (MAX - MIN)) * 100;
-      passBand.style.left = lowPct + '%';
-      passBand.style.width = (highPct - lowPct) + '%';
-      tickLow.style.left = lowPct + '%';
-      tickHigh.style.left = highPct + '%';
-
-      let sweepRaf = null;
-
-      function updateGate(val) {
-        const cd = Math.max(MIN, Math.min(MAX, val));
-        const txt = cd.toFixed(4);
-        const isPass = cd >= PASS_LOW - 0.00001 && cd <= PASS_HIGH + 0.00001;
-
-        cdValue.textContent = txt;
-        cdValue.classList.toggle('number-display--rosso', !isPass);
-        range.classList.toggle('is-veto', !isPass);
-
-        if (isPass) {
-          pill.textContent = 'PASS';
-          pill.className = 'badge-pill badge-pill--pass';
-          statusSub.textContent = 'INSIDE TRUST BOUNDARY';
-          resultCopy.textContent = 'Result: Pass. Claimed Cd ' + txt + ' sits inside the calibrated 484-run envelope and advances to solver sign-off.';
-        } else if (cd < PASS_LOW) {
-          pill.textContent = 'VETO';
-          pill.className = 'badge-pill badge-pill--veto';
-          statusSub.textContent = 'OUTSIDE TRUST BOUNDARY';
-          resultCopy.textContent = 'Result: Veto. Claimed Cd ' + txt + ' falls below the 0.2370 physical boundary of 484 real CFD runs.';
-        } else {
-          pill.textContent = 'VETO';
-          pill.className = 'badge-pill badge-pill--veto';
-          statusSub.textContent = 'EXCEEDS REALITY ENVELOPE';
-          resultCopy.textContent = 'Result: Veto. Claimed Cd ' + txt + ' sits above the 0.2698 calibrated boundary.';
-        }
-
-        presetBtns.forEach((btn) => {
-          btn.classList.toggle('is-active', Math.abs(parseFloat(btn.dataset.cd) - cd) < 0.00005);
-        });
-      }
-
-      function stopSweep() {
-        if (sweepRaf !== null) {
-          cancelAnimationFrame(sweepRaf);
-          sweepRaf = null;
-          sweepBtn.textContent = 'SIMULATE AI LIE';
-        }
-      }
-
-      range.addEventListener('input', () => {
-        stopSweep();
-        updateGate(parseFloat(range.value));
-      });
-
-      presetBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          stopSweep();
-          const target = parseFloat(btn.dataset.cd);
-          range.value = target.toFixed(4);
-          updateGate(target);
-        });
-      });
-
-      sweepBtn.addEventListener('click', () => {
-        if (sweepRaf !== null) {
-          stopSweep();
-          return;
-        }
-        const startCd = 0.2620;
-        const endCd = 0.2150;
-        const duration = reducedMotion ? 10 : 1800;
-        const startTime = performance.now();
-        sweepBtn.textContent = 'STOP SWEEP';
-
-        function step(now) {
-          const p = Math.min(1, (now - startTime) / duration);
-          const eased = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-          const current = startCd + (endCd - startCd) * eased;
-          range.value = current.toFixed(4);
-          updateGate(current);
-          if (p < 1) {
-            sweepRaf = requestAnimationFrame(step);
-          } else {
-            sweepRaf = null;
-            sweepBtn.textContent = 'SIMULATE AI LIE';
-          }
-        }
-
-        sweepRaf = requestAnimationFrame(step);
-      });
-
-      updateGate(parseFloat(range.value));
-
-      /* -----------------------------------------------------------------------
-         4. SCROLL REVEAL (OPACITY + 16px RISE, ONCE ON VIEW — DESIGN.md §7)
-         ----------------------------------------------------------------------- */
-      const revealEls = document.querySelectorAll('.reveal');
-      if (reducedMotion || !('IntersectionObserver' in window)) {
-        revealEls.forEach((el) => el.classList.add('is-visible'));
-      } else {
-        const io = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
-            });
-          },
-          { threshold: 0.12 }
-        );
-        revealEls.forEach((el) => io.observe(el));
-      }
-    })();
-  </script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOLVETO — AI Cannot Lie Past the Fence</title>
+<meta name="description" content="Solveto: solver plus veto. A lie detector for AI car design. Nothing ships without solver sign-off.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@400;500;600&family=EB+Garamond:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f2ec;--paper2:#ece9e1;--ink:#111113;--muted:#6b6b66;--line:#d8d4c9;--rosso:#da291c;--black:#0a0a0b;--green:#03904a}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}.mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.16em;font-size:11px}
+.wrap{max-width:1280px;margin:auto;padding:0 clamp(20px,5vw,64px)}
+/* HERO black only */
+.hero{background:var(--black);color:#ece9e2;min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,64px);border-bottom:1px solid #262626;z-index:5}
+.wordmark{font-family:"Saira Condensed";font-size:22px;letter-spacing:.34em;font-weight:600}
+nav .links{display:flex;gap:28px;color:#a9a9a2}nav a:hover{color:#fff}
+.hero-copy{padding:clamp(28px,5vh,56px) clamp(20px,5vw,64px) 0;z-index:4;pointer-events:none;max-width:640px;position:relative}
+.eyebrow{color:#9a9a93}.eyebrow b{color:var(--rosso);font-weight:500}
+h1{font-family:"Saira Condensed";font-weight:500;text-transform:uppercase;font-size:clamp(48px,6.2vw,88px);line-height:.96;letter-spacing:.01em;margin:14px 0 16px}
+.hero-copy p{color:#b9b7b0;max-width:520px;font-size:20px}
+#stage{position:absolute;inset:0;cursor:grab;touch-action:pan-y}
+#stage:active{cursor:grabbing}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4%;display:none}
+.drag-hint{position:absolute;right:clamp(20px,5vw,64px);bottom:18px;color:#8b8d92;z-index:4}
+.loading{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);color:#8b8d92;z-index:3}
+.hero-stats{margin-top:auto;position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #262626;z-index:4;background:var(--black)}
+.hero-stats div{padding:18px clamp(20px,3vw,40px);border-right:1px solid #262626}.hero-stats div:last-child{border:0}
+.hero-stats strong{font-family:"Saira Condensed";font-size:34px;font-weight:500;display:block;line-height:1}
+.hero-stats span{color:#8b8d92}.red{color:var(--rosso)!important}
+/* LIGHT sections */
+section.light{padding:clamp(72px,10vw,120px) 0}
+section.alt{background:var(--paper2)}
+.kicker{color:var(--muted);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:44px}
+h2{font-family:"Saira Condensed";font-weight:500;text-transform:uppercase;font-size:clamp(44px,5.5vw,76px);line-height:1;margin-bottom:20px}
+.lead{font-size:22px;color:#3d3d3a;max-width:640px}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--ink)}
+.numbers div{padding:28px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}.numbers div:last-child{border:0}
+.numbers strong{font-family:"Saira Condensed";font-size:clamp(48px,6vw,84px);font-weight:500;line-height:1;display:block}
+.numbers p{color:var(--muted);font-size:16px;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:52px}
+.step{border-top:2px solid var(--ink);padding-top:20px}.step i{font-family:"Saira Condensed";font-style:normal;font-size:20px;color:var(--rosso)}
+.step h3{font-family:"Saira Condensed";text-transform:uppercase;font-weight:500;font-size:32px;margin:8px 0}
+.step p{color:#4a4a46;font-size:17px}
+/* gate */
+.gate{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,88px);align-items:center}
+.panel{background:#fff;border:1px solid var(--line);padding:clamp(24px,4vw,44px)}
+.panel .big{font-family:"Saira Condensed";font-size:72px;line-height:1;font-weight:500}
+input[type=range]{width:100%;accent-color:var(--rosso);height:36px;cursor:pointer}
+.scale{display:flex;justify-content:space-between;color:var(--muted)}
+.verdict{margin-top:20px;padding:16px;border:1px solid var(--line);font-family:"JetBrains Mono";font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.verdict.veto{color:var(--rosso);border-color:var(--rosso)}.verdict.pass{color:var(--green);border-color:var(--green)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.chips button{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.1em;background:none;border:1px solid var(--ink);padding:8px 12px;cursor:pointer}
+.chips button:hover{background:var(--ink);color:var(--paper)}
+/* scorecard */
+table{width:100%;border-collapse:collapse;margin-top:44px;font-size:17px}
+td,th{padding:20px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:400}
+td:first-child{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.12em;white-space:nowrap}
+.tag{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.12em;border:1px solid var(--ink);padding:4px 8px;white-space:nowrap}
+.tag.red{border-color:var(--rosso);color:var(--rosso)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
+.split ul{list-style:none;padding:0}.split li{padding:18px 0;border-bottom:1px solid var(--line);font-size:20px}
+.split li span{display:block;color:var(--muted);font-size:16px}
+footer{background:var(--black);color:#ece9e2;padding:72px 0 36px}
+.foot-word{font-family:"Saira Condensed";font-size:clamp(64px,13vw,190px);line-height:.9;letter-spacing:.08em;text-align:center;font-weight:600}
+.foot-tag{text-align:center;color:#a9a9a2;font-size:20px;margin:14px 0 52px}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid #262626;padding-top:24px;color:#8b8d92;font-size:15px}
+.foot-grid a{color:#ece9e2}
+@media(max-width:760px){nav .links{display:none}.hero-stats{grid-template-columns:1fr 1fr}.hero-stats div{border-bottom:1px solid #262626}
+.numbers,.steps,.gate,.split{grid-template-columns:1fr}.numbers div{border-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}
+h1{font-size:54px}td:nth-child(3){display:none}}
+</style></head><body>
+
+<header class="hero" id="top">
+<nav><a class="wordmark" href="#top">SOLVETO</a>
+<div class="links mono"><a href="#lie">The Lie</a><a href="#gate">Gate</a><a href="#scorecard">Scorecard</a><a href="https://github.com/KARTIKEYSINGH009/solveto">GitHub</a></div></nav>
+<div class="hero-copy"><div class="eyebrow mono"><b>■</b>&nbsp; Trust boundary · Lie detector for AI car design</div>
+<h1>AI cannot lie<br>past the fence.</h1>
+<p>Solver plus veto. Designs inside the boundary pass. Designs outside are vetoed and sent to a real solver. Nothing ships without solver sign-off.</p></div>
+<div id="stage" aria-label="Interactive Solveto car. Drag to rotate.">
+<img id="poster" src="assets/car-poster.svg" alt="Solveto matte black race car, side profile">
+<div class="loading mono" id="loading">Loading car…</div>
+<div class="drag-hint mono">Drag to rotate ⟲</div></div>
+<div class="hero-stats">
+<div><strong class="red">0.2150</strong><span class="mono">Claimed by AI</span></div>
+<div><strong>0.2370</strong><span class="mono">Best true · 484 CFD runs</span></div>
+<div><strong>100%</strong><span class="mono">Catch · simulation</span></div>
+<div><strong>0</strong><span class="mono">Real CFD runs yet</span></div>
+</div></header>
+
+<section class="light" id="lie"><div class="wrap">
+<div class="kicker mono"><span>01 · The measured lie</span><span>484 real CFD runs</span></div>
+<h2>0.2150 was a lie.</h2>
+<p class="lead">An AI optimiser claimed a drag coefficient better than every real CFD run in the dataset. Reality disagreed. Solveto exists so that claim can never ship.</p>
+<div class="numbers">
+<div><strong class="red">0.2150</strong><p class="mono">Claimed</p><p>AI optimiser prediction. Below physics.</p></div>
+<div><strong>0.2370</strong><p class="mono">Best true</p><p>Best drag in 484 real CFD runs.</p></div>
+<div><strong>0.2698</strong><p class="mono">Reality proxy</p><p>Estimated true drag of the claimed design.</p></div>
+</div></div></section>
+
+<section class="light alt" id="how"><div class="wrap">
+<div class="kicker mono"><span>02 · How it works</span><span>Inside pass · Outside veto</span></div>
+<h2>Inside pass.<br>Outside veto.</h2>
+<div class="steps">
+<div class="step"><i>01</i><h3>Claim</h3><p>The optimiser proposes a design and a drag number.</p></div>
+<div class="step"><i>02</i><h3>Boundary</h3><p>Solveto checks the claim against a trust boundary calibrated on 484 real CFD runs.</p></div>
+<div class="step"><i>03</i><h3>Veto</h3><p>Outside the fence, the design is vetoed and routed to a real solver. No sign-off, no ship.</p></div>
+</div></div></section>
+
+<section class="light" id="gate"><div class="wrap gate">
+<div><div class="kicker mono"><span>03 · Live gate</span></div>
+<h2>Try to cheat physics.</h2>
+<p class="lead">Slide the claimed drag below the fence. The gate does not negotiate. Illustrative demo, simulation labelled.</p></div>
+<div class="panel"><div class="mono" style="color:var(--muted)">Claimed Cd</div>
+<div class="big" id="cdVal">0.2150</div>
+<input type="range" id="cd" min="0.1900" max="0.2900" step="0.0001" value="0.2150" aria-label="Claimed drag coefficient">
+<div class="scale mono"><span>0.1900</span><span>0.2370 fence</span><span>0.2698 reality</span><span>0.2900</span></div>
+<div class="verdict veto" id="verdict">■ Vetoed · Below the 0.2370 fence</div>
+<div class="chips">
+<button data-cd="0.2150">0.2150 Lie</button><button data-cd="0.2370">0.2370 Edge</button>
+<button data-cd="0.2485">0.2485 Pass</button><button data-cd="0.2698">0.2698 Reality</button></div>
+</div></div></section>
+
+<section class="light alt" id="scorecard"><div class="wrap">
+<div class="kicker mono"><span>04 · Scorecard</span><span>Simulation labelled</span></div>
+<h2>Seven weeks.<br>No hiding.</h2>
+<table><tr><th>Week</th><th>Result</th><th>Detail</th><th></th></tr>
+<tr><td>WEEK 01</td><td>Lie exposed</td><td>Claimed 0.2150 vs 0.2370 best true, 0.2698 reality proxy</td><td><span class="tag red">VETO</span></td></tr>
+<tr><td>WEEK 04</td><td>Coverage 23.7% → 89.6%</td><td>Active-label simulation, 93.8% peak at 20 labels</td><td><span class="tag">SIMULATION</span></td></tr>
+<tr><td>WEEK 06</td><td>100% catch</td><td>80 solver calls, 1 delivered</td><td><span class="tag">SIMULATION</span></td></tr>
+<tr><td>WEEK 07</td><td>10 of 20 delivered</td><td>Queue ordering halved the waste</td><td><span class="tag">SIMULATION</span></td></tr></table>
+</div></section>
+
+<section class="light" id="limits"><div class="wrap split">
+<div><div class="kicker mono"><span>05 · Honest limits</span></div>
+<h2>Safety works.<br>Speed does not.</h2>
+<ul><li>Better car not found yet.<span>No arm beat the 0.2370 train best.</span></li>
+<li>Real CFD runs: 0.<span>Every result so far is simulation, labelled.</span></li>
+<li>80 calls, 1 delivered.<span>Safety is solved. Efficiency is not.</span></li></ul></div>
+<div><div class="kicker mono"><span>06 · Roadmap</span></div>
+<h2>Next, real solver.</h2>
+<ul><li>Stage A · Mesh test<span>One car, three meshes. Measure convergence first.</span></li>
+<li>Stage B · Solver verification<span>Boundary candidates routed to real CFD.</span></li>
+<li>Then, speed.<span>Only after the solver signs off.</span></li></ul></div>
+</div></section>
+
+<footer><div class="wrap">
+<div class="foot-word">SOLVETO</div>
+<p class="foot-tag">Nothing ships without solver sign-off.</p>
+<div class="foot-grid">
+<span><a href="https://github.com/KARTIKEYSINGH009/solveto">GitHub repository</a></span>
+<span>Built by Kartikey Singh · Automotive AI</span>
+<span>Dataset: DrivAerML, CC BY-SA 4.0</span>
+<span>Car model by Dave Love, Sketchfab, CC BY 4.0 · Livery modified</span>
+</div></div></footer>
+
+<script>
+// Gate demo
+const cd=document.getElementById('cd'),val=document.getElementById('cdVal'),ver=document.getElementById('verdict');
+function gate(){const v=parseFloat(cd.value);val.textContent=v.toFixed(4);
+ if(v<0.2370){ver.className='verdict veto';ver.textContent='■ Vetoed · Below the 0.2370 fence';val.style.color='var(--rosso)'}
+ else if(v<=0.2698){ver.className='verdict pass';ver.textContent='■ Pass · Inside fence, queued for solver sign-off';val.style.color='var(--ink)'}
+ else{ver.className='verdict veto';ver.textContent='■ Vetoed · Outside calibrated envelope';val.style.color='var(--rosso)'}}
+cd.addEventListener('input',gate);
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{cd.value=b.dataset.cd;gate()});gate();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+const stage=document.getElementById('stage'),loading=document.getElementById('loading'),poster=document.getElementById('poster');
+try{
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ stage.prepend(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pmrem=new THREE.PMREMGenerator(renderer);
+ scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=1.0;
+ const key=new THREE.DirectionalLight(0xffffff,3.4);key.position.set(5,9,4);key.castShadow=true;
+ key.shadow.mapSize.set(2048,2048);scene.add(key);
+ const rim=new THREE.DirectionalLight(0xffffff,1.6);rim.position.set(-6,4,-6);scene.add(rim);
+ scene.add(new THREE.AmbientLight(0xffffff,0.4));
+ const camera=new THREE.PerspectiveCamera(34,2,0.1,10000);
+ const pivot=new THREE.Group();scene.add(pivot);
+ let yaw=0.7,pitch=0.32,dist=10,dragging=false,px=0,py=0,interacted=false;
+ function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ new ResizeObserver(size).observe(stage);size();
+ stage.addEventListener('pointerdown',e=>{dragging=true;interacted=true;px=e.clientX;py=e.clientY;stage.setPointerCapture(e.pointerId)});
+ stage.addEventListener('pointermove',e=>{if(!dragging)return;yaw+=(e.clientX-px)*0.008;pitch=Math.max(0.05,Math.min(1.1,pitch+(e.clientY-py)*0.005));px=e.clientX;py=e.clientY});
+ ['pointerup','pointercancel'].forEach(ev=>stage.addEventListener(ev,()=>dragging=false));
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+ fetch('assets/solveto-car.glb.b64').then(r=>{if(!r.ok)throw new Error('car '+r.status);return r.text()}).then(t=>{
+  const bin=atob(t.trim()),buf=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+  loader.parse(buf.buffer,'',g=>{
+  const box=new THREE.Box3().setFromObject(g.scene),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
+  g.scene.position.sub(c);g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
+  pivot.add(g.scene);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:0.35}));
+  ground.rotation.x=-Math.PI/2;ground.position.y=-s.y/2-0.01;ground.receiveShadow=true;pivot.add(ground);
+  dist=Math.max(s.x,s.y,s.z)*1.48;pivot.position.x=innerWidth>760?Math.max(s.x,s.z)*0.13:0;pivot.position.y=-Math.max(s.x,s.z)*0.06;loading.style.display='none';window.__carLoaded=true;
+ },e=>{throw e});
+ }).catch(e=>{console.error(e);loading.style.display='none';poster.style.display='block';window.__carError=String(e)});
+ (function loop(){requestAnimationFrame(loop);
+  if(!interacted)yaw+=0.0035;
+  camera.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);
+  camera.lookAt(0,0,0);renderer.render(scene,camera)})();
+}catch(e){loading.style.display='none';poster.style.display='block';window.__carError=String(e)}
+</script>
+</body></html>
