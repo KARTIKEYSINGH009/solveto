@@ -15,11 +15,11 @@ a{color:inherit;text-decoration:none}.mono{font-family:"JetBrains Mono",monospac
 nav{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,64px);border-bottom:1px solid #262626;z-index:5}
 .wordmark{font-family:"Saira Condensed";font-size:22px;letter-spacing:.34em;font-weight:600}
 nav .links{display:flex;gap:28px;color:#a9a9a2}nav a:hover{color:#fff}
-.hero-copy{padding:clamp(28px,5vh,56px) 0 0 clamp(20px,5vw,64px);z-index:4;pointer-events:none;max-width:min(600px,42vw);position:relative;will-change:transform,opacity}
+.hero-copy{padding:clamp(28px,5vh,56px) 0 0 clamp(20px,5vw,64px);z-index:4;pointer-events:none;max-width:min(600px,40vw);position:relative;will-change:transform,opacity}
 .eyebrow{color:#9a9a93}.eyebrow b{color:var(--rosso);font-weight:500}
 h1{font-family:"Saira Condensed";font-weight:500;text-transform:uppercase;font-size:clamp(48px,5.4vw,84px);line-height:.96;letter-spacing:.01em;margin:14px 0 16px}
 .hero-copy p{color:#b9b7b0;max-width:520px;font-size:20px}
-#stage{position:absolute;left:43%;right:0;top:70px;bottom:96px;cursor:grab;touch-action:pan-y;will-change:transform}
+#stage{position:absolute;left:41.5%;right:0;top:64px;bottom:88px;cursor:grab;touch-action:pan-y;will-change:transform}
 #stage:active{cursor:grabbing}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4%;display:none}
 .drag-hint{position:absolute;right:clamp(20px,5vw,64px);bottom:18px;color:#8b8d92;z-index:4}
@@ -78,12 +78,35 @@ footer{background:var(--black);color:#ece9e2;padding:72px 0 36px}
 .kicker{position:relative}.kicker::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
 .kicker.in::after{transform:scaleX(1)}
 .step{transition:border-color .6s}.step.in{border-top-color:var(--rosso)}
+
+/* opening animation: CSS timeline, hides itself even if JS fails */
+#intro{position:fixed;inset:0;background:var(--black);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#ece9e2;animation:introOut .55s cubic-bezier(.76,0,.24,1) 1.28s forwards}
+@keyframes introOut{to{transform:translateY(-101%);visibility:hidden}}
+#intro .i-word{font-family:"Saira Condensed";font-size:clamp(44px,8vw,96px);letter-spacing:.34em;font-weight:600;text-indent:.34em;animation:iUp .7s cubic-bezier(.22,1,.36,1) both}
+#intro .i-claim{color:#9a9a93;animation:iUp .7s .15s cubic-bezier(.22,1,.36,1) both}
+#intro .i-claim b{color:#ece9e2;font-weight:500}
+#intro .i-veto{display:flex;align-items:center;gap:14px;font-family:"Saira Condensed";font-size:clamp(30px,5vw,54px);letter-spacing:.3em;text-indent:.1em;color:var(--rosso);opacity:0;animation:iSlam .38s cubic-bezier(.16,1.4,.3,1) .78s both}
+#intro .i-sq{width:.62em;height:.62em;background:var(--rosso);flex:none}
+@keyframes iSlam{0%{opacity:0;transform:scale(2.6) rotate(-4deg)}55%{opacity:1;transform:scale(.94)}75%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes iUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#intro .i-fence{position:absolute;left:0;right:0;top:50%;height:1px;display:flex}
+#intro .i-fence i{flex:1;background:#3a3a3a;transform-origin:left;animation:iFence .5s cubic-bezier(.76,0,.24,1) 1.08s both}
+#intro .i-fence i:last-child{transform-origin:right}
+@keyframes iFence{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.hero-copy>*{animation:iUp .85s cubic-bezier(.22,1,.36,1) backwards}
+.hero-copy .eyebrow{animation-delay:1.18s}.hero-copy h1{animation-delay:1.28s}.hero-copy p{animation-delay:1.42s}
+nav,.hero-stats{animation:iFade .8s 1.35s backwards}
+@keyframes iFade{from{opacity:0}to{opacity:1}}
+#stage{animation:iCar .9s cubic-bezier(.22,1,.36,1) 1.12s backwards}
+@keyframes iCar{from{opacity:0;transform:translateX(12%)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}.hero-copy>*,nav,.hero-stats,#stage{animation:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-reveal]{opacity:1;transform:none;transition:none}.numbers div::after,.kicker::after{transform:scaleX(1);transition:none}}
 @media(max-width:760px){[data-reveal="right"],[data-reveal="left"]{transform:translateY(30px)}nav .links{display:none}.hero-stats{grid-template-columns:1fr 1fr}.hero-stats div{border-bottom:1px solid #262626}
 .numbers,.steps,.gate,.split{grid-template-columns:1fr}.numbers div{border-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}
-h1{font-size:54px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding-right:20px}#stage{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:340px;flex:none;margin-top:8px}.hero{min-height:100svh}}
+h1{font-size:54px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding-right:20px}#stage{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:430px;flex:none;margin-top:8px}.hero{min-height:100svh}}
 </style></head><body>
 
+<div id="intro" aria-hidden="true"><div class="i-fence"><i></i><i></i></div><div class="i-word">SOLVETO</div><div class="i-claim mono"><b id="iCount">0.2150</b> claimed by AI</div><div class="i-veto"><span class="i-sq"></span>VETO</div></div>
 <header class="hero" id="top">
 <nav><a class="wordmark" href="#top">SOLVETO</a>
 <div class="links mono"><a href="#lie">The Lie</a><a href="#gate">Gate</a><a href="#scorecard">Scorecard</a><a href="https://github.com/KARTIKEYSINGH009/solveto">GitHub</a></div></nav>
@@ -167,6 +190,10 @@ h1{font-size:54px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding
 <span>Car model by Dave Love, Sketchfab, CC BY 4.0 · Livery modified</span>
 </div></div></footer>
 
+<script>(function(){var el=document.getElementById('iCount'),box=document.getElementById('intro');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){box&&box.remove();return}
+var t0=performance.now();(function tick(t){var k=Math.min(1,(t-t0)/720);el.textContent=(0.2150*(1-Math.pow(1-k,3))).toFixed(4);if(k<1)requestAnimationFrame(tick)})(t0);
+setTimeout(function(){box&&box.remove()},2100)})();</script>
 <script>
 // Gate demo
 const cd=document.getElementById('cd'),val=document.getElementById('cdVal'),ver=document.getElementById('verdict');
@@ -225,7 +252,8 @@ try{
  const camera=new THREE.PerspectiveCamera(34,2,0.1,10000);
  const pivot=new THREE.Group();scene.add(pivot);
  let yaw=0.7,pitch=0.32,dist=10,dragging=false,px=0,py=0,interacted=false;
- function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+ function fitDist(){if(!window.__carSize)return;const a=stage.clientWidth/Math.max(1,stage.clientHeight);dist=window.__carSize*Math.max(1.34,1.60/a)}
+ function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();fitDist()}
  new ResizeObserver(size).observe(stage);size();
  stage.addEventListener('pointerdown',e=>{dragging=true;interacted=true;px=e.clientX;py=e.clientY;stage.setPointerCapture(e.pointerId)});
  stage.addEventListener('pointermove',e=>{if(!dragging)return;yaw+=(e.clientX-px)*0.008;pitch=Math.max(0.05,Math.min(1.1,pitch+(e.clientY-py)*0.005));px=e.clientX;py=e.clientY});
@@ -240,11 +268,11 @@ try{
   pivot.add(g.scene);
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:0.35}));
   ground.rotation.x=-Math.PI/2;ground.position.y=-s.y/2-0.01;ground.receiveShadow=true;pivot.add(ground);
-  window.__carSize=Math.max(s.x,s.y,s.z);dist=window.__carSize*1.92;pivot.position.set(0,0,0);loading.style.display='none';window.__carLoaded=true;
- },e=>{throw e});
+  window.__carSize=Math.max(s.x,s.y,s.z);fitDist();pivot.position.set(0,0,0);loading.style.display='none';window.__carLoaded=true;
+  },e=>{throw e});
  }).catch(e=>{console.error(e);loading.style.display='none';poster.style.display='block';window.__carError=String(e)});
  (function loop(){requestAnimationFrame(loop);
-  if(!interacted)yaw+=0.0035; const hs=window.__heroScroll||0; pivot.rotation.y=hs*0.9; pivot.position.y=-hs*(window.__carSize||5)*0.05;
+  if(!interacted)yaw+=0.0035; const hs=window.__heroScroll||0; var ik=Math.max(0,Math.min(1,(performance.now()-1050)/750)),ie=1-Math.pow(1-ik,3);pivot.rotation.y=hs*0.9+(1-ie)*-0.55;pivot.position.x=(1-ie)*(window.__carSize||5)*0.22;pivot.position.y=-hs*(window.__carSize||5)*0.05;
   camera.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);
   camera.lookAt(0,0,0);renderer.render(scene,camera)})();
 }catch(e){loading.style.display='none';poster.style.display='block';window.__carError=String(e)}
