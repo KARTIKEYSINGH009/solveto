@@ -1,294 +1,445 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SOLVETO — AI Cannot Lie Past the Fence</title>
-<meta name="description" content="Solveto: solver plus veto. A lie detector for AI car design. Nothing ships without solver sign-off.">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solveto — The Black Box</title>
+<meta name="description" content="Solveto is a lie detector for AI car design. Nothing ships without solver sign-off.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&display=swap" rel="stylesheet">
-<script>try{if(sessionStorage.getItem("solvetoSeen"))document.documentElement.className+=" repeat";sessionStorage.setItem("solvetoSeen","1")}catch(e){}</script><style>
-:root{--paper:#f4f2ec;--paper2:#ece9e1;--ink:#111113;--muted:#6b6b66;--line:#d8d4c9;--rosso:#da291c;--black:#0a0a0b;--green:#03904a}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-family:"Titillium Web",Arial,sans-serif;font-style:normal;font-weight:400;font-size:19px;line-height:1.55;overflow-x:clip}
-a{color:inherit;text-decoration:none}i{font-style:normal}.mono{font-family:"Titillium Web",Arial,sans-serif;font-style:normal;font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:11px}
-.wrap{max-width:1280px;margin:auto;padding:0 clamp(20px,5vw,64px)}
-/* HERO black only */
-.hero{background:var(--black);color:#ece9e2;min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden}
-nav{display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,64px);border-bottom:1px solid #262626;z-index:5}
-.wordmark{font-family:"Titillium Web";font-style:normal;font-size:22px;letter-spacing:.34em;font-weight:700}
-nav .links{display:flex;gap:28px;color:#a9a9a2}nav a:hover{color:#fff}
-.hero-copy{padding:clamp(28px,5vh,56px) 0 0 clamp(20px,5vw,64px);z-index:4;pointer-events:none;max-width:min(600px,40vw);position:relative;will-change:transform,opacity}
-.eyebrow{color:#9a9a93}.eyebrow b{color:var(--rosso);font-weight:500}
-h1{font-family:"Titillium Web";font-style:normal;font-weight:900;text-transform:uppercase;font-size:clamp(48px,5.4vw,84px);line-height:.96;letter-spacing:.01em;margin:14px 0 16px}
-.hero-copy p{color:#b9b7b0;max-width:520px;font-size:20px}
-#stage{position:absolute;left:41.5%;right:0;top:64px;bottom:88px;cursor:grab;touch-action:pan-y;will-change:transform}
-#stage:active{cursor:grabbing}#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4%;display:none}
-.drag-hint{position:absolute;right:clamp(20px,5vw,64px);bottom:18px;color:#8b8d92;z-index:4}
-.loading{position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);color:#8b8d92;z-index:3}
-.hero-stats{margin-top:auto;position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #262626;z-index:4;background:var(--black)}
-.hero-stats div{padding:18px clamp(20px,3vw,40px);border-right:1px solid #262626}.hero-stats div:last-child{border:0}
-.hero-stats strong{font-family:"Titillium Web";font-style:normal;font-size:34px;font-weight:700;display:block;line-height:1}
-.hero-stats span{color:#8b8d92}.red{color:var(--rosso)!important}
-/* LIGHT sections */
-section.light{padding:clamp(72px,10vw,120px) 0}
-section.alt{background:var(--paper2)}
-.kicker{color:var(--muted);display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:44px}
-h2{font-family:"Titillium Web";font-style:normal;font-weight:900;text-transform:uppercase;font-size:clamp(44px,5.5vw,76px);line-height:1;margin-bottom:20px}
-.lead{font-size:22px;color:#3d3d3a;max-width:640px}
-.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;border-top:1px solid var(--ink)}
-.numbers div{padding:28px 24px 8px 0;border-right:1px solid var(--line);margin-right:24px}.numbers div:last-child{border:0}
-.numbers strong{font-family:"Titillium Web";font-style:normal;font-size:clamp(48px,6vw,84px);font-weight:900;line-height:1;display:block}
-.numbers p{color:var(--muted);font-size:16px;margin-top:8px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:52px}
-.step{border-top:2px solid var(--ink);padding-top:20px}.step i{font-family:"Titillium Web";font-style:normal;font-size:20px;color:var(--rosso)}
-.step h3{font-family:"Titillium Web";font-style:normal;text-transform:uppercase;font-weight:700;font-size:32px;margin:8px 0}
-.step p{color:#4a4a46;font-size:17px}
-/* gate */
-.gate{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,88px);align-items:center}
-.panel{background:#fff;border:1px solid var(--line);padding:clamp(24px,4vw,44px)}
-.panel .big{font-family:"Titillium Web";font-style:normal;font-size:72px;line-height:1;font-weight:900}
-input[type=range]{width:100%;accent-color:var(--rosso);height:36px;cursor:pointer}
-.scale{display:flex;justify-content:space-between;color:var(--muted)}
-.verdict{margin-top:20px;padding:16px;border:1px solid var(--line);font-family:"Titillium Web";font-style:normal;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.verdict.veto{color:var(--rosso);border-color:var(--rosso)}.verdict.pass{color:var(--green);border-color:var(--green)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chips button{font-family:"Titillium Web";font-style:normal;font-weight:600;font-size:11px;letter-spacing:.1em;background:none;border:1px solid var(--ink);padding:8px 12px;cursor:pointer}
-.chips button:hover{background:var(--ink);color:var(--paper)}
-/* scorecard */
-table{width:100%;border-collapse:collapse;margin-top:44px;font-size:17px}
-td,th{padding:20px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{font-family:"Titillium Web";font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:400}
-td:first-child{font-family:"Titillium Web";font-style:normal;font-weight:600;font-size:12px;letter-spacing:.12em;white-space:nowrap}
-.tag{font-family:"Titillium Web";font-style:normal;font-weight:600;font-size:11px;letter-spacing:.12em;border:1px solid var(--ink);padding:4px 8px;white-space:nowrap}
-.tag.red{border-color:var(--rosso);color:var(--rosso)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px)}
-.split ul{list-style:none;padding:0}.split li{padding:18px 0;border-bottom:1px solid var(--line);font-size:20px}
-.split li span{display:block;color:var(--muted);font-size:16px}
-footer{background:var(--black);color:#ece9e2;padding:72px 0 36px}
-.foot-word{font-family:"Titillium Web";font-style:normal;font-size:clamp(64px,13vw,190px);line-height:.9;letter-spacing:.08em;text-align:center;font-weight:900}
-.foot-tag{text-align:center;color:#a9a9a2;font-size:20px;margin:14px 0 52px}
-.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid #262626;padding-top:24px;color:#8b8d92;font-size:15px}
-.foot-grid a{color:#ece9e2}
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--panel:#111113;--line:#262628;--ink:#f2f0eb;--mut:#9a978f;--red:#e63b2e;--paper:#f5f3ee;--dark:#141416}
+*{box-sizing:border-box;margin:0;font-style:normal}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:"Titillium Web",Arial,sans-serif;overflow-x:clip}
+::selection{background:var(--red);color:#fff}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+a{color:inherit}
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--red);width:0;z-index:60}
+#intro{position:fixed;inset:0;background:#050506;z-index:80;display:grid;place-items:center;animation:introOut .5s ease 1.55s forwards;pointer-events:none}
+#intro .word{font-size:clamp(44px,9vw,118px);font-weight:900;letter-spacing:.02em;overflow:hidden}
+#intro .word span{display:inline-block;transform:translateY(110%);animation:rise .7s cubic-bezier(.22,1,.36,1) forwards}
+#intro .word span:nth-child(4),#intro .word span:nth-child(5),#intro .word span:nth-child(6),#intro .word span:nth-child(7){color:var(--red)}
+#intro small{position:absolute;bottom:12vh;color:var(--mut);font-size:11px}
+@keyframes rise{to{transform:none}}@keyframes introOut{to{opacity:0;visibility:hidden}}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 36px;color:#fff;background:rgba(10,10,11,.72);backdrop-filter:blur(10px)}
+nav .brand{font-weight:900;letter-spacing:.08em}nav .brand i{color:var(--red);font-style:normal}
+nav .links{display:flex;gap:28px;font-size:11px}nav .links a{text-decoration:none;color:#ddd}nav .links a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.hero{min-height:100svh;position:relative;padding:118px 36px 0;display:grid;grid-template-columns:minmax(320px,4.6fr) 7.4fr;gap:24px}
+.kicker{font-size:11px;color:var(--mut)}.kicker b{color:var(--red)}
+h1{font-size:clamp(48px,5.2vw,86px);line-height:.94;font-weight:900;text-transform:uppercase;margin-top:22px}
+h1 .thin{color:#6f6d68}h1 .red{color:var(--red)}
+.lede{margin-top:26px;font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:#c9c6bf;max-width:520px}
+.lede b{color:#fff}
+.heroStats{display:flex;gap:34px;margin-top:42px;border-top:1px solid var(--line);padding-top:18px;max-width:560px}
+.heroStats div b{display:block;font-size:30px;font-variant-numeric:tabular-nums}.heroStats div span{font-size:10px;color:var(--mut)}
+.scrollHint{margin-top:46px;font-size:10px;color:var(--mut)}
+/* black box */
+.box{position:relative;border-left:1px solid var(--line);padding-left:28px;min-height:calc(100svh - 118px)}
+.boxTop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.claimLabel{font-size:11px;color:var(--mut)}
+.num{font-size:clamp(76px,9vw,148px);font-weight:900;line-height:.92;font-variant-numeric:tabular-nums}
+.verdict{font-size:clamp(20px,2.2vw,32px);font-weight:700;letter-spacing:.05em;margin-top:8px}
+body[data-state=veto] .verdict{color:var(--red)}
+.sub{color:var(--mut);font-size:14px;margin-top:3px;max-width:430px}
+.log{width:230px;flex:none;border:1px solid var(--line);padding:16px;font-size:10px;max-height:300px;overflow:auto;background:rgba(255,255,255,.015)}
+.log h3{font-size:10px;color:var(--mut);margin-bottom:12px;font-weight:600}
+.log .row{padding:6px 0;border-bottom:1px solid #1c1c1e;color:#bdbab2;white-space:nowrap}
+.log .row.v{color:var(--red)}
+.stage{position:relative;height:38vh;min-height:270px;margin-top:8px}
+.ground{position:absolute;left:0;right:0;bottom:9%;height:1px;background:#3a3a3d}
+.ground:before{content:"";position:absolute;left:6%;right:6%;top:1px;height:44px;background:radial-gradient(ellipse at center,rgba(255,255,255,.10),transparent 68%)}
+.car{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(920px,98%);transition:opacity .24s}
+body[data-state=veto] .car{opacity:.52}body[data-state=held] .car{opacity:.74}
+.bar{position:absolute;right:3%;top:2%;width:10px;height:88%;background:var(--red);transform-origin:top;transition:transform .24s cubic-bezier(.22,1,.36,1),background .24s}
+body[data-state=veto] .bar{transform:scaleY(1)}body[data-state=held] .bar{transform:scaleY(.46)}body[data-state=cleared] .bar{transform:scaleY(.07);background:#555}
+.barTag{position:absolute;right:calc(3% + 18px);top:4%;font-size:10px;color:var(--red);writing-mode:vertical-rl}
+.railwrap{padding:6px 2px 0}
+.rail{position:relative;height:52px;cursor:ew-resize;touch-action:none;outline:none}
+.rail:focus-visible{outline:1px solid #777;outline-offset:4px}
+.line{position:absolute;left:0;right:0;top:22px;height:1px;background:#45454a}
+.zone{position:absolute;top:21px;height:3px}.zone.v{left:0;width:25%;background:var(--red)}.zone.h{left:25%;width:36.67%;background:#6b6862}.zone.c{left:61.67%;right:0;background:#d8d5cd}
+.mark{position:absolute;top:10px;width:1px;height:26px;background:#fff}.mark span{position:absolute;top:32px;left:-28px;font-size:10px;color:#aaa;white-space:nowrap}
+.mark.veto{background:var(--red)}
+.handle{position:absolute;top:8px;width:2px;height:30px;background:#fff;transform:translateX(-1px);box-shadow:0 0 0 5px rgba(255,255,255,.06)}
+.presets{display:flex;gap:8px;align-items:center;font-size:11px;color:#888;padding-bottom:26px;flex-wrap:wrap}
+.presets button{background:none;border:1px solid #333;color:#ddd;font:inherit;padding:7px 12px;cursor:pointer}
+.presets button:hover{border-color:#888;color:#fff}
+.presets .note{margin-left:auto;color:#666;text-transform:none;letter-spacing:0;font-family:"Titillium Web",sans-serif;font-size:13px}
+/* chapters */
+.chapter{padding:130px 36px;position:relative;overflow:hidden}
+.chapter .idx{font-size:11px;color:var(--mut);margin-bottom:26px}.chapter .idx b{color:var(--red)}
+h2{font-size:clamp(42px,5.4vw,84px);line-height:.98;font-weight:900;text-transform:uppercase;max-width:980px}
+.chapter p.big{font-size:clamp(19px,2vw,27px);line-height:1.5;max-width:760px;margin-top:28px;color:#cfccc4}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none}
+/* evidence dossier */
+.dossier{background:var(--paper);color:var(--dark)}
+.dossier .idx{color:#77736a}.dossier p.big{color:#3d3b36}
+.ruler{margin:76px 0 10px;position:relative;height:150px;border-top:1px solid #c9c5ba}
+.ruler .tick{position:absolute;top:0;width:1px;height:54px;background:#141416}
+.ruler .tick span{position:absolute;top:64px;left:-4px;white-space:nowrap}
+.ruler .tick b{display:block;font-size:clamp(26px,3.4vw,48px);font-variant-numeric:tabular-nums}
+.ruler .tick small{font-size:10px;color:#77736a}
+.ruler .tick.red{background:var(--red);height:78px}.ruler .tick.red b{color:var(--red)}
+.ruler .gap{position:absolute;top:24px;height:1px;background:#141416}
+.ruler .gap span{position:absolute;top:-26px;left:50%;transform:translateX(-50%);font-size:10px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-top:64px;font-size:16px}
+th{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;text-align:left;color:#77736a;padding:14px 12px;border-bottom:1px solid #141416}
+td{padding:17px 12px;border-bottom:1px solid #d8d4c9;vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.pass{font-weight:700}.fail{color:var(--red);font-weight:700}
+.custody{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:80px;border-top:1px solid #141416}
+.custody div{padding:28px 28px 8px 0;border-right:1px solid #d8d4c9;margin-right:28px}
+.custody div:last-child{border-right:0}
+.custody b{font-size:13px}.custody p{color:#55524b;line-height:1.55;margin-top:12px}
+.custody .no{font-size:44px;font-weight:900;color:#d8d4c9}
+/* refusal ledger */
+.ledgerRows{margin-top:70px;border-top:1px solid var(--line)}
+.ledgerRows .row{display:grid;grid-template-columns:90px 1fr 1.2fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ledgerRows .no{color:var(--red);font-size:12px}
+.ledgerRows h3{font-size:clamp(24px,2.6vw,38px);text-transform:uppercase;line-height:1.05}
+.ledgerRows p{color:var(--mut);line-height:1.6;max-width:560px}
+/* limits */
+.limits{background:#101012}
+.limitGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;margin-top:70px}
+.limitGrid img{width:100%;display:block;filter:saturate(.85)}
+.caption{font-size:10px;color:#666;margin-top:12px}
+.facts{border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.facts b{font-size:30px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.facts span{color:var(--mut);line-height:1.5;text-align:right;max-width:330px}
+.facts .red{color:var(--red)}
+.next{margin-top:80px;display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.next p{color:#c9c6bf;line-height:1.65;font-size:18px}
+.next .mono{font-size:11px;color:var(--mut);margin-bottom:16px}
+/* footer */
+footer{padding:110px 36px 34px;border-top:1px solid var(--line);overflow:hidden}
+footer .sign{font-size:clamp(30px,4.4vw,64px);font-weight:900;text-transform:uppercase;line-height:1.02;max-width:900px}
+footer .sign span{color:var(--red)}
+.giant{display:flex;justify-content:space-between;width:100%;margin-top:70px;line-height:.86;user-select:none}
+.giant span{font-size:clamp(44px,13.8vw,230px);font-weight:900;letter-spacing:-.015em;color:#1d1d20;-webkit-text-stroke:1px #3d3d42;transition:color .25s,transform .35s cubic-bezier(.22,1,.36,1);cursor:default}
+.giant span.hot{color:var(--ink);transform:translateY(-14px)}
+.giant span.hot.red{color:var(--red)}
+.footMeta{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-top:54px;padding-top:22px;border-top:1px solid var(--line);font-size:11px;color:#777}
+.footMeta a{color:#bbb}
+@media(max-width:980px){.ruler .tick b{font-size:24px}table{display:block;overflow-x:auto}
+ nav{padding:18px 20px}nav .links{display:none}
+ .hero{grid-template-columns:1fr;padding:104px 20px 0}
+ .box{border-left:0;padding-left:0;min-height:0;margin-top:30px}
+ .log{display:none}
+ .chapter{padding:88px 20px}
+ .custody,.limitGrid,.next{grid-template-columns:1fr}
+ .custody div{border-right:0;margin-right:0}
+ .ledgerRows .row{grid-template-columns:52px 1fr}.ledgerRows p{grid-column:2}
+ .ruler .tick span{left:-2px}.ruler .tick:nth-child(3) span{left:auto;right:0;text-align:right}
+ table{font-size:14px}td,th{padding:13px 7px}
+ footer{padding:84px 20px 28px}
+ .presets .note{margin-left:0;width:100%}
+}
 
-/* scroll animations */
-[data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms)}
-[data-reveal="left"]{transform:translateX(-38px)}[data-reveal="right"]{transform:translateX(38px)}
-[data-reveal].in{opacity:1;transform:none}
-.numbers div{position:relative}.numbers div::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--rosso);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.22,1,.36,1) .25s}
-.numbers div.in::after{transform:scaleX(1)}
-.kicker{position:relative}.kicker::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
-.kicker.in::after{transform:scaleX(1)}
-.step{transition:border-color .6s}.step.in{border-top-color:var(--rosso)}
+/* v2 wah polish */
+body{background:radial-gradient(1200px 700px at 78% 18%,#1b1b1f 0,#0a0a0b 55%)}
+.hero{padding-top:132px;gap:40px}
+h1{font-size:clamp(52px,5.4vw,88px);letter-spacing:-.015em}
+.lede{font-size:clamp(18px,1.65vw,23px)}
+.stage{height:46vh;min-height:340px}
+.stage:before{content:"";position:absolute;inset:-6% -4% 0;background:radial-gradient(ellipse 62% 46% at 50% 72%,rgba(255,255,255,.16),rgba(230,59,46,.05) 46%,transparent 72%);pointer-events:none}
+.car{width:min(1080px,112%);bottom:2%;filter:brightness(1.18) contrast(1.06) drop-shadow(0 34px 34px rgba(0,0,0,.75));will-change:transform}
+body[data-state=veto] .car{opacity:.78}body[data-state=held] .car{opacity:.92}
+.ground{bottom:6%;background:linear-gradient(90deg,transparent,#55555c 18%,#55555c 82%,transparent)}
+.num{font-size:clamp(80px,8.6vw,138px);letter-spacing:-.02em}
+#intro{background:#030304}
+#intro:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--red);transform:scaleX(0);animation:sweep 1.2s cubic-bezier(.22,1,.36,1) .25s forwards}
+#intro .claim{position:absolute;top:calc(50% + 92px);font-size:12px;color:#888}
+@keyframes sweep{to{transform:scaleX(1)}}
+.reveal{filter:blur(6px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,1,.36,1),filter .9s ease}
+.reveal.in{filter:none}
+.chapter{padding:160px 48px}
+h2{letter-spacing:-.018em}
+.ruler .gap{transform-origin:left;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.22,1,.36,1) .3s}
+.ruler.in .gap{transform:scaleX(1)}
+.ruler .tick{transform:translateY(18px);opacity:0;transition:.9s cubic-bezier(.22,1,.36,1)}
+.ruler.in .tick{transform:none;opacity:1}
+.ruler .tick:nth-child(3){transition-delay:.25s}.ruler .tick:nth-child(4){transition-delay:.5s}
+.log .row{animation:login .45s cubic-bezier(.22,1,.36,1)}
+@keyframes login{from{opacity:0;transform:translateX(14px);background:rgba(230,59,46,.14)}to{opacity:1;transform:none}}
+.pinwrap{height:190vh;position:relative;background:#080809}
+.pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden;padding:90px 36px}
+.pin img{width:min(1180px,96vw);filter:brightness(1.12) drop-shadow(0 40px 40px rgba(0,0,0,.8));will-change:transform,opacity}
+.pin .pinCap{position:absolute;left:48px;bottom:56px;max-width:620px}
+.pin .pinCap b{display:block;font-size:clamp(34px,4.6vw,68px);line-height:.98;text-transform:uppercase}
+.pin .pinCap span{color:var(--mut);font-size:12px}
+.pin .pinNum{position:absolute;right:48px;top:110px;font-size:clamp(44px,6vw,92px);font-weight:900;color:#26262a;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.chapter{padding:96px 20px}.pin{padding:80px 16px}.pin .pinCap{left:20px;bottom:34px}.pin .pinNum{right:20px;top:84px}.stage{min-height:280px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}#intro{display:none}}
 
-/* opening: Lando mask + Spyker macro + slice coalesce, 2s cap */
-#intro{position:fixed;inset:0;z-index:60;color:#ece9e2;pointer-events:none}
-#intro .slice{position:absolute;left:0;right:0;height:20.2%;background:var(--black);animation:sliceOut .62s cubic-bezier(.76,0,.24,1) forwards}
-#intro .slice:nth-child(1){top:0;animation-delay:1.02s}#intro .slice:nth-child(2){top:20%;animation-delay:1.08s}
-#intro .slice:nth-child(3){top:40%;animation-delay:1.14s}#intro .slice:nth-child(4){top:60%;animation-delay:1.20s}
-#intro .slice:nth-child(5){top:80%;animation-delay:1.26s}
-#intro .slice:nth-child(odd){--sx:-102%}#intro .slice:nth-child(even){--sx:102%}
-@keyframes sliceOut{to{transform:translateX(var(--sx));visibility:hidden}}
-#intro .i-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;animation:iCoreOut .3s ease 1.02s forwards}
-@keyframes iCoreOut{to{opacity:0;transform:scale(.985);visibility:hidden}}
-#intro .i-word{position:relative;font-family:"Titillium Web";font-style:normal;font-size:clamp(48px,9vw,110px);line-height:1;letter-spacing:.32em;text-indent:.32em;font-weight:900;color:transparent;-webkit-text-stroke:1px #55554f}
-#intro .i-word::after{content:"SOLVETO";position:absolute;inset:0;color:#ece9e2;clip-path:inset(0 100% 0 0);animation:maskFill .72s cubic-bezier(.76,0,.24,1) .05s forwards}
-@keyframes maskFill{to{clip-path:inset(0 0 0 0)}}
-#intro .i-progress{width:min(420px,64vw);height:2px;background:#262626;overflow:hidden}
-#intro .i-progress i{display:block;height:100%;background:var(--rosso);transform:scaleX(0);transform-origin:left;animation:prog .85s cubic-bezier(.76,0,.24,1) .05s forwards}
-@keyframes prog{to{transform:scaleX(1)}}
-#intro .i-claim{color:#9a9a93;opacity:0;animation:iUp .45s .42s cubic-bezier(.22,1,.36,1) forwards}
-#intro .i-claim b{color:#ece9e2;font-weight:500}
-#intro .i-veto{display:flex;align-items:center;gap:14px;font-family:"Titillium Web";font-style:normal;font-weight:900;font-size:clamp(30px,5vw,54px);line-height:1;letter-spacing:.3em;color:var(--rosso);opacity:0;animation:iSlam .34s cubic-bezier(.16,1.4,.3,1) .72s forwards}
-#intro .i-sq{width:.62em;height:.62em;background:var(--rosso);flex:none}
-@keyframes iSlam{0%{opacity:0;transform:scale(2.4) rotate(-4deg)}55%{opacity:1;transform:scale(.94)}75%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
-@keyframes iUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-/* macro detail coalesces into full car right */
-#stage{clip-path:inset(18% 8% 18% 52%);animation:macroIn .78s cubic-bezier(.76,0,.24,1) 1.02s forwards}
-@keyframes macroIn{0%{clip-path:inset(18% 8% 18% 52%);transform:scale(1.55);opacity:.25}55%{opacity:1}100%{clip-path:inset(0 0 0 0);transform:scale(1);opacity:1}}
-.hero-copy>*{clip-path:inset(0 0 100% 0);transform:translateY(28px);animation:clipUp .62s cubic-bezier(.22,1,.36,1) forwards}
-.hero-copy .eyebrow{animation-delay:1.18s}.hero-copy h1{animation-delay:1.28s}.hero-copy p{animation-delay:1.42s}
-@keyframes clipUp{to{clip-path:inset(0 0 -10% 0);transform:none}}
-nav,.hero-stats{opacity:0;animation:iFade .45s 1.55s forwards}
-@keyframes iFade{to{opacity:1}}
-/* repeat visit: short */
-html.repeat #intro .slice{animation-delay:.28s}html.repeat #intro .i-core{animation-delay:.28s}
-html.repeat #stage{animation-delay:.28s;animation-duration:.5s}
-html.repeat .hero-copy>*{animation-delay:.42s}html.repeat nav,html.repeat .hero-stats{animation-delay:.62s}
-@media(prefers-reduced-motion:reduce){#intro{display:none}.hero-copy>*,nav,.hero-stats,#stage{animation:none;clip-path:none;transform:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-reveal]{opacity:1;transform:none;transition:none}.numbers div::after,.kicker::after{transform:scaleX(1);transition:none}}
-@media(max-width:760px){[data-reveal="right"],[data-reveal="left"]{transform:translateY(30px)}nav .links{display:none}.hero-stats{grid-template-columns:1fr 1fr}.hero-stats div{border-bottom:1px solid #262626}
-.numbers,.steps,.gate,.split{grid-template-columns:1fr}.numbers div{border-right:0;border-bottom:1px solid var(--line);padding-bottom:20px}
-h1{font-size:54px}td:nth-child(3){display:none}.hero-copy{max-width:none;padding-right:20px}#stage{position:relative;left:auto;right:auto;top:auto;bottom:auto;height:430px;flex:none;margin-top:8px}.hero{min-height:100svh}}
-</style></head><body>
+/* ===== v3 fine tune: audit fixes ===== */
+:root{--pad:max(20px,min(64px,4vw));--mut:#a8a49b;--line:#2b2b2e}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+nav{padding:18px var(--pad);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .brand{font-size:17px}
+.hero{padding:112px var(--pad) 34px;gap:clamp(28px,3.4vw,56px);grid-template-columns:minmax(340px,4.4fr) 7.6fr}
+.kicker{letter-spacing:.16em;line-height:1.7}
+h1{margin-top:18px}
+.lede{margin-top:22px;max-width:500px}
+.heroStats{gap:30px;margin-top:36px;padding-top:16px}
+.heroStats div b{font-size:28px;line-height:1.1}
+.heroStats div span{font-size:9px;letter-spacing:.1em;white-space:nowrap}
+.scrollHint{margin-top:34px;letter-spacing:.12em}
+.box{padding-left:clamp(20px,2.4vw,36px);min-height:0}
+.claimLabel{letter-spacing:.16em}
+.num{margin-top:2px}
+.verdict{margin-top:4px;line-height:1.1}
+.sub{font-size:15px;line-height:1.45}
+.log{width:252px;max-height:196px;padding:14px 16px}
+.log .row{font-size:10px;letter-spacing:.06em}
+.stage{height:min(36vh,380px);min-height:300px;margin-top:2px}
+.car{width:min(1120px,108%);bottom:4%;filter:brightness(1.34) contrast(1.05) drop-shadow(0 30px 30px rgba(0,0,0,.8))}
+body[data-state=veto] .car{opacity:.86}
+.bar{right:1.2%;width:8px;top:0;height:92%}
+.barTag{right:calc(1.2% + 16px);top:2%;letter-spacing:.18em}
+.rail{height:66px}
+.line,.zone{top:24px}.zone{top:23px}
+.mark{top:12px;height:28px}
+.mark span{top:36px;left:-30px;font-size:9px;letter-spacing:.1em;color:#9d9a92}
+.handle{top:10px;height:32px}
+.presets{padding-bottom:4px;gap:8px}
+.presets button{padding:8px 13px;transition:border-color .2s,color .2s,background .2s}
+.presets button.active{border-color:var(--red);color:#fff;background:rgba(230,59,46,.12)}
+.presets button:focus-visible{outline:1px solid #fff;outline-offset:3px}
+.presets .note{font-size:12.5px;color:#8f8c84}
+/* transformation */
+.pinwrap{height:175vh}
+.pin{padding:96px var(--pad)}
+.pin:before{content:"";position:absolute;left:6%;right:6%;bottom:17%;height:1px;background:linear-gradient(90deg,transparent,#4a4a50,transparent)}
+.pin:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(var(--p,0))}
+.pin img{width:min(1240px,94vw);filter:brightness(1.24) contrast(1.04) drop-shadow(0 42px 42px rgba(0,0,0,.85))}
+.pin .pinNum{right:var(--pad);top:104px;color:#34343a}
+.pin .pinCap{left:var(--pad);bottom:64px;text-shadow:0 2px 24px #000}
+.pin .pinCap b{margin-top:10px}
+.pin .pinCap span{letter-spacing:.16em}
+/* chapters */
+.chapter{padding:clamp(96px,11vw,150px) var(--pad)}
+.chapter .idx{letter-spacing:.16em;margin-bottom:22px}
+h2{max-width:1020px}
+.chapter p.big{margin-top:24px}
+.ruler{margin-top:84px;height:164px}
+.ruler .tick span{top:68px}
+.ruler .tick small{letter-spacing:.1em}
+table{margin-top:56px}
+tbody tr{transition:background .2s}
+.dossier tbody tr:hover{background:rgba(20,20,22,.035)}
+td{line-height:1.5}
+.custody{margin-top:72px}
+.custody .no{line-height:1}
+.custody b{letter-spacing:.14em}
+.ledgerRows{margin-top:60px}
+.ledgerRows .row{padding:34px 0;transition:padding-left .35s cubic-bezier(.22,1,.36,1)}
+.ledgerRows .row:hover{padding-left:14px}
+.limitGrid{gap:clamp(36px,5vw,76px);margin-top:60px;align-items:start}
+.limitGrid img{aspect-ratio:16/10;object-fit:cover;object-position:center 62%}
+.facts div{padding:22px 0;align-items:baseline}
+.facts b{font-size:32px}
+.next{gap:clamp(36px,5vw,76px);margin-top:72px}
+footer{padding:clamp(88px,10vw,130px) var(--pad) 36px}
+.giant{margin-top:64px}
+.footMeta{margin-top:48px;line-height:1.8}
+@media(max-width:980px){
+ nav{padding:16px 20px}
+ .hero{grid-template-columns:1fr;padding:92px 20px 28px;gap:8px;min-height:0}
+ h1{font-size:clamp(42px,12vw,56px)}
+ .lede{font-size:17px;line-height:1.55;margin-top:18px}
+ .heroStats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+ .heroStats div b{font-size:24px}
+ .heroStats div span{white-space:normal;letter-spacing:.06em;line-height:1.5;display:block;margin-top:4px}
+ .scrollHint{margin-top:22px;font-size:9px}
+ .box{margin-top:26px;border-top:1px solid var(--line);padding-top:24px}
+ .num{font-size:clamp(64px,19vw,84px)}
+ .stage{height:250px;min-height:250px}
+ .car{width:116%}
+ .bar{right:0}
+ .presets .note{order:5}
+ .pin{padding:84px 16px}
+ .pin img{width:112vw;max-width:none}
+ .pin .pinNum{top:78px;right:20px;font-size:42px}
+ .pin .pinCap{left:20px;bottom:40px;right:20px}
+ .pin .pinCap b{font-size:34px}
+ .chapter{padding:80px 20px}
+ h2{font-size:clamp(36px,10.5vw,48px)}
+ .chapter p.big{font-size:18px}
+ .ruler{margin-top:64px;height:176px}
+ .ruler .tick b{font-size:21px}
+ .ruler .tick small{font-size:8.5px;letter-spacing:.05em}
+ .ruler .gap span{font-size:8.5px}
+ .ledgerRows .row{gap:16px;padding:26px 0}
+ .facts b{font-size:26px}
+ .facts span{font-size:14px}
+ footer{padding:80px 20px 30px}
+ .giant{margin-top:48px}
+ .giant span{font-size:13.2vw}
+}
 
-<div id="intro" aria-hidden="true"><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="slice"></div><div class="i-core"><div class="i-word">SOLVETO</div><div class="i-progress"><i></i></div><div class="i-claim mono"><b id="iCount">0.2150</b> claimed by AI</div><div class="i-veto"><span class="i-sq"></span>VETO</div></div></div>
-<header class="hero" id="top">
-<nav><a class="wordmark" href="#top">SOLVETO</a>
-<div class="links mono"><a href="#lie">The Lie</a><a href="#gate">Gate</a><a href="#scorecard">Scorecard</a><a href="https://github.com/KARTIKEYSINGH009/solveto">GitHub</a></div></nav>
-<div class="hero-copy"><div class="eyebrow mono"><b>■</b>&nbsp; Trust boundary · Lie detector for AI car design</div>
-<h1>AI cannot lie<br>past the fence.</h1>
-<p>Solver plus veto. Designs inside the boundary pass. Designs outside are vetoed and sent to a real solver. Nothing ships without solver sign-off.</p></div>
-<div id="stage" aria-label="Interactive Solveto car. Drag to rotate.">
-<img id="poster" src="assets/car-poster.svg" alt="Solveto matte black race car, side profile">
-<div class="loading mono" id="loading">Loading car…</div>
-<div class="drag-hint mono">Drag to rotate ⟲</div></div>
-<div class="hero-stats">
-<div><strong class="red">0.2150</strong><span class="mono">Claimed by AI</span></div>
-<div><strong>0.2370</strong><span class="mono">Best true · 484 CFD runs</span></div>
-<div><strong>100%</strong><span class="mono">Catch · simulation</span></div>
-<div><strong>0</strong><span class="mono">Real CFD runs yet</span></div>
-</div></header>
+/* v3.1 defect fixes */
+html{overflow-x:clip}
+.chapter,footer,.hero{scroll-margin-top:64px}
+.car{width:min(1060px,102%)}
+.pin img{position:relative;z-index:1}
+.pin .pinNum,.pin .pinCap{z-index:2}
+.ruler .gap span{top:-30px;background:var(--paper);padding:0 10px}
+.limitGrid img{aspect-ratio:auto;object-fit:contain;filter:brightness(1.22) drop-shadow(0 36px 36px rgba(0,0,0,.8))}
+footer .idx{margin-bottom:22px}
+@media(max-width:980px){.car{width:106%}.pin img{width:100vw}}
+@media(max-width:980px){.dossier th:nth-child(2),.dossier td:nth-child(2){display:none}table{display:table;width:100%}}
+</style></head>
+<body data-state="veto">
+<div id="progress"></div>
+<div id="intro" aria-hidden="true"><div class="word"><span>S</span><span>O</span><span>L</span><span>V</span><span>E</span><span>T</span><span>O</span></div><div class="claim mono">Cd 0.2150 · Claim under interrogation</div><small class="mono">Nothing ships without solver sign-off</small></div>
+<nav><div class="brand">SOL<i>VETO</i></div><div class="links mono"><a href="#box">Black box</a><a href="#evidence">Evidence</a><a href="#refusals">Refusals</a><a href="#limits">Limits</a></div></nav>
 
-<section class="light" id="lie"><div class="wrap">
-<div class="kicker mono"><span>01 · The measured lie</span><span>484 real CFD runs</span></div>
-<h2>0.2150 was a lie.</h2>
-<p class="lead">An AI optimiser claimed a drag coefficient better than every real CFD run in the dataset. Reality disagreed. Solveto exists so that claim can never ship.</p>
-<div class="numbers">
-<div><strong class="red">0.2150</strong><p class="mono">Claimed</p><p>AI optimiser prediction. Below physics.</p></div>
-<div><strong>0.2370</strong><p class="mono">Best true</p><p>Best drag in 484 real CFD runs.</p></div>
-<div><strong>0.2698</strong><p class="mono">Reality proxy</p><p>Estimated true drag of the claimed design.</p></div>
-</div></div></section>
+<header class="hero" id="box">
+  <div>
+    <div class="kicker mono"><b>■</b> The black box · Lie detector for AI car design</div>
+    <h1>The car remembers.<br><span class="thin">The claim</span> <span class="red">doesn't.</span></h1>
+    <p class="lede">An AI optimiser claimed drag <b>Cd 0.2150</b>. No real CFD run in the dataset ever achieved it. Solveto records every claim, tests it against the boundary, and <b>vetoes what it cannot verify</b>.</p>
+    <div class="heroStats">
+      <div><b data-count="484">484</b><span class="mono">Real CFD runs</span></div>
+      <div><b>0.2370</b><span class="mono">Best true Cd</span></div>
+      <div><b data-count="100" data-suffix="%">100%</b><span class="mono">Catch, simulation</span></div>
+    </div>
+    <div class="scrollHint mono">Drag the claim. Then scroll for the evidence ↓</div>
+  </div>
 
-<section class="light alt" id="how"><div class="wrap">
-<div class="kicker mono"><span>02 · How it works</span><span>Inside pass · Outside veto</span></div>
-<h2>Inside pass.<br>Outside veto.</h2>
-<div class="steps">
-<div class="step"><i>01</i><h3>Claim</h3><p>The optimiser proposes a design and a drag number.</p></div>
-<div class="step"><i>02</i><h3>Boundary</h3><p>Solveto checks the claim against a trust boundary calibrated on 484 real CFD runs.</p></div>
-<div class="step"><i>03</i><h3>Veto</h3><p>Outside the fence, the design is vetoed and routed to a real solver. No sign-off, no ship.</p></div>
-</div></div></section>
+  <section class="box" aria-label="Black box interaction">
+    <div class="boxTop">
+      <div><div class="claimLabel mono">Claimed Cd</div><div class="num" id="num">0.2150</div>
+      <div class="verdict" id="verdict">VETO</div><div class="sub" id="sub">Nothing ships without solver sign-off.</div></div>
+      <aside class="log mono"><h3>Black box log</h3><div id="entries"></div></aside>
+    </div>
+    <div class="stage"><div class="ground"></div><img class="car" src="assets/car-side.svg" alt="Solveto matte black car, side profile"><div class="bar"></div><div class="barTag mono">Veto bar</div></div>
+    <div class="railwrap"><div class="rail" id="rail" tabindex="0" role="slider" aria-label="Claimed drag coefficient" aria-valuemin="0.2000" aria-valuemax="0.2600" aria-valuenow="0.2150">
+      <div class="line"></div><div class="zone v"></div><div class="zone h"></div><div class="zone c"></div>
+      <div class="mark veto" style="left:25%"><span class="mono">0.2150 veto</span></div>
+      <div class="mark" style="left:61.67%"><span class="mono">0.2370 best true</span></div>
+      <div class="handle" id="handle"></div>
+    </div></div>
+    <div class="presets mono">Test
+      <button data-v="0.2150">0.2150</button><button data-v="0.2260">0.2260</button><button data-v="0.2370">0.2370</button>
+      <button id="reset">Reset log</button>
+      <span class="note">Cleared means cleared for a solver. Not certified true.</span>
+    </div>
+  </section>
+</header>
 
-<section class="light" id="gate"><div class="wrap gate">
-<div><div class="kicker mono"><span>03 · Live gate</span></div>
-<h2>Try to cheat physics.</h2>
-<p class="lead">Slide the claimed drag below the fence. The gate does not negotiate. Illustrative demo, simulation labelled.</p></div>
-<div class="panel"><div class="mono" style="color:var(--muted)">Claimed Cd</div>
-<div class="big" id="cdVal">0.2150</div>
-<input type="range" id="cd" min="0.1900" max="0.2900" step="0.0001" value="0.2150" aria-label="Claimed drag coefficient">
-<div class="scale mono"><span>0.1900</span><span>0.2370 fence</span><span>0.2698 reality</span><span>0.2900</span></div>
-<div class="verdict veto" id="verdict">■ Vetoed · Below the 0.2370 fence</div>
-<div class="chips">
-<button data-cd="0.2150">0.2150 Lie</button><button data-cd="0.2370">0.2370 Edge</button>
-<button data-cd="0.2485">0.2485 Pass</button><button data-cd="0.2698">0.2698 Reality</button></div>
-</div></div></section>
-
-<section class="light alt" id="scorecard"><div class="wrap">
-<div class="kicker mono"><span>04 · Scorecard</span><span>Simulation labelled</span></div>
-<h2>Seven weeks.<br>No hiding.</h2>
-<table><tr><th>Week</th><th>Result</th><th>Detail</th><th></th></tr>
-<tr><td>WEEK 01</td><td>Lie exposed</td><td>Claimed 0.2150 vs 0.2370 best true, 0.2698 reality proxy</td><td><span class="tag red">VETO</span></td></tr>
-<tr><td>WEEK 04</td><td>Coverage 23.7% → 89.6%</td><td>Active-label simulation, 93.8% peak at 20 labels</td><td><span class="tag">SIMULATION</span></td></tr>
-<tr><td>WEEK 06</td><td>100% catch</td><td>80 solver calls, 1 delivered</td><td><span class="tag">SIMULATION</span></td></tr>
-<tr><td>WEEK 07</td><td>10 of 20 delivered</td><td>Queue ordering halved the waste</td><td><span class="tag">SIMULATION</span></td></tr></table>
+<section class="pinwrap" id="transform" aria-label="Claim transformation"><div class="pin">
+<div class="pinNum" id="pinNum">0.2150</div>
+<img id="pinCar" src="assets/car-rear34-alpha.svg" alt="Solveto matte black car, rear three-quarter view">
+<div class="pinCap"><span class="mono">Scroll · The claim under load</span><b id="pinText">Claimed. Not verified.</b></div>
 </div></section>
+<section class="chapter dossier" id="evidence">
+  <div class="idx mono reveal"><b>01</b> / Evidence dossier</div>
+  <h2 class="reveal">The lie, measured.</h2>
+  <p class="big reveal">The model looked accurate on held-out data. Then an optimiser searched its blind spots and claimed a car better than every real run. Accuracy is not safety.</p>
+  <div class="ruler reveal" aria-label="Drag claim ruler">
+    <div class="gap" style="left:12%;width:34%"><span class="mono">Hallucination gap 0.0220</span></div>
+    <div class="tick red" style="left:12%"><span><b>0.2150</b><small class="mono">Claimed by AI</small></span></div>
+    <div class="tick" style="left:46%"><span><b>0.2370</b><small class="mono">Best true, 484 CFD runs</small></span></div>
+    <div class="tick" style="left:92%"><span style="left:auto;right:0;text-align:right"><b>0.2698</b><small class="mono">Reality proxy, not CFD truth</small></span></div>
+  </div>
+  <table class="reveal">
+    <tr><th>Week</th><th>Test</th><th>Result</th><th>Verdict</th></tr>
+    <tr><td class="n">01</td><td>Reward-hacking expose, coverage collapse</td><td>Claimed 0.2150 vs best true 0.2370. Low-drag coverage 23.7%.</td><td class="pass">Lie proven</td></tr>
+    <tr><td class="n">02–03</td><td>Conformal fixes, disagreement, distance penalty</td><td>Coverage rose to 49.5%, then 62.9%. Gate was 80%.</td><td class="fail">Fail</td></tr>
+    <tr><td class="n">04</td><td>Simulated active solver labels</td><td>89.6% coverage at 15 labels. Simulation only, not CFD.</td><td class="pass">Pass, simulation</td></tr>
+    <tr><td class="n">06</td><td>No-accept routing. Novel designs verify or reject.</td><td>100% catch, 0.0% false-reject. Cost: 80 calls, 1 delivered.</td><td class="pass">Safety pass</td></tr>
+    <tr><td class="n">07</td><td>Queue ordering plus active loop</td><td>Delivered 10 of 20. Best label 0.2534. None beat 0.2370.</td><td class="fail">Waste fail</td></tr>
+  </table>
+  <div class="custody reveal">
+    <div><div class="no">01</div><b class="mono">Interrogate</b><p>Every candidate claim is checked against the trust boundary built from real CFD runs. Outside the boundary, confidence means nothing.</p></div>
+    <div><div class="no">02</div><b class="mono">Veto or hold</b><p>Impossible claims are vetoed. Unverified claims are held and routed. The record keeps failed claims visible.</p></div>
+    <div><div class="no">03</div><b class="mono">Solver sign-off</b><p>A real solver decides. Solveto never certifies a novel design as true, and never lets one ship unverified.</p></div>
+  </div>
+</section>
 
-<section class="light" id="limits"><div class="wrap split">
-<div><div class="kicker mono"><span>05 · Honest limits</span></div>
-<h2>Safety works.<br>Speed does not.</h2>
-<ul><li>Better car not found yet.<span>No arm beat the 0.2370 train best.</span></li>
-<li>Real CFD runs: 0.<span>Every result so far is simulation, labelled.</span></li>
-<li>80 calls, 1 delivered.<span>Safety is solved. Efficiency is not.</span></li></ul></div>
-<div><div class="kicker mono"><span>06 · Roadmap</span></div>
-<h2>Next, real solver.</h2>
-<ul><li>Stage A · Mesh test<span>One car, three meshes. Measure convergence first.</span></li>
-<li>Stage B · Solver verification<span>Boundary candidates routed to real CFD.</span></li>
-<li>Then, speed.<span>Only after the solver signs off.</span></li></ul></div>
-</div></section>
+<section class="chapter" id="refusals">
+  <div class="idx mono reveal"><b>02</b> / Refusal ledger</div>
+  <h2 class="reveal">What Solveto refuses.</h2>
+  <div class="ledgerRows">
+    <div class="row reveal"><div class="no mono">R.01</div><h3>Certify truth</h3><p>Passing the boundary means eligible for solver review. It never means the number is true.</p></div>
+    <div class="row reveal"><div class="no mono">R.02</div><h3>Replace the solver</h3><p>Solveto is a gatekeeper, not CFD. The solver always signs off before anything ships.</p></div>
+    <div class="row reveal"><div class="no mono">R.03</div><h3>Extrapolate quietly</h3><p>Outside the evidence, Solveto says so. No silent guesses dressed as confidence.</p></div>
+    <div class="row reveal"><div class="no mono">R.04</div><h3>Hide failed claims</h3><p>The black box keeps the record. Vetoed claims stay in the log, with the reason attached.</p></div>
+    <div class="row reveal"><div class="no mono">R.05</div><h3>Reward a beautiful lie</h3><p>A lower number is not a better car until a solver verifies it. Beauty does not override evidence.</p></div>
+  </div>
+</section>
 
-<footer><div class="wrap">
-<div class="foot-word">SOLVETO</div>
-<p class="foot-tag">Nothing ships without solver sign-off.</p>
-<div class="foot-grid">
-<span><a href="https://github.com/KARTIKEYSINGH009/solveto">GitHub repository</a></span>
-<span>Built by Kartikey Singh · Automotive AI</span>
-<span>Dataset: DrivAerML, CC BY-SA 4.0</span>
-<span>Car model by Dave Love, Sketchfab, CC BY 4.0 · Livery modified</span>
-</div></div></footer>
+<section class="chapter limits" id="limits">
+  <div class="idx mono reveal"><b>03</b> / Honest limits</div>
+  <h2 class="reveal">Safety works.<br>Speed does not. Yet.</h2>
+  <p class="big reveal">Seven weeks of measured tests, reported plainly. The veto catches the lie. Finding a better car, efficiently, is still unsolved.</p>
+  <div class="limitGrid">
+    <div class="reveal"><img src="assets/car-front34-alpha.svg" alt="Solveto matte black car, front three-quarter view"><div class="caption mono">Solveto livery prototype · Matte black · One vermilion stripe</div></div>
+    <div class="facts reveal">
+      <div><b class="red">0</b><span>Real CFD runs by Solveto so far. Solver labels were simulation stand-ins, labelled as simulation.</span></div>
+      <div><b>80 / 1</b><span>Week 6 solver calls per delivered design. Safe, and far too expensive.</span></div>
+      <div><b>10 / 20</b><span>Week 7 delivered designs. Waste fell to 50%. Still above the bar.</span></div>
+      <div><b>0.2534</b><span>Best simulated label found. Still worse than best true 0.2370.</span></div>
+    </div>
+  </div>
+  <div class="next">
+    <div class="reveal"><div class="mono">Next test</div><p><b>Stage A mesh test.</b> One existing held-out car, three meshes, steady RANS. Measure mesh convergence and the fidelity gap before any novel-design claim is trusted.</p></div>
+    <div class="reveal"><div class="mono">The rule</div><p>If Solveto is wrong in the safe direction, cost is one extra solver run. Wrong in the shipping direction is the failure this system exists to prevent.</p></div>
+  </div>
+</section>
 
-<script>(function(){var el=document.getElementById('iCount'),box=document.getElementById('intro');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){box&&box.remove();return}
-var t0=performance.now();(function tick(t){var k=Math.min(1,(t-t0)/720);el.textContent=(0.2150*(1-Math.pow(1-k,3))).toFixed(4);if(k<1)requestAnimationFrame(tick)})(t0);
-setTimeout(function(){box&&box.remove()},document.documentElement.className.includes('repeat')?950:2000)})();</script>
+<footer>
+  <div class="idx mono reveal"><b>04</b> / Sign-off</div>
+  <div class="sign reveal">Nothing ships without <span>solver sign-off.</span></div>
+  <div class="giant" id="giant" aria-label="Solveto"><span>S</span><span>O</span><span>L</span><span class="red">V</span><span class="red">E</span><span class="red">T</span><span class="red">O</span></div>
+  <div class="footMeta mono">
+    <span>Solveto · Solver plus veto</span>
+    <span>Dataset: DrivAerML, CC BY-SA 4.0</span>
+    <span>Car model: Dave Love, CC BY 4.0, livery modified</span>
+    <a href="https://github.com/KARTIKEYSINGH009/solveto">Repository ↗</a>
+  </div>
+</footer>
+
 <script>
-// Gate demo
-const cd=document.getElementById('cd'),val=document.getElementById('cdVal'),ver=document.getElementById('verdict');
-function gate(){const v=parseFloat(cd.value);val.textContent=v.toFixed(4);
- if(v<0.2370){ver.className='verdict veto';ver.textContent='■ Vetoed · Below the 0.2370 fence';val.style.color='var(--rosso)'}
- else if(v<=0.2698){ver.className='verdict pass';ver.textContent='■ Pass · Inside fence, queued for solver sign-off';val.style.color='var(--ink)'}
- else{ver.className='verdict veto';ver.textContent='■ Vetoed · Outside calibrated envelope';val.style.color='var(--rosso)'}}
-cd.addEventListener('input',gate);
-document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{cd.value=b.dataset.cd;gate()});gate();
-</script>
-<script>
-(function(){const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const targets=[];
- document.querySelectorAll('h2,.lead,.numbers div,.step,.panel,table tr,.split li,.foot-word,.foot-tag,.kicker').forEach((el,i)=>{
-  el.setAttribute('data-reveal',el.classList.contains('panel')?'right':(el.closest('.split')&&el.closest('.split').children[1]&&el.closest('.split').children[1].contains(el)?'right':''));
-  el.style.setProperty('--d',(i%3)*110+'ms');targets.push(el)});
- function count(el){const raw=el.textContent.trim(),m=raw.match(/^([0-9]*\.?[0-9]+)(.*)$/);if(!m||reduced)return;
-  const end=parseFloat(m[1]),dec=(m[1].split('.')[1]||'').length,suf=m[2],t0=performance.now(),dur=1400;
-  function tick(t){const k=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-k,3);el.textContent=(end*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
-   e.target.querySelectorAll&&e.target.querySelectorAll('strong').forEach(count);
-   if(e.target.matches('.numbers div'))count(e.target.querySelector('strong'));
-   io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -8% 0px'});
- targets.forEach(el=>reduced?el.classList.add('in'):io.observe(el));
- // hero stats count on load
- document.querySelectorAll('.hero-stats strong').forEach((el,i)=>setTimeout(()=>count(el),350+i*140));
- // hero parallax
- const copy=document.querySelector('.hero-copy'),stage=document.getElementById('stage');let ticking=false;
- function onScroll(){if(reduced||ticking)return;ticking=true;requestAnimationFrame(()=>{const y=scrollY,h=innerHeight;
-  if(y<h*1.2){copy.style.transform=`translateY(${y*.18}px)`;copy.style.opacity=Math.max(0,1-y/(h*.75));
-   stage.style.transform=`translateY(${y*.10}px)`;window.__heroScroll=Math.min(1,y/h)}
-  ticking=false})}
- addEventListener('scroll',onScroll,{passive:true});onScroll();
-})();
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-const stage=document.getElementById('stage'),loading=document.getElementById('loading'),poster=document.getElementById('poster');
-try{
- const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
- renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
- stage.prepend(renderer.domElement);
- const scene=new THREE.Scene();
- const pmrem=new THREE.PMREMGenerator(renderer);
- scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=1.0;
- const key=new THREE.DirectionalLight(0xffffff,3.4);key.position.set(5,9,4);key.castShadow=true;
- key.shadow.mapSize.set(2048,2048);scene.add(key);
- const rim=new THREE.DirectionalLight(0xffffff,1.6);rim.position.set(-6,4,-6);scene.add(rim);
- scene.add(new THREE.AmbientLight(0xffffff,0.4));
- const camera=new THREE.PerspectiveCamera(34,2,0.1,10000);
- const pivot=new THREE.Group();scene.add(pivot);
- let yaw=0.7,pitch=0.32,dist=10,dragging=false,px=0,py=0,interacted=false;
- function fitDist(){if(!window.__carSize)return;const a=stage.clientWidth/Math.max(1,stage.clientHeight);dist=window.__carSize*Math.max(1.34,1.60/a)}
- function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();fitDist()}
- new ResizeObserver(size).observe(stage);size();
- stage.addEventListener('pointerdown',e=>{dragging=true;interacted=true;px=e.clientX;py=e.clientY;stage.setPointerCapture(e.pointerId)});
- stage.addEventListener('pointermove',e=>{if(!dragging)return;yaw+=(e.clientX-px)*0.008;pitch=Math.max(0.05,Math.min(1.1,pitch+(e.clientY-py)*0.005));px=e.clientX;py=e.clientY});
- ['pointerup','pointercancel'].forEach(ev=>stage.addEventListener(ev,()=>dragging=false));
- const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
- fetch('assets/solveto-car.glb.b64').then(r=>{if(!r.ok)throw new Error('car '+r.status);return r.text()}).then(t=>{
-  const bin=atob(t.trim()),buf=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
-  loader.parse(buf.buffer,'',g=>{
-  const box=new THREE.Box3().setFromObject(g.scene),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
-  g.scene.position.sub(c);g.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}});
-  pivot.add(g.scene);
-  const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:0.35}));
-  ground.rotation.x=-Math.PI/2;ground.position.y=-s.y/2-0.01;ground.receiveShadow=true;pivot.add(ground);
-  window.__carSize=Math.max(s.x,s.y,s.z);fitDist();pivot.position.set(0,0,0);loading.style.display='none';window.__carLoaded=true;
-  },e=>{throw e});
- }).catch(e=>{console.error(e);loading.style.display='none';poster.style.display='block';window.__carError=String(e)});
- (function loop(){requestAnimationFrame(loop);
-  if(!interacted)yaw+=0.0035; const hs=window.__heroScroll||0; var ik=Math.max(0,Math.min(1,(performance.now()-(document.documentElement.className.includes('repeat')?280:1020))/700)),ie=1-Math.pow(1-ik,3);pivot.rotation.y=hs*0.9+(1-ie)*-0.55;pivot.position.x=(1-ie)*(window.__carSize||5)*0.22;pivot.position.y=-hs*(window.__carSize||5)*0.05;
-  camera.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);
-  camera.lookAt(0,0,0);renderer.render(scene,camera)})();
-}catch(e){loading.style.display='none';poster.style.display='block';window.__carError=String(e)}
-</script>
-</body></html>
+let cd=.2150;const $=id=>document.getElementById(id);
+const state=v=>v<=.2150?'veto':v<.2370?'held':'cleared';
+function render(){const s=state(cd);document.body.dataset.state=s;$('num').textContent=cd.toFixed(4);
+$('verdict').textContent=s==='veto'?'VETO':s==='held'?'HELD':'CLEARED FOR SOLVER';
+$('sub').textContent=s==='veto'?'Nothing ships without solver sign-off.':s==='held'?'Insufficient evidence. Route to a real solver.':'Not certified true. Best true Cd 0.2370 in 484 CFD runs.';
+$('handle').style.left=((cd-.2)/.06*100)+'%';$('rail').setAttribute('aria-valuenow',cd.toFixed(4))}
+function log(){const s=state(cd),d=document.createElement('div');d.className='row'+(s==='veto'?' v':'');
+d.textContent=new Date().toLocaleTimeString('en-GB')+'  '+cd.toFixed(4)+'  '+s.toUpperCase();$('entries').prepend(d)}
+let drag=false;const rail=$('rail');
+const set=e=>{const r=rail.getBoundingClientRect(),p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));cd=.2+p*.06;render()};
+rail.addEventListener('pointerdown',e=>{drag=true;rail.setPointerCapture(e.pointerId);set(e)});
+rail.addEventListener('pointermove',e=>drag&&set(e));
+rail.addEventListener('pointerup',()=>{drag=false;markPreset();log()});
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){cd=Math.min(.26,Math.max(.2,cd+(e.key==='ArrowRight'?.001:-.001)));render();log()}});
+const presetBtns=[...document.querySelectorAll('[data-v]')];function markPreset(){presetBtns.forEach(b=>b.classList.toggle('active',Math.abs(+b.dataset.v-cd)<.00005))}presetBtns.forEach(b=>b.onclick=()=>{cd=+b.dataset.v;render();markPreset();log()});markPreset();
+$('reset').onclick=()=>$('entries').innerHTML='';
+const q=new URLSearchParams(location.search);if(q.get('cd'))cd=+q.get('cd');
+if(q.get('freeze')){document.getElementById('intro').remove();document.querySelectorAll('.reveal').forEach(e=>e.classList.add('in'))}
+render();markPreset();log();if(q.get('to'))setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';document.getElementById(q.get('to')).scrollIntoView()},50);
+/* scroll progress + reveal + count */
+addEventListener('scroll',()=>{const h=document.documentElement;$('progress').style.width=(h.scrollTop/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count,suf=el.dataset.suffix||'';if(q.get('freeze')){el.textContent=end+suf;return}let t0=null;
+const step=t=>{if(!t0)t0=t;const p=Math.min(1,(t-t0)/1100);el.textContent=Math.round(end*p)+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+
+/* v2 scroll transformation + hero parallax */
+const pinWrap=document.querySelector('.pinwrap'),pinCar=$('pinCar'),pinNum=$('pinNum'),pinText=$('pinText'),heroCar=document.querySelector('.car');
+function scrollFx(){const y=scrollY;if(heroCar&&y<innerHeight)heroCar.style.transform=`translateX(-50%) translateY(${y*.035}px)`;
+if(pinWrap){const r=pinWrap.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+pinCar.style.transform=`translateX(${(p-.5)*-90}px) scale(${.92+p*.16}) rotate(${p*1.2}deg)`;
+pinCar.style.opacity=.62+p*.38;pinWrap.style.setProperty('--p',p);
+const v=.2150+p*(.2698-.2150);pinNum.textContent=v.toFixed(4);
+pinNum.style.color=p<.4?'#e63b2e':p<.75?'#6b6862':'#f2f0eb';
+pinText.textContent=p<.4?'Claimed. Not verified.':p<.75?'Held. Route to solver.':'Reality proxy 0.2698.'}}
+addEventListener('scroll',scrollFx,{passive:true});scrollFx();
+if(q.get('pin'))setTimeout(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,pinWrap.offsetTop+pinWrap.offsetHeight*.38)},80);
+/* giant hover wave */
+const letters=[...document.querySelectorAll('#giant span')];
+letters.forEach((el,i)=>{el.addEventListener('pointerenter',()=>letters.forEach((l,j)=>l.classList.toggle('hot',Math.abs(j-i)<=1)));
+el.addEventListener('pointerleave',()=>letters.forEach(l=>l.classList.remove('hot')))});
+</script></body></html>
