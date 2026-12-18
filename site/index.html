@@ -141,7 +141,7 @@ h1{font-size:clamp(52px,5.4vw,88px);letter-spacing:-.015em}
 .lede{font-size:clamp(18px,1.65vw,23px)}
 .stage{height:46vh;min-height:340px}
 .stage:before{content:"";position:absolute;inset:-6% -4% 0;background:radial-gradient(ellipse 62% 46% at 50% 72%,rgba(255,255,255,.16),rgba(230,59,46,.05) 46%,transparent 72%);pointer-events:none}
-.car{width:min(1080px,112%);bottom:2%;filter:brightness(1.18) contrast(1.06) drop-shadow(0 34px 34px rgba(0,0,0,.75));will-change:transform}
+.car{width:min(1080px,112%);bottom:2%;filter:contrast(1.04) saturate(1.05) drop-shadow(0 34px 34px rgba(0,0,0,.75));will-change:transform}
 body[data-state=veto] .car{opacity:.78}body[data-state=held] .car{opacity:.92}
 .ground{bottom:6%;background:linear-gradient(90deg,transparent,#55555c 18%,#55555c 82%,transparent)}
 .num{font-size:clamp(80px,8.6vw,138px);letter-spacing:-.02em}
@@ -162,7 +162,7 @@ h2{letter-spacing:-.018em}
 @keyframes login{from{opacity:0;transform:translateX(14px);background:rgba(230,59,46,.14)}to{opacity:1;transform:none}}
 .pinwrap{height:190vh;position:relative;background:#080809}
 .pin{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden;padding:90px 36px}
-.pin img{width:min(1180px,96vw);filter:brightness(1.12) drop-shadow(0 40px 40px rgba(0,0,0,.8));will-change:transform,opacity}
+.pin img{width:min(1180px,96vw);filter:contrast(1.03) drop-shadow(0 40px 40px rgba(0,0,0,.8));will-change:transform,opacity}
 .pin .pinCap{position:absolute;left:48px;bottom:56px;max-width:620px}
 .pin .pinCap b{display:block;font-size:clamp(34px,4.6vw,68px);line-height:.98;text-transform:uppercase}
 .pin .pinCap span{color:var(--mut);font-size:12px}
@@ -191,7 +191,7 @@ h1{margin-top:18px}
 .log{width:252px;max-height:196px;padding:14px 16px}
 .log .row{font-size:10px;letter-spacing:.06em}
 .stage{height:min(36vh,380px);min-height:300px;margin-top:2px}
-.car{width:min(1120px,108%);bottom:4%;filter:brightness(1.34) contrast(1.05) drop-shadow(0 30px 30px rgba(0,0,0,.8))}
+.car{width:min(1120px,108%);bottom:4%;filter:contrast(1.04) saturate(1.05) drop-shadow(0 30px 30px rgba(0,0,0,.8))}
 body[data-state=veto] .car{opacity:.86}
 .bar{right:1.2%;width:8px;top:0;height:92%}
 .barTag{right:calc(1.2% + 16px);top:2%;letter-spacing:.18em}
@@ -210,7 +210,7 @@ body[data-state=veto] .car{opacity:.86}
 .pin{padding:96px var(--pad)}
 .pin:before{content:"";position:absolute;left:6%;right:6%;bottom:17%;height:1px;background:linear-gradient(90deg,transparent,#4a4a50,transparent)}
 .pin:after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(var(--p,0))}
-.pin img{width:min(1240px,94vw);filter:brightness(1.24) contrast(1.04) drop-shadow(0 42px 42px rgba(0,0,0,.85))}
+.pin img{width:min(1240px,94vw);filter:contrast(1.03) saturate(1.04) drop-shadow(0 42px 42px rgba(0,0,0,.85))}
 .pin .pinNum{right:var(--pad);top:104px;color:#34343a}
 .pin .pinCap{left:var(--pad);bottom:64px;text-shadow:0 2px 24px #000}
 .pin .pinCap b{margin-top:10px}
@@ -283,7 +283,7 @@ html{overflow-x:clip}
 .pin img{position:relative;z-index:1}
 .pin .pinNum,.pin .pinCap{z-index:2}
 .ruler .gap span{top:-30px;background:var(--paper);padding:0 10px}
-.limitGrid img{aspect-ratio:auto;object-fit:contain;filter:brightness(1.22) drop-shadow(0 36px 36px rgba(0,0,0,.8))}
+.limitGrid img{aspect-ratio:auto;object-fit:contain;filter:contrast(1.03) saturate(1.04) drop-shadow(0 36px 36px rgba(0,0,0,.8))}
 footer .idx{margin-bottom:22px}
 @media(max-width:980px){.car{width:106%}.pin img{width:100vw}}
 @media(max-width:980px){.dossier th:nth-child(2),.dossier td:nth-child(2){display:none}table{display:table;width:100%}}
